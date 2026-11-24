@@ -231,6 +231,16 @@ tr.click:hover td.n{color:var(--blue)}
 .cdel{min-height:32px;padding:0 10px;font-size:.78rem;margin-left:auto}
 .sheet .btn.big{min-height:56px;font-size:1.05rem;width:100%}
 .sheet .btn.big svg{width:22px;height:22px}
+.levels2 .cline{grid-template-columns:minmax(0,1fr) 120px 120px 60px}
+.levels2 .cline.sub{grid-template-columns:minmax(0,1fr) 120px 120px 60px}
+@media (max-width:760px){.levels2 .cline{grid-template-columns:repeat(2,minmax(0,1fr)) 54px}.levels2 .cline.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.levels2 .lv{font-size:1rem}
+.levels2 .lv[aria-pressed="true"][data-v="3"]{background:#2E7D4F;color:#fff}
+.levels2 .lv[aria-pressed="true"][data-v="0"]{background:var(--danger);color:#fff}
+.levels2 .cell.c3,.levels2 .lg3{background:#2E7D4F!important;color:#fff}
+.bankbtn{align-self:flex-start;border-style:dashed}
+.bank{border:1px solid var(--blue-line);background:var(--blue-soft);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
+.bankrow{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-radius:8px;padding:10px 12px;cursor:pointer}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(15,22,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .ov img{max-width:100%;max-height:72vh;border-radius:8px}
@@ -313,9 +323,52 @@ let CUR={aff:'note20',ech:4};
 const AFF_LBL={note20:'note /20',pourcent:'pourcentage',niveau:'niveau seul'};
 const evMeta = ev=> (ev?.comps||[]).find(c=>c&&c.meta)||{};
 const setCur = ev=>{const m=evMeta(ev);CUR={aff:m.affichage||ev?.affichage||S.affichage,ech:m.echelle||ev?.echelle||S.echelle};return CUR};
-const lvOrder = ()=> CUR.ech===5 ? [0,1,4,2,3] : [0,1,2,3];
+const lvOrder = ()=> CUR.ech===2 ? [3,0] : CUR.ech===5 ? [0,1,4,2,3] : [0,1,2,3];
+/* Libellés selon l'échelle de l'évaluation : en « Validé / Non validé », 3 = ✓ et 0 = ✗ */
+const lvLab = i=> CUR.ech===2 ? (i===3?{n:'Validé',a:'✓',h:'✓ Validé'}:{n:'Non validé',a:'✗',h:'✗ Non validé'}) : LEVELS[i];
+const echLbl = e=> e===2 ? 'validé / non validé' : e+' niveaux';
 const lvF = v=> LEVELS[v]?.f ?? v/3;
 const TYPES = ['TP terrain','Contrôle écrit','DAO / CAO','Oral'];
+/* Banque de critères types : un critère = une action observable, notée Validé / Non validé. */
+const BANK = [
+ {id:'secu',titre:'Sécurité et comportement (transversal)',act:null,g:[
+  ['C06',[['Gilet haute visibilité porté et fermé',.5],['Chaussures de sécurité portées',.5],['Casque porté sur chantier',.5],['Cônes posés autour de la station',.5],['Rubalise ou barrières autour de la zone de travail',.5],['Panneau de signalisation posé en voirie',.5],['Instrument jamais laissé seul sur le trépied',.5],['Trépied hors des zones de passage',.5],['Instrument retiré du trépied pour les déplacements',.5],['Instrument transporté dans sa mallette',.5],['Porte-prisme ou porte-mire face à la circulation',.5]]],
+  ['C03',[['Piquets inutiles retirés',.5],['Clous, bombes et emballages récupérés',.5],['Déchets triés',.5]]],
+  ['C02',[['Matériel rendu complet',.5],['Matériel rendu propre et rangé',.5],['Batteries mises en charge au retour',.5]]],
+  ['C14',[['Vocabulaire technique juste à l’oral',1],['Compte rendu : objectif énoncé',.5],['Compte rendu : méthode décrite',.5],['Compte rendu : résultats présentés',.5],['Compte rendu : contrôles présentés',.5],['Compte rendu : conclusion rédigée',.5]]]]},
+ {id:'prep',titre:'Préparation de l’intervention',act:'1.1',g:[
+  ['C01',[['Objectif de la mission reformulé',1],['Livrable attendu identifié',1],['Tolérance de la consigne notée',1],['Délai noté',.5],['Plan de situation récupéré',1],['Fiches des points connus récupérées',1],['DT/DICT consultées si nécessaire',1],['Opérateur désigné',.5],['Porte-prisme ou porte-mire désigné',.5],['Secrétaire désigné',.5],['Rotation des rôles prévue',.5]]],
+  ['C02',[['Instrument prévu',.5],['Trépied prévu',.5],['Prisme et canne, ou mire et crapaud prévus',.5],['Carnet ou tablette prévu',.5],['Piquets, massette et bombe prévus',.5],['Batteries chargées',1],['Nivelle contrôlée',1],['Constante de prisme vérifiée',.5],['Date et heure de l’appareil correctes',.5],['Cônes prévus',.5],['Un gilet par élève prévu',.5],['Panneaux prévus si voirie',.5]]],
+  ['C03',[['Impressions limitées au nécessaire',.5],['Fichiers au bon format',.5]]]]},
+ {id:'leve',titre:'Levé tachéométrique',act:'2.1',g:[
+  ['C07',[['Plomb laser sur le point',1],['Nivelle électronique calée',1],['Hauteur d’appareil mesurée',.5],['Hauteur d’appareil saisie',.5],['Visée sur une première référence connue',1],['Visée de contrôle sur une deuxième référence',1],['Écart de contrôle noté',.5],['Écart de contrôle dans la tolérance',1],['Hauteur de prisme saisie à chaque changement',1],['Constante de prisme correcte',.5],['Codes de la charte utilisés',1],['Lignes ouvertes et fermées correctes',1],['Bordures levées',.5],['Angles de bâti levés',.5],['Regards et affleurants levés',.5],['Arbres et mobilier levés',.5],['Points aux ruptures de pente',1],['Croquis orienté',.5],['Numéros du croquis identiques à ceux de l’appareil',1],['Détails cotés sur le croquis',.5],['Référence revisée en fin de station',1],['Point commun entre deux stations',.5],['Fichier nommé date_groupe',.5],['Export fait avant de quitter le terrain',.5]]],
+  ['C06',[['Visées hors de la circulation',.5]]]]},
+ {id:'niv',titre:'TP nivellement direct',act:'2.1',g:[
+  ['C07',[['Trépied stable, pieds enfoncés',.5],['Nivelle sphérique centrée',1],['Trépied non touché pendant les lectures',.5],['Portées arrière et avant équilibrées',1],['Portée maximale respectée',1],['Nivelle de mire calée pendant la lecture',1],['Crapaud posé à chaque point de changement',1],['Crapaud non déplacé entre arrière et avant',1],['Lecture au millimètre',2],['Fils stadimétriques lus',1],['Fil niveleur contrôlé par la moyenne des fils',1],['En-tête du carnet complet',.5],['Carnet sans gomme ni correcteur',.5],['Ratures barrées et lisibles',.5]]],
+  ['C10',[['Contrôle arithmétique fait',1],['ΣAR − ΣAV = Z arrivée − Z départ',1],['Fermeture calculée',1],['Fermeture comparée à la tolérance',1],['Correction répartie',1],['Altitudes données au millimètre',1]]]]},
+ {id:'chem',titre:'TP cheminement polygonal',act:'2.1',g:[
+  ['C07',[['Stations intervisibles',1],['Sommets matérialisés (clou, piquet)',1],['Sommets numérotés',.5],['Centrage sur chaque sommet',1],['Calage sur chaque sommet',.5],['Hauteurs mesurées',.5],['Angles lus en cercle gauche et cercle droit',2],['Distances mesurées aller et retour',1],['Stations et visées arrière / avant notées',1],['Numéros cohérents',.5]]],
+  ['C10',[['Gisements calculés de proche en proche',1],['Fermeture angulaire calculée',1],['Fermeture angulaire dans la tolérance',1],['Compensation angulaire faite',1],['ΔE et ΔN calculés',1],['Fermeture planimétrique calculée',1],['Compensation planimétrique faite',1],['Coordonnées finales justes',1],['Arrivée contrôlée sur le point connu',1]]]]},
+ {id:'slib',titre:'TP station libre',act:'2.1',g:[
+  ['C07',[['Vue sur les références',.5],['Vue sur la zone de travail',.5],['Références réparties autour de la station',1],['Au moins 3 références visées',1],['Une référence en surabondance',1],['Numéros des références vérifiés sur les fiches',1],['Coordonnées des références vérifiées',1],['Hauteur d’appareil correcte',.5],['Hauteur de prisme correcte',.5],['Visée sur un point de contrôle non utilisé dans le calcul',1],['Écart de contrôle dans la tolérance',1],['Station enregistrée et nommée',.5]]],
+  ['C10',[['Résidus lus',1],['Écarts-types lus',1],['Référence fautive écartée si besoin',1]]]]},
+ {id:'gnss',titre:'Géoréférencement GNSS',act:'2.2',g:[
+  ['C09',[['Fiches IGN des repères récupérées',.5],['Repères retrouvés sur le terrain',.5],['Système demandé paramétré (Lambert 93 ou CC48)',1],['Grille altimétrique paramétrée',.5],['Connexion au réseau de correction',1],['Hauteur d’antenne mesurée',.5],['Bon type de mesure de hauteur choisi',.5],['Solution FIXE avant chaque mesure',1],['Précisions horizontale et verticale contrôlées',1],['Nivelle de la canne calée',1],['Durée d’observation respectée',.5],['Contrôle sur un repère connu',1],['Écart de contrôle dans la tolérance',1],['Points matérialisés',.5],['Croquis de repérage fait',.5],['Cotes de rattachement sur le croquis',.5]]],
+  ['C06',[['Canne protégée lors des déplacements',.5]]]]},
+ {id:'impl',titre:'Implantation',act:'2.3',g:[
+  ['C08',[['Gisements calculés justes',1],['Distances calculées justes',1],['Coordonnées des points vérifiées',1],['Distance entre deux repères contrôlée',1],['Station contrôlée sur une référence',1],['Piquet posé',.5],['Clou centré',.5],['Point numéroté',.5],['Axes reportés hors emprise (chaises)',1],['Écart relevé pour chaque point',1],['Écarts dans la tolérance',2],['Distances entre points implantés contrôlées',1],['Contrôle depuis une autre station',1]]],
+  ['C06',[['Piquets visibles',.5],['Rien de saillant dans les passages',.5]]]]},
+ {id:'reco',titre:'Récolement',act:'2.4',g:[
+  ['C07',[['Ouvrages repérés sur le plan projet',.5],['Liste des ouvrages préparée',.5],['Fils d’eau levés',1],['Tampons levés',1],['Regards levés',.5],['Diamètres relevés',.5],['Matériaux relevés',.5],['Profondeurs relevées',.5],['Sens d’écoulement noté',.5],['Classe de précision de la consigne respectée',1],['Croquis de chaque ouvrage',.5],['Photo de chaque ouvrage',.5],['Numéro de l’ouvrage sur croquis et photo',.5],['Point de contrôle levé',.5],['Cohérence des pentes vérifiée',.5]]]]},
+ {id:'trait',titre:'Traitement des données (calculs et DAO)',act:'2.5',g:[
+  ['C10',[['Fichier brut conservé',.5],['Nombre de points vérifié après import',.5],['Codes contrôlés',1],['Codes corrigés',.5],['Points aberrants repérés',.5],['Gisements justes',1],['Distances justes',1],['Surfaces justes',1],['Coordonnées justes',1],['Fermetures contrôlées',1],['Comparaison avec le croquis',.5],['Fichiers nommés date_projet_version',.5],['Sauvegarde sur le réseau',.5]]],
+  ['C11',[['Calques normalisés',1],['Symboles corrects',1],['Lignes correctement jointes',1],['Cartouche complet',1],['Légende présente',.5],['Échelle indiquée',.5],['Nord indiqué',.5],['Système de coordonnées indiqué',.5]]]]},
+ {id:'det',titre:'Détection et marquage des réseaux',act:'3.1',g:[
+  ['C12',[['DT/DICT lues',1],['Réseaux attendus listés',1],['Affleurants repérés',1],['Mode actif ou passif adapté',1],['Fréquence notée',.5],['Tracé suivi sur toute l’emprise',2],['Changements de direction marqués',1],['Profondeur mesurée à intervalles réguliers',1],['Profondeur mesurée aux changements de direction',.5],['Passages croisés réalisés',1],['Comparaison avec les plans',.5]]],
+  ['C13',[['Couleurs NF P98-332 respectées',1],['Marquage continu et lisible',1],['Réseaux non identifiés marqués',.5]]],
+  ['C14',[['Classe de précision indiquée par réseau',1],['Fréquences notées dans le compte rendu',.5],['Réseaux non identifiés signalés',.5]]]]}
+];
+
 const DEFAULT_FAV = ['Bonne autonomie.','Auto-contrôles à systématiser.','Croquis peu exploitable.','Travail soigné.','Consignes de sécurité à respecter.'];
 
 /* --- Proposition automatique de compétence et d'activité (mots-clés) --- */
@@ -529,32 +582,38 @@ function itemsOf(ev){
   });
 }
 const nb = x=>String(Math.round(x*100)/100).replace('.',',');
-/* Points obtenus sur une ligne : barème de la question, ou somme des points de ses critères */
-function ptsGot(it,r,qev){const base=qev?it.poids:(it.crits.length?it.crits.reduce((a,c)=>a+c.pts,0):null);if(base==null)return null;const x=r.statut?null:itemRatio(it,r);return {got:x==null?null:x*base,base}}
+/* Points d'une ligne : seuls les critères évalués entrent dans le barème.
+   full = barème complet de la ligne, base = part évaluée, got = points obtenus */
+function ptsGot(it,r,qev){
+  const full=qev?it.poids:(it.crits.length?it.crits.reduce((a,c)=>a+c.pts,0):null); if(full==null)return null;
+  const e=r.statut?null:itemEval(it,r);
+  return e?{got:e.x*full*e.frac,base:full*e.frac,full}:{got:null,base:full,full};
+}
 const itemLabel = it=> it.q ? 'Q'+it.n : it.id;
 const pctOf = (it,items)=>{const t=items.reduce((a,b)=>a+b.poids,0);return t?Math.round(it.poids/t*1000)/10:0};
 const equalW = items=> items.every(i=>Math.abs(i.poids-items[0].poids)<=0.5);
 const ptsTxt = x=>{const v=String(Math.round(x*100)/100).replace('.',',');return v+' pt'+(x>1?'s':'')};
 /* Réussite d'une ligne (0 à 1) : moyenne pondérée de ses critères, sinon son niveau */
-function itemRatio(it,r){
-  if(it.crits.length){let s=0,m=0;for(const c of it.crits){const v=r.niveaux?.[c.key];if(v==null)continue;s+=lvF(v)*(c.pts||1);m+=(c.pts||1)}return m?s/m:null}
-  const v=r.niveaux?.[it.id]; return v==null?null:lvF(v);
+function itemEval(it,r){
+  if(it.crits.length){let s=0,m=0,t=0;for(const c of it.crits){const w=c.pts||1;t+=w;const v=r.niveaux?.[c.key];if(v==null)continue;s+=lvF(v)*w;m+=w}return m?{x:s/m,frac:m/t}:null}
+  const v=r.niveaux?.[it.id]; return v==null?null:{x:lvF(v),frac:1};
 }
+function itemRatio(it,r){const e=itemEval(it,r);return e?e.x:null}
 /* Résultat global : ratio de 0 à 1 (note_manuelle est gardée sur 20) */
 function score(ev,r){
-  if(r.statut) return {ratio:null,calc:null,n:0,pts:null,max:0};
+  if(r.statut) return {ratio:null,calc:null,n:0,pts:null,max:0,tot:0};
   const items=itemsOf(ev); let s=0,m=0,n=0;
-  for(const it of items){const x=itemRatio(it,r);if(x==null)continue;n++;s+=x*it.poids;m+=it.poids}
+  for(const it of items){const e=itemEval(it,r);if(!e)continue;n++;const w=it.poids*e.frac;s+=e.x*w;m+=w}
   const calc=m?s/m:null;
-  return {ratio:r.note_manuelle!=null?r.note_manuelle/20:calc, calc, n, pts:s, max:items.reduce((a,b)=>a+b.poids,0)};
+  return {ratio:r.note_manuelle!=null?r.note_manuelle/20:calc, calc, n, pts:s, max:m, tot:items.reduce((a,b)=>a+b.poids,0)};
 }
 const lvlIdx = x=>{let b=0,d=9;for(const i of lvOrder()){const e=Math.abs(LEVELS[i].f-x);if(e<d-1e-9){d=e;b=i}}return b};
-function fmtRes(x,mode){mode=mode||CUR.aff;if(x==null)return '–';if(mode==='pourcent')return Math.round(x*100)+' %';if(mode==='niveau')return LEVELS[lvlIdx(x)].n;return fmt(x*20)+' /20'}
-function fmtShort(x){if(x==null)return '–';if(CUR.aff==='pourcent')return Math.round(x*100)+' %';if(CUR.aff==='niveau')return LEVELS[lvlIdx(x)].a;return fmt(x*20)}
+function fmtRes(x,mode){mode=mode||CUR.aff;if(x==null)return '–';if(mode==='pourcent')return Math.round(x*100)+' %';if(mode==='niveau')return lvLab(lvlIdx(x)).n;return fmt(x*20)+' /20'}
+function fmtShort(x){if(x==null)return '–';if(CUR.aff==='pourcent')return Math.round(x*100)+' %';if(CUR.aff==='niveau')return lvLab(lvlIdx(x)).a;return fmt(x*20)}
 function bigHTML(x){
   if(x==null) return '–';
   if(CUR.aff==='pourcent') return `${Math.round(x*100)}<small> %</small>`;
-  if(CUR.aff==='niveau') return `<span class="lvtxt">${LEVELS[lvlIdx(x)].n}</span><small style="display:block;font-size:.9rem;margin-top:4px">${Math.round(x*100)} % de réussite</small>`;
+  if(CUR.aff==='niveau') return `<span class="lvtxt">${lvLab(lvlIdx(x)).n}</span><small style="display:block;font-size:.9rem;margin-top:4px">${Math.round(x*100)} % de réussite</small>`;
   return `${fmt(x*20)}<small> /20</small>`;
 }
 const resLabel = (r,n)=> r.statut==='absent'?'Abs.':r.statut==='non_rendu'?'N.R.':fmtShort(n.ratio);
@@ -638,7 +697,7 @@ async function loadData(){
     S.results={}; d.results.forEach(r=>S.results[r.id]=r);
     const fav=d.settings.find(x=>x.id==='favoris'); if(fav&&Array.isArray(fav.valeur)) S.fav=fav.valeur;
     const aff=d.settings.find(x=>x.id==='affichage'); if(aff&&['note20','pourcent','niveau'].includes(aff.valeur)) S.affichage=aff.valeur;
-    const ech=d.settings.find(x=>x.id==='echelle'); if(ech&&(ech.valeur===5||ech.valeur===4)) S.echelle=ech.valeur;
+    const ech=d.settings.find(x=>x.id==='echelle'); if(ech&&[2,4,5].includes(ech.valeur)) S.echelle=ech.valeur;
     const dA=d.settings.find(x=>x.id==='def_affichage'), dE=d.settings.find(x=>x.id==='def_echelle'); S.defAff=dA?.valeur||S.affichage; S.defEch=dE?.valeur||S.echelle;
   }catch(e){console.error(e);app.innerHTML=`<div class="empty">Impossible de charger les données (${esc(e.message||e)}). Vérifiez la connexion et les réglages Supabase, puis rechargez.</div>`;return}
   if(!S.classes.find(c=>c.id===ui.classId)) ui.classId=S.classes[0]?.id||null;
@@ -662,7 +721,7 @@ function render(){
   else if(ui.tab==='resultats') html = viewResultats();
   else html = viewRef();
   app.innerHTML = demo + html;
-  app.classList.toggle('levels5',CUR.ech===5);
+  app.classList.toggle('levels5',CUR.ech===5); app.classList.toggle('levels2',CUR.ech===2);
   setSync(); hydrateImgs(); updateTotal();
   app.querySelectorAll('[data-cm]').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});
   app.querySelectorAll('[data-it-text]').forEach(t=>{t.style.height='auto';t.style.height=t.scrollHeight+'px'});
@@ -715,7 +774,7 @@ function viewFiche(){
   rows.forEach(({ev,r})=>{
     if(r.statut) return; setCur(ev); const by={};
     itemsOf(ev).forEach(it=>{const x=itemRatio(it,r);if(it.comp&&x!=null)(by[it.comp]=by[it.comp]||[]).push(x)});
-    Object.entries(by).forEach(([c,l])=>hist[c].push({v:lvlIdx(l.reduce((a,b)=>a+b,0)/l.length),t:ev.titre,d:ev.date}));
+    Object.entries(by).forEach(([c,l])=>{const v=lvlIdx(l.reduce((a,b)=>a+b,0)/l.length);hist[c].push({v,a:lvLab(v).a,t:ev.titre,d:ev.date})});
   });
   const unit=u=>{const all=u.comps.flatMap(c=>hist[c].map(h=>h.v));return all.length?all.reduce((a,b)=>a+b,0)/(3*all.length):null};
   const cls=S.classes.find(c=>c.id===s.class_id);
@@ -729,7 +788,7 @@ function viewFiche(){
      </tbody></table></div>`:'<p class="muted">Pas encore d’évaluation pour cette classe.</p>'}
     </section>
     <section class="card stack"><h2>Progression par compétence</h2>
-     <div class="prog">${CODES.map(c=>`<div><span class="code">${c}</span> ${esc(COMPS[c][0])}</div><div class="marks">${hist[c].length?hist[c].map(h=>`<span class="cell c${h.v}" title="${esc(h.t)} · ${esc(frDate(h.d))}">${LEVELS[h.v].a}</span>`).join(''):'<span class="muted" style="font-size:.8rem">non évaluée</span>'}</div>`).join('')}</div>
+     <div class="prog">${CODES.map(c=>`<div><span class="code">${c}</span> ${esc(COMPS[c][0])}</div><div class="marks">${hist[c].length?hist[c].map(h=>`<span class="cell c${h.v}" title="${esc(h.t)} · ${esc(frDate(h.d))}">${esc(h.a)}</span>`).join(''):'<span class="muted" style="font-size:.8rem">non évaluée</span>'}</div>`).join('')}</div>
     </section>
    </div>
    <aside class="stack">
@@ -755,11 +814,11 @@ function viewEvaluer(){
   let ov='';
   if(CUR.aff==='note20') ov=`<label class="f" style="margin-top:8px">Ajuster la note à la main (sur 20)<input id="override" class="mono" inputmode="decimal" placeholder="vide = note calculée" value="${r.note_manuelle!=null?esc(String(r.note_manuelle).replace('.',',')):''}"></label>`;
   else if(CUR.aff==='pourcent') ov=`<label class="f" style="margin-top:8px">Ajuster à la main (en %)<input id="override" class="mono" inputmode="decimal" placeholder="vide = calculé" value="${r.note_manuelle!=null?Math.round(r.note_manuelle*5):''}"></label>`;
-  else ov=`<label class="f" style="margin-top:8px">Ajuster le niveau à la main<select id="override"><option value="">Niveau calculé</option>${lvOrder().map(i=>LEVELS[i]).map((l,j,_,i=lvOrder()[j])=>`<option value="${i}" ${r.note_manuelle!=null&&lvlIdx(r.note_manuelle/20)===i?'selected':''}>${l.n}</option>`).join('')}</select></label>`;
+  else ov=`<label class="f" style="margin-top:8px">Ajuster le niveau à la main<select id="override"><option value="">Niveau calculé</option>${lvOrder().map(i=>LEVELS[i]).map((l,j,_,i=lvOrder()[j])=>`<option value="${i}" ${r.note_manuelle!=null&&lvlIdx(r.note_manuelle/20)===i?'selected':''}>${esc(lvLab(i).n)}</option>`).join('')}</select></label>`;
   const doneItems=Object.keys(r.photos||{}).filter(k=>r.photos[k].length).map(k=>{const it=items.find(i=>i.id===k);return it?itemLabel(it):k});
   return `<div class="row between" style="margin-bottom:8px">
      <span class="row" style="gap:8px"><button class="btn ghost" data-a="changeEval">← ${esc(ev.titre)}</button><button class="btn small ${ui.editGrid?'primary':''}" data-a="toggleEdit" aria-pressed="${!!ui.editGrid}">${ui.editGrid?'Terminer les modifications':'Modifier la grille'}</button></span>
-     <span class="muted" style="font-size:.88rem">${esc(cls?.nom||'')} · ${esc(frDate(ev.date))} · ${esc(ev.type||'')}${ev.activite?' · Activité '+esc(ev.activite):''}${act?' · '+act.unit:''} · ${CUR.ech} niveaux · ${AFF_LBL[CUR.aff]}</span></div>
+     <span class="muted" style="font-size:.88rem">${esc(cls?.nom||'')} · ${esc(frDate(ev.date))} · ${esc(ev.type||'')}${ev.activite?' · Activité '+esc(ev.activite):''}${act?' · '+act.unit:''} · ${echLbl(CUR.ech)} · ${AFF_LBL[CUR.aff]}</span></div>
   <div class="who" style="margin-bottom:14px">
     <div class="nm">${esc(fullName(st))}</div>
     <div class="nav"><button data-a="prevStu" aria-label="Élève précédent" ${ui.stuIdx===0?'disabled':''}>${IC.prev}</button><span class="mono">${ui.stuIdx+1} / ${studs.length}</span><button class="next" data-a="nextStu" aria-label="Élève suivant" ${ui.stuIdx>=studs.length-1?'disabled':''}>${IC.next}</button></div>
@@ -774,7 +833,7 @@ function viewEvaluer(){
     <div class="notebox"><span class="muted" style="font-size:.9rem">${r.note_manuelle!=null?'Résultat ajusté':'Résultat calculé'}</span>
       <span class="big" id="bignote">${r.statut==='absent'?'Abs.':r.statut==='non_rendu'?'N.R.':bigHTML(n.ratio)}</span>
       <span class="muted" style="font-size:.85rem">${n.n} / ${items.length} ligne${items.length>1?'s':''} évaluée${n.n>1?'s':''}${r.note_manuelle!=null&&n.calc!=null?' · calculé : '+fmtRes(n.calc):''}</span>
-      ${qev&&!r.statut?`<span class="muted" style="font-size:.85rem">Barème : ${String(Math.round((n.pts||0)*100)/100).replace('.',',')} / ${ptsTxt(n.max)}</span>`:''}
+      ${qev&&!r.statut?`<span class="muted" style="font-size:.85rem">Barème : ${nb(n.pts||0)} / ${ptsTxt(n.max)}${n.max<n.tot-1e-9?` évalués (grille sur ${nb(n.tot)})`:''}</span>`:''}
       ${ov}
     </div>
     <label class="f">Commentaire<textarea id="com" class="inp" rows="4">${esc(r.commentaire||'')}</textarea></label>
@@ -801,14 +860,14 @@ function itemRow(r,it,items,eq,qev){
   const gotB=pg?`<span class="got${pg.got!=null?' on':''}" title="Points obtenus">${pg.got==null?'–':nb(pg.got)}<small> / ${ptsTxt(pg.base)}</small></span>`:'';
   const ed=ui.editGrid, delQ=ed?`<button class="btn small danger" data-a="delQ" data-id="${esc(it.id)}">Supprimer ${it.q?'la question':'la compétence'}</button>`:'';
   const head=`<span class="t"><span class="code">${esc(itemLabel(it))}</span> ${esc(it.texte)}</span>${tags||off?`<span class="row" style="gap:6px">${tags}${off?`<span class="h">${open?'Masquer':'Voir'} les critères ${it.comp}</span>`:''}</span>`:''}`;
-  const lv=(key,v)=>lvOrder().map(i=>[LEVELS[i],i]).map(([l,i])=>`<button class="lv" data-a="lvl" data-c="${esc(key)}" data-v="${i}" aria-pressed="${v===i}" ${r.statut?'disabled':''}>${l.h||esc(l.n)}</button>`).join('');
+  const lv=(key,v)=>lvOrder().map(i=>[lvLab(i),i]).map(([l,i])=>`<button class="lv" data-a="lvl" data-c="${esc(key)}" data-v="${i}" aria-pressed="${v===i}" ${r.statut?'disabled':''}>${l.h||esc(l.n)}</button>`).join('');
   const cam=`<button class="cam" data-a="photo" data-c="${esc(it.id)}" aria-label="Prendre une photo pour ${esc(itemLabel(it))}${ph.length?' ('+ph.length+' déjà)':''}">${IC.cam}${ph.length?`<span class="badge">${ph.length}</span>`:''}</button>`;
   const thumbs=ph.length||up?`<div class="thumbs">${ph.map((p,i)=>`<button class="thumb" data-a="viewPhoto" data-c="${esc(it.id)}" data-i="${i}" aria-label="Agrandir la photo ${i+1} de ${esc(itemLabel(it))}"><img data-path="${esc(p)}" alt=""></button>`).join('')}${Array.from({length:up},()=>'<div class="thumb up" aria-label="Envoi en cours"></div>').join('')}</div>`:'';
   if(it.crits.length){
     const x=itemRatio(it,r);
     return `<div class="comp" id="comp-${esc(it.id)}">
      ${ed?`<div class="editbar">${delQ}</div>`:''}
-     <div class="chead"><div class="ctitle">${head}</div>${gotB}${x!=null?`<span class="cell sum c${lvlIdx(x)}" title="${Math.round(x*100)} %">${LEVELS[lvlIdx(x)].a}</span>`:''}${cam}</div>
+     <div class="chead"><div class="ctitle">${head}</div>${gotB}${x!=null?`<span class="cell sum c${lvlIdx(x)}" title="${Math.round(x*100)} %">${CUR.ech===2?Math.round(x*100)+'%':lvLab(lvlIdx(x)).a}</span>`:''}${cam}</div>
      ${it.crits.map(c=>{const cv=r.statut?null:r.niveaux?.[c.key];return `<div class="cline sub"><div class="ctitle"><span class="t2">${esc(c.t)}</span><span class="h2">${cv!=null?nb(lvF(cv)*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>${ed?`<button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div>${lv(c.key,r.niveaux?.[c.key])}<span aria-hidden="true"></span></div>${cmtBlock(r,c.key,c.t)}`}).join('')}
      ${thumbs}
     </div>`;
@@ -888,27 +947,35 @@ function viewEvalPicker(){
   <div class="split wide">
    <section class="stack">
     <h2>Reprendre une évaluation</h2>
-    ${list.length?list.map(e=>{const studs=stuOf(cid);const done=studs.filter(s=>{const r=resOf(e,s);return r.statut||score(e,r).n}).length;const m=setCur(e);return `<div class="evitem"><button class="classcard" data-a="openEval" data-id="${esc(e.id)}" style="min-height:auto"><b>${esc(e.titre)}</b><span class="muted">${esc(frDate(e.date))} · ${esc(e.type||'')}${e.activite?' · Activité '+esc(e.activite):''} · ${done}/${studs.length} élèves notés · ${m.ech} niveaux · ${AFF_LBL[m.aff]}</span></button><button class="btn ghost evdel" data-a="delEval" data-id="${esc(e.id)}" aria-label="Supprimer l’évaluation ${esc(e.titre)}">${IC.trash}</button></div>`}).join(''):'<div class="empty">Aucune évaluation pour cette classe. Créez la première ici.</div>'}
+    ${list.length?list.map(e=>{const studs=stuOf(cid);const done=studs.filter(s=>{const r=resOf(e,s);return r.statut||score(e,r).n}).length;const m=setCur(e);return `<div class="evitem"><button class="classcard" data-a="openEval" data-id="${esc(e.id)}" style="min-height:auto"><b>${esc(e.titre)}</b><span class="muted">${esc(frDate(e.date))} · ${esc(e.type||'')}${e.activite?' · Activité '+esc(e.activite):''} · ${done}/${studs.length} élèves notés · ${echLbl(m.ech)} · ${AFF_LBL[m.aff]}</span></button><button class="btn ghost evdel" data-a="delEval" data-id="${esc(e.id)}" aria-label="Supprimer l’évaluation ${esc(e.titre)}">${IC.trash}</button></div>`}).join(''):'<div class="empty">Aucune évaluation pour cette classe. Créez la première ici.</div>'}
    </section>
    <section class="card stack">
     <h2>Nouvelle évaluation</h2>
     <label class="f">Titre<input id="neTitre" placeholder="TP nivellement direct" value="${esc(d.titre)}"></label>
     <div class="grid2"><label class="f">Date<input id="neDate" type="date" value="${esc(d.date)}"></label>
     <label class="f">Type<select id="neType">${TYPES.map(t=>`<option ${t===d.type?'selected':''}>${t}</option>`).join('')}</select></label></div>
-    <div class="grid2">
+    <div class="stack" style="gap:12px">
      <div class="stack" style="gap:4px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Échelle de niveaux</span>
-      <div class="seg" role="group" aria-label="Échelle de niveaux"><button data-a="draftEch" data-v="4" aria-pressed="${d.ech!==5}">4 niveaux</button><button data-a="draftEch" data-v="5" aria-pressed="${d.ech===5}">5 niveaux</button></div>
-      <span class="muted" style="font-size:.78rem">${(d.ech===5?[0,1,4,2,3]:[0,1,2,3]).map(i=>LEVELS[i].a+' '+Math.round(LEVELS[i].f*100)+' %').join(' · ')}</span></div>
+      <div class="seg" role="group" aria-label="Échelle de niveaux"><button data-a="draftEch" data-v="4" aria-pressed="${d.ech===4}">4 niveaux</button><button data-a="draftEch" data-v="5" aria-pressed="${d.ech===5}">5 niveaux</button><button data-a="draftEch" data-v="2" aria-pressed="${d.ech===2}">Validé / Non validé</button></div>
+      <span class="muted" style="font-size:.78rem">${d.ech===2?'✓ = tous les points du critère · ✗ = 0 point · non coché = hors barème':(d.ech===5?[0,1,4,2,3]:[0,1,2,3]).map(i=>LEVELS[i].a+' '+Math.round(LEVELS[i].f*100)+' %').join(' · ')}</span></div>
      <div class="stack" style="gap:4px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Résultat affiché</span>
       <div class="seg" role="group" aria-label="Résultat affiché">${[['note20','Note /20'],['pourcent','%'],['niveau','Niveau']].map(o=>`<button data-a="draftAff" data-v="${o[0]}" aria-pressed="${d.aff===o[0]}">${o[1]}</button>`).join('')}</div>
       <span class="muted" style="font-size:.78rem">${{note20:'Note ramenée sur 20.',pourcent:'Pourcentage de réussite, sans note.',niveau:'Niveau global seul, sans chiffre.'}[d.aff]}</span></div>
     </div>
     <div class="seg" role="group" aria-label="Contenu de la grille"><button data-a="draftMode" data-v="ref" aria-pressed="${d.mode==='ref'}">Compétences du référentiel</button><button data-a="draftMode" data-v="q" aria-pressed="${d.mode==='q'}">Mes questions / critères</button></div>
+    ${bankBlock(d)}
     ${body}
     ${showTot?`<div class="row between"><span id="tot" class="tot mono"></span><button class="btn small ghost" data-a="equalW">Répartir également</button></div>`:''}
     <button class="btn primary" data-a="createEval">Créer et commencer à noter</button>
    </section>
   </div>`;
+}
+function bankBlock(d){
+  if(!ui.bankOpen) return `<button class="btn bankbtn" data-a="toggleBank">+ Ajouter des critères types (nivellement, cheminement, station libre, sécurité…)</button>`;
+  return `<div class="bank"><div class="row between"><strong>Critères types</strong><button class="btn small ghost" data-a="toggleBank">Fermer</button></div>
+   <span class="muted" style="font-size:.82rem">Cochez une ou plusieurs séries. Chaque série est ajoutée à la grille, regroupée par compétence, avec ses points. Tout reste modifiable.</span>
+   ${BANK.map(b=>{const n=b.g.reduce((a,g)=>a+g[1].length,0),t=b.g.reduce((a,g)=>a+g[1].reduce((x,c)=>x+c[1],0),0);return `<label class="bankrow"><input type="checkbox" data-bk="${b.id}" style="width:22px;height:22px;flex:none"><span><b>${esc(b.titre)}</b><span class="muted" style="display:block;font-size:.8rem">${b.act?'Activité '+b.act+' · ':''}${n} critères · ${nb(t)} pts · ${b.g.map(g=>g[0]).join(', ')}</span></span></label>`}).join('')}
+   <button class="btn primary" data-a="addBank">Ajouter à la grille</button></div>`;
 }
 function updateTotal(){
   const el=$('#tot'); if(!el) return;
@@ -959,23 +1026,23 @@ function viewResultats(){
   const vals=data.map(d=>d.n.ratio).filter(x=>x!=null);
   const moy=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
   const abs=data.filter(d=>d.r.statut==='absent').length, nr=data.filter(d=>d.r.statut==='non_rendu').length;
-  const alerts=items.map(it=>{const g=data.filter(d=>!d.r.statut&&itemRatio(it,d.r)!=null);const low=g.filter(d=>lvlIdx(itemRatio(it,d.r))<=1).length;return {it,g:g.length,low}}).filter(x=>x.g&&x.low>x.g/3);
+  const alerts=items.map(it=>{const g=data.filter(d=>!d.r.statut&&itemRatio(it,d.r)!=null);const low=g.filter(d=>CUR.ech===2?itemRatio(it,d.r)<.5:lvlIdx(itemRatio(it,d.r))<=1).length;return {it,g:g.length,low}}).filter(x=>x.g&&x.low>x.g/3);
   const unitHead={note20:'/20',pourcent:'%',niveau:'Niveau'}[CUR.aff];
-  return head+`<div class="row between" style="margin-bottom:12px"><span class="muted">${esc(ev.type||'')}${ev.activite?' · Activité '+esc(ev.activite)+' – '+esc(actOf(ev.activite)?.name||''):''} · ${CUR.ech} niveaux · ${AFF_LBL[CUR.aff]}</span>
+  return head+`<div class="row between" style="margin-bottom:12px"><span class="muted">${esc(ev.type||'')}${ev.activite?' · Activité '+esc(ev.activite)+' – '+esc(actOf(ev.activite)?.name||''):''} · ${echLbl(CUR.ech)} · ${AFF_LBL[CUR.aff]}</span>
    <div class="row"><button class="btn danger" data-a="delEval" data-id="${esc(ev.id)}">Supprimer l’évaluation</button><button class="btn" data-a="csv">${IC.dl}Export Pronote (CSV)</button><button class="btn primary" data-a="pdfAll">${IC.dl}Fiches PDF de la classe</button></div></div>
   <div class="split">
    <div class="stack">
    <div class="tblwrap"><table class="res"><thead><tr><th>Élève</th>${items.map(it=>`<th title="${esc(it.texte)}">${esc(itemLabel(it))}</th>`).join('')}<th>Photos</th><th style="text-align:right">${unitHead}</th></tr></thead><tbody>
-    ${data.map(({s,r,n})=>`<tr class="click" data-a="openRes" data-ev="${esc(ev.id)}" data-st="${esc(s.id)}"><td class="n">${esc(fullName(s))}</td>${items.map(it=>{const x=r.statut?null:itemRatio(it,r);const v=x==null?null:lvlIdx(x);return `<td><div class="cell ${v!=null?'c'+v:''}" ${x!=null&&it.crits.length?`title="${Math.round(x*100)} %"`:''}>${v!=null?LEVELS[v].a:'–'}</div></td>`}).join('')}<td class="mono" style="text-align:center;color:var(--muted)">${photoCount(r)||''}</td><td class="note">${resLabel(r,n)}</td></tr>`).join('')}
+    ${data.map(({s,r,n})=>`<tr class="click" data-a="openRes" data-ev="${esc(ev.id)}" data-st="${esc(s.id)}"><td class="n">${esc(fullName(s))}</td>${items.map(it=>{const x=r.statut?null:itemRatio(it,r);const v=x==null?null:lvlIdx(x);return `<td><div class="cell ${v!=null?'c'+v:''}" ${x!=null&&it.crits.length?`title="${Math.round(x*100)} %"`:''}>${v==null?'–':CUR.ech===2&&it.crits.length?Math.round(x*100)+'%':lvLab(v).a}</div></td>`}).join('')}<td class="mono" style="text-align:center;color:var(--muted)">${photoCount(r)||''}</td><td class="note">${resLabel(r,n)}</td></tr>`).join('')}
    </tbody></table>
-   <div class="legend">${lvOrder().map(i=>`<span><i style="background:var(--l${i})"></i>${LEVELS[i].a} = ${LEVELS[i].n}</span>`).join('')}</div></div>
+   <div class="legend">${lvOrder().map(i=>`<span><i style="background:var(--l${i})" class="lg${i}"></i>${lvLab(i).a} = ${lvLab(i).n}</span>`).join('')}</div></div>
    ${qmode||!eq||items.some(i=>i.crits.length)?`<section class="card"><h2 style="font-size:1rem;margin-bottom:8px">Grille</h2><ol class="qlist">${items.map(it=>`<li><span class="code">${esc(itemLabel(it))}</span> ${esc(it.texte)} <span class="muted">${[it.q&&it.comp?it.comp:'',qmode?ptsTxt(it.poids):String(pctOf(it,items)).replace('.',',')+' %'].filter(Boolean).join(' · ')}</span>${it.crits.length?`<ul class="clist">${it.crits.map(c=>`<li>${esc(c.t)} <span class="muted">${ptsTxt(c.pts)}</span></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></section>`:''}
    </div>
    <aside class="stack">
     <div class="notebox stats"><span class="muted" style="font-size:.9rem">Moyenne de la classe</span><span class="big">${bigHTML(moy)}</span>
      <div class="grid2" style="gap:8px;margin-top:6px"><div><span class="muted" style="font-size:.85rem">Min</span><div class="mono" style="font-size:1.3rem">${vals.length?fmtShort(Math.min(...vals)):'–'}</div></div><div><span class="muted" style="font-size:.85rem">Max</span><div class="mono" style="font-size:1.3rem">${vals.length?fmtShort(Math.max(...vals)):'–'}</div></div></div>
      <span class="muted" style="font-size:.85rem">${vals.length} noté${vals.length>1?'s':''}${abs?` · ${abs} absent${abs>1?'s':''}`:''}${nr?` · ${nr} non rendu${nr>1?'s':''}`:''}</span></div>
-    ${alerts.length?`<div class="alert"><strong>À retravailler</strong>${alerts.map(a=>`<span><span class="code">${esc(itemLabel(a.it))}</span> ${esc(a.it.texte)} : ${a.low} élève${a.low>1?'s':''} sur ${a.g} en Non acquis ou Fragile</span>`).join('')}</div>`:''}
+    ${alerts.length?`<div class="alert"><strong>À retravailler</strong>${alerts.map(a=>`<span><span class="code">${esc(itemLabel(a.it))}</span> ${esc(a.it.texte)} : ${a.low} élève${a.low>1?'s':''} sur ${a.g} ${CUR.ech===2?'sous 50 % de critères validés':'en Non acquis ou Fragile'}</span>`).join('')}</div>`:''}
    </aside>
   </div>`;
 }
@@ -1051,7 +1118,7 @@ const A = {
   back(){ui.ficheId=null;render()},
   openRes(t){flush();const ev=S.evaluations.find(e=>e.id===t.dataset.ev);ui.evalId=ev.id;ui.classId=ev.class_id;ui.stuIdx=stuOf(ev.class_id).findIndex(s=>s.id===t.dataset.st);ui.tab='evaluer';ui.ficheId=null;ui.newEval=false;ui.open=null;render();window.scrollTo(0,0)},
   openEval(t){ui.evalId=t.dataset.id;ui.stuIdx=0;ui.newEval=false;ui.open=null;render();window.scrollTo(0,0)},
-  changeEval(){flush();ui.editGrid=false;ui.newEval=true;ui.draft=newDraft();render()},
+  changeEval(){flush();ui.editGrid=false;ui.bankOpen=false;ui.newEval=true;ui.draft=newDraft();render()},
   draftMode(t){readDraft();ui.draft.mode=t.dataset.v;rerenderKeep()},
   parseQ(){
     readDraft(); const d=ui.draft; const qs=parseQuestions(d.paste);
@@ -1062,6 +1129,17 @@ const A = {
     rerenderKeep(); toast(`${qs.length} question${qs.length>1?'s':''}${nc?` et ${nc} critère${nc>1?'s':''}`:''} ajoutés à la grille`);
   },
   exampleQ(){readDraft();ui.draft.paste=EXEMPLE_Q;rerenderKeep()},
+  toggleBank(){readDraft();ui.bankOpen=!ui.bankOpen;rerenderKeep()},
+  addBank(){
+    const ids=[...app.querySelectorAll('[data-bk]:checked')].map(x=>x.dataset.bk);
+    if(!ids.length){toast('Cochez au moins une série de critères.');return}
+    readDraft(); const d=ui.draft; const sets=BANK.filter(b=>ids.includes(b.id)).sort((a,b)=>(!a.act)-(!b.act));
+    sets.forEach(b=>b.g.forEach(([comp,cr])=>d.items.push({texte:`${b.titre} – ${COMPS[comp][0]}`,comp,auto:false,poids:null,crits:cr.map(([t,p])=>({t,pts:p}))})));
+    const main=sets.find(b=>b.act); if(main){d.act=main.act;d.actAuto=false;if(!(d.titre||'').trim())d.titre=main.titre}
+    d.mode='q'; const sw=d.ech!==2; d.ech=2; ui.bankOpen=false;
+    const nc=sets.reduce((a,b)=>a+b.g.reduce((x,g)=>x+g[1].length,0),0);
+    rerenderKeep(); toast(`${nc} critères ajoutés${sw?' · notation Validé / Non validé choisie (modifiable)':''}`);
+  },
   addItem(){readDraft();ui.draft.items.push({texte:'',comp:null,auto:false,poids:null,crits:[]});rerenderKeep();const l=app.querySelectorAll('[data-it-text]');l[l.length-1]?.focus()},
   delItem(t){readDraft();ui.draft.items.splice(+t.dataset.i,1);rerenderKeep()},
   addCrit(t){readDraft();const it=ui.draft.items[+t.dataset.i];(it.crits=it.crits||[]).push({t:'',pts:1});rerenderKeep();app.querySelector(`[data-cr-text="${t.dataset.i}.${it.crits.length-1}"]`)?.focus()},
@@ -1081,7 +1159,7 @@ const A = {
     else comps=d.items.filter(it=>(it.texte||'').trim()).map((it,i)=>{const crits=(it.crits||[]).filter(c=>(c.t||'').trim()).map(c=>({t:c.t.trim(),pts:c.pts??1}));const sum=crits.reduce((a,c)=>a+(+c.pts||0),0);const o={id:'q'+(i+1),code:it.comp||null,texte:it.texte.trim(),poids:it.poids??(crits.length?sum:1)};if(it.poids==null&&crits.length)o.pa=true;if(crits.length)o.crits=crits;return o});
     if(!comps.length){toast(d.mode==='ref'?'Cochez au moins une compétence.':'Ajoutez au moins une question.');return}
     if(!comps.some(c=>c.poids>0)) comps.forEach(c=>c.poids=1);
-    comps.push({meta:true,echelle:d.ech===5?5:4,affichage:d.aff||'note20'});
+    comps.push({meta:true,echelle:[2,4,5].includes(d.ech)?d.ech:4,affichage:d.aff||'note20'});
     const ev={id:uid(),class_id:$('#evClass').value,titre,date:d.date||today(),type:d.type,activite:d.act||null,comps,created_at:new Date().toISOString()};
     if(d.ech!==S.defEch||d.aff!==S.defAff){S.defEch=d.ech;S.defAff=d.aff;save('settings',[{id:'def_echelle',valeur:S.defEch},{id:'def_affichage',valeur:S.defAff}])}
     if(!await save('evaluations',ev,'Évaluation créée'))return;
@@ -1136,7 +1214,7 @@ const A = {
     const cid=$('#resClass').value, ev=S.evaluations.find(e=>e.id===$('#resEval').value); if(!ev)return;
     const lines=['Nom;Prénom;Note /20;Pourcentage;Niveau'].concat(stuOf(cid).map(s=>{const r=resOf(ev,s),n=score(ev,r);
       const st=r.statut==='absent'?'Abs':r.statut==='non_rendu'?'NR':null;
-      return [s.nom,s.prenom,st||(n.ratio==null?'':fmt(n.ratio*20)),st||(n.ratio==null?'':Math.round(n.ratio*100)),st||(n.ratio==null?'':LEVELS[lvlIdx(n.ratio)].n)].map(x=>String(x).replace(/;/g,',')).join(';')}));
+      return [s.nom,s.prenom,st||(n.ratio==null?'':fmt(n.ratio*20)),st||(n.ratio==null?'':Math.round(n.ratio*100)),st||(n.ratio==null?'':lvLab(lvlIdx(n.ratio)).n)].map(x=>String(x).replace(/;/g,',')).join(';')}));
     const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
     downloadBlob(blob,`${safeName(S.classes.find(c=>c.id===cid)?.nom)} - ${safeName(ev.titre)} - ${ev.date}.csv`);
   },
@@ -1210,7 +1288,7 @@ async function makePdf(ev,studs,btn){
   try{
     const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'mm',format:'a4'});
     const W=210,M=14,ink=[28,43,57],mut=[90,102,114],acc=[184,65,12],blue=[47,109,181];
-    const LC=[[242,139,130],[255,204,128],[168,209,240],[59,120,194],[255,230,138]];
+    const LC=[[242,139,130],[255,204,128],[168,209,240],CUR.ech===2?[46,125,79]:[59,120,194],[255,230,138]];
     const cls=S.classes.find(c=>c.id===ev.class_id), act=actOf(ev.activite), items=itemsOf(ev), eq=equalW(items), qev=items.some(i=>i.q);
     const T=(s,x,y,o)=>doc.text(pdfSafe(s),x,y,o);
     const urls=await urlsFor(studs.flatMap(s=>Object.values(resOf(ev,s).photos||{}).flat()));
@@ -1233,7 +1311,7 @@ async function makePdf(ev,studs,btn){
         doc.setFont('helvetica',it.crits.length?'bold':'normal');doc.setFontSize(10);doc.setTextColor(...ink);doc.text(lines,M,y);
         const pgp=ptsGot(it,r,qev); if(pgp)T(`${pgp.got==null?'-':nb(pgp.got)} / ${ptsTxt(pgp.base)}`,W-M-54,y); else if(!eq)T(String(pctOf(it,items)).replace('.',',')+' %',W-M-54,y);
         const x=r.statut?null:itemRatio(it,r), v=x==null?null:lvlIdx(x);
-        const box=(vv,yy)=>{if(vv!=null){doc.setFillColor(...LC[vv]);doc.roundedRect(W-M-40,yy-3.8,40,5.6,1.2,1.2,'F');doc.setTextColor(...(vv===3?[255,255,255]:ink));doc.setFont('helvetica','bold');doc.setFontSize(9);T(LEVELS[vv].n,W-M-20,yy,{align:'center'})}else{doc.setTextColor(...mut);doc.setFont('helvetica','normal');T('-',W-M-20,yy,{align:'center'})}};
+        const box=(vv,yy)=>{if(vv!=null){doc.setFillColor(...LC[vv]);doc.roundedRect(W-M-40,yy-3.8,40,5.6,1.2,1.2,'F');doc.setTextColor(...(vv===3?[255,255,255]:ink));doc.setFont('helvetica','bold');doc.setFontSize(9);T(lvLab(vv).n,W-M-20,yy,{align:'center'})}else{doc.setTextColor(...mut);doc.setFont('helvetica','normal');T('-',W-M-20,yy,{align:'center'})}};
         box(v,y); y+=lines.length*4.6+2.4;
         const cmPdf=(key,indent)=>{const tx=comOf(r,key).trim();if(!tx||r.statut)return;const cl=doc.splitTextToSize(pdfSafe('> '+tx),W-2*M-indent-44);need(cl.length*4.2+1);doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(150,70,10);doc.text(cl,M+indent,y);y+=cl.length*4.2+1.2};
         if(!it.crits.length) cmPdf(it.id,6);
@@ -1243,7 +1321,7 @@ async function makePdf(ev,studs,btn){
           const cv=r.statut?null:r.niveaux?.[c.key]; box(cv??null,y); y+=cl.length*4.3+1.8; cmPdf(c.key,12);
         }
       }
-      if(qev&&!r.statut){y+=1;need(6);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...ink);T(`Barème : ${String(Math.round((n.pts||0)*100)/100).replace('.',',')} / ${ptsTxt(n.max)}`,W-M,y,{align:'right'});y+=5}
+      if(qev&&!r.statut){y+=1;need(6);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...ink);T(`Barème : ${nb(n.pts||0)} / ${ptsTxt(n.max)}${n.max<n.tot-1e-9?` évalués (grille sur ${nb(n.tot)})`:''}`,W-M,y,{align:'right'});y+=5}
       if((r.commentaire||'').trim()){y+=3;need(14);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...ink);T('Commentaire',M,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(10);const cl=doc.splitTextToSize(pdfSafe(r.commentaire),W-2*M);need(cl.length*4.8);doc.text(cl,M,y);y+=cl.length*4.8}
       const withPh=items.filter(it=>(r.photos?.[it.id]||[]).length);
       if(withPh.length){
@@ -1273,7 +1351,7 @@ start();
 
 /* Installation comme application (fonctionne sur GitHub Pages, pas en ouvrant le fichier directement) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=4').catch(e=>console.warn('SW',e)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=12').catch(e=>console.warn('SW',e)));
 }
 </script>
 </body>
