@@ -241,6 +241,21 @@ tr.click:hover td.n{color:var(--blue)}
 .bankbtn{align-self:flex-start;border-style:dashed}
 .bank{border:1px solid var(--blue-line);background:var(--blue-soft);border-radius:10px;padding:12px;display:flex;flex-direction:column;gap:8px}
 .bankrow{display:flex;gap:10px;align-items:flex-start;background:var(--surface);border-radius:8px;padding:10px 12px;cursor:pointer}
+.comp .cline.sub{grid-template-columns:minmax(0,260px) minmax(0,1fr)}
+@media (max-width:760px){.comp .cline.sub{grid-template-columns:minmax(0,1fr)}}
+.ctl{display:flex;gap:6px;flex-wrap:wrap;align-items:center;min-width:0}
+.ctl > .lv{flex:1 1 0;min-width:0}
+.lv.yn[aria-pressed="true"][data-v="3"]{background:#2E7D4F;color:#fff}
+.lv.yn[aria-pressed="true"][data-v="0"]{background:var(--danger);color:#fff}
+.xnbtns{display:flex;gap:4px;flex:1 1 auto;flex-wrap:wrap}
+.xnbtns .lv{flex:1 0 40px;min-height:46px;font-family:var(--f-mono);font-size:1rem}
+.xnof{display:inline-flex;align-items:center;gap:4px;font-size:.82rem;color:var(--muted);flex:none}
+.xnadj{width:34px;height:34px;border:1px solid var(--line2);border-radius:8px;background:var(--surface);font-weight:700}
+.xnadj:disabled{opacity:.4}
+.crow .crty{width:auto;min-height:38px;padding:4px 8px;font-size:.85rem;flex:none}
+.crow{flex-wrap:wrap}
+@media (max-width:760px){.chead{flex-wrap:wrap}.chead .ctitle{flex:1 1 100%}}
+.crow > input.inp{flex:1 1 200px}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(15,22,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .ov img{max-width:100%;max-height:72vh;border-radius:8px}
@@ -329,45 +344,48 @@ const lvLab = i=> CUR.ech===2 ? (i===3?{n:'Validé',a:'✓',h:'✓ Validé'}:{n:
 const echLbl = e=> e===2 ? 'validé / non validé' : e+' niveaux';
 const lvF = v=> LEVELS[v]?.f ?? v/3;
 const TYPES = ['TP terrain','Contrôle écrit','DAO / CAO','Oral'];
-/* Banque de critères types : un critère = une action observable, notée Validé / Non validé. */
+/* Banque de critères types. Chaque critère : [texte, points, type]
+   type 'o' = Oui / Non · nombre n = réussites « x sur n » · absent = niveau (4 ou 5 niveaux de l'évaluation) */
 const BANK = [
  {id:'secu',titre:'Sécurité et comportement (transversal)',act:null,g:[
-  ['C06',[['Gilet haute visibilité porté et fermé',.5],['Chaussures de sécurité portées',.5],['Casque porté sur chantier',.5],['Cônes posés autour de la station',.5],['Rubalise ou barrières autour de la zone de travail',.5],['Panneau de signalisation posé en voirie',.5],['Instrument jamais laissé seul sur le trépied',.5],['Trépied hors des zones de passage',.5],['Instrument retiré du trépied pour les déplacements',.5],['Instrument transporté dans sa mallette',.5],['Porte-prisme ou porte-mire face à la circulation',.5]]],
-  ['C03',[['Piquets inutiles retirés',.5],['Clous, bombes et emballages récupérés',.5],['Déchets triés',.5]]],
-  ['C02',[['Matériel rendu complet',.5],['Matériel rendu propre et rangé',.5],['Batteries mises en charge au retour',.5]]],
-  ['C14',[['Vocabulaire technique juste à l’oral',1],['Compte rendu : objectif énoncé',.5],['Compte rendu : méthode décrite',.5],['Compte rendu : résultats présentés',.5],['Compte rendu : contrôles présentés',.5],['Compte rendu : conclusion rédigée',.5]]]]},
+  ['C06',[['Gilet haute visibilité porté et fermé',.5,'o'],['Chaussures de sécurité portées',.5,'o'],['Casque porté sur chantier',.5,'o'],['Cônes posés autour de la station',.5,'o'],['Rubalise ou barrières autour de la zone de travail',.5,'o'],['Panneau de signalisation posé en voirie',.5,'o'],['Instrument jamais laissé seul sur le trépied',.5,'o'],['Trépied hors des zones de passage',.5,'o'],['Instrument retiré du trépied pour les déplacements',.5,'o'],['Instrument transporté dans sa mallette',.5,'o'],['Porte-prisme ou porte-mire face à la circulation',.5,'o']]],
+  ['C03',[['Piquets inutiles retirés',.5,'o'],['Clous, bombes et emballages récupérés',.5,'o'],['Déchets triés',.5,'o']]],
+  ['C02',[['Matériel rendu complet',.5,'o'],['Matériel rendu propre et rangé',.5,'o'],['Batteries mises en charge au retour',.5,'o']]],
+  ['C14',[['Vocabulaire technique juste à l’oral',1],['Compte rendu : objectif énoncé',.5,'o'],['Compte rendu : méthode décrite',.5],['Compte rendu : résultats présentés',.5],['Compte rendu : contrôles présentés',.5],['Compte rendu : conclusion rédigée',.5]]]]},
  {id:'prep',titre:'Préparation de l’intervention',act:'1.1',g:[
-  ['C01',[['Objectif de la mission reformulé',1],['Livrable attendu identifié',1],['Tolérance de la consigne notée',1],['Délai noté',.5],['Plan de situation récupéré',1],['Fiches des points connus récupérées',1],['DT/DICT consultées si nécessaire',1],['Opérateur désigné',.5],['Porte-prisme ou porte-mire désigné',.5],['Secrétaire désigné',.5],['Rotation des rôles prévue',.5]]],
-  ['C02',[['Instrument prévu',.5],['Trépied prévu',.5],['Prisme et canne, ou mire et crapaud prévus',.5],['Carnet ou tablette prévu',.5],['Piquets, massette et bombe prévus',.5],['Batteries chargées',1],['Nivelle contrôlée',1],['Constante de prisme vérifiée',.5],['Date et heure de l’appareil correctes',.5],['Cônes prévus',.5],['Un gilet par élève prévu',.5],['Panneaux prévus si voirie',.5]]],
-  ['C03',[['Impressions limitées au nécessaire',.5],['Fichiers au bon format',.5]]]]},
+  ['C01',[['Objectif de la mission reformulé',1],['Livrable attendu identifié',1,'o'],['Tolérance de la consigne notée',1,'o'],['Délai noté',.5,'o'],['Plan de situation récupéré',1,'o'],['Fiches des points connus récupérées',1,'o'],['DT/DICT consultées si nécessaire',1,'o'],['Opérateur désigné',.5,'o'],['Porte-prisme ou porte-mire désigné',.5,'o'],['Secrétaire désigné',.5,'o'],['Rotation des rôles prévue',.5,'o']]],
+  ['C02',[['Instrument prévu',.5,'o'],['Trépied prévu',.5,'o'],['Prisme et canne, ou mire et crapaud prévus',.5,'o'],['Carnet ou tablette prévu',.5,'o'],['Piquets, massette et bombe prévus',.5,'o'],['Batteries chargées',1,'o'],['Nivelle contrôlée',1,'o'],['Constante de prisme vérifiée',.5,'o'],['Date et heure de l’appareil correctes',.5,'o'],['Cônes prévus',.5,'o'],['Un gilet par élève prévu',.5,'o'],['Panneaux prévus si voirie',.5,'o']]],
+  ['C03',[['Impressions limitées au nécessaire',.5,'o'],['Fichiers au bon format',.5,'o']]]]},
  {id:'leve',titre:'Levé tachéométrique',act:'2.1',g:[
-  ['C07',[['Plomb laser sur le point',1],['Nivelle électronique calée',1],['Hauteur d’appareil mesurée',.5],['Hauteur d’appareil saisie',.5],['Visée sur une première référence connue',1],['Visée de contrôle sur une deuxième référence',1],['Écart de contrôle noté',.5],['Écart de contrôle dans la tolérance',1],['Hauteur de prisme saisie à chaque changement',1],['Constante de prisme correcte',.5],['Codes de la charte utilisés',1],['Lignes ouvertes et fermées correctes',1],['Bordures levées',.5],['Angles de bâti levés',.5],['Regards et affleurants levés',.5],['Arbres et mobilier levés',.5],['Points aux ruptures de pente',1],['Croquis orienté',.5],['Numéros du croquis identiques à ceux de l’appareil',1],['Détails cotés sur le croquis',.5],['Référence revisée en fin de station',1],['Point commun entre deux stations',.5],['Fichier nommé date_groupe',.5],['Export fait avant de quitter le terrain',.5]]],
-  ['C06',[['Visées hors de la circulation',.5]]]]},
+  ['C07',[['Plomb laser sur le point',1,2],['Nivelle électronique calée',1,2],['Hauteur d’appareil mesurée',.5,2],['Hauteur d’appareil saisie',.5,2],['Visée sur une première référence connue',1,2],['Visée de contrôle sur une deuxième référence',1,2],['Écart de contrôle noté',.5,'o'],['Écart de contrôle dans la tolérance',1,2],['Hauteur de prisme saisie à chaque changement',1],['Constante de prisme correcte',.5,'o'],['Codes de la charte utilisés',1],['Lignes ouvertes et fermées correctes',1],['Bordures levées',.5],['Angles de bâti levés',.5],['Regards et affleurants levés',.5],['Arbres et mobilier levés',.5],['Points aux ruptures de pente',1],['Croquis orienté',.5,'o'],['Numéros du croquis identiques à ceux de l’appareil',1],['Détails cotés sur le croquis',.5],['Référence revisée en fin de station',1,2],['Point commun entre deux stations',.5,'o'],['Fichier nommé date_groupe',.5,'o'],['Export fait avant de quitter le terrain',.5,'o']]],
+  ['C06',[['Visées hors de la circulation',.5,'o']]]]},
  {id:'niv',titre:'TP nivellement direct',act:'2.1',g:[
-  ['C07',[['Trépied stable, pieds enfoncés',.5],['Nivelle sphérique centrée',1],['Trépied non touché pendant les lectures',.5],['Portées arrière et avant équilibrées',1],['Portée maximale respectée',1],['Nivelle de mire calée pendant la lecture',1],['Crapaud posé à chaque point de changement',1],['Crapaud non déplacé entre arrière et avant',1],['Lecture au millimètre',2],['Fils stadimétriques lus',1],['Fil niveleur contrôlé par la moyenne des fils',1],['En-tête du carnet complet',.5],['Carnet sans gomme ni correcteur',.5],['Ratures barrées et lisibles',.5]]],
-  ['C10',[['Contrôle arithmétique fait',1],['ΣAR − ΣAV = Z arrivée − Z départ',1],['Fermeture calculée',1],['Fermeture comparée à la tolérance',1],['Correction répartie',1],['Altitudes données au millimètre',1]]]]},
+  ['C07',[['Trépied stable, pieds enfoncés',.5,3],['Nivelle sphérique centrée',1,3],['Trépied non touché pendant les lectures',.5,3],['Portées arrière et avant équilibrées',1,3],['Portée maximale respectée',1,'o'],['Nivelle de mire calée pendant la lecture',1,6],['Crapaud posé à chaque point de changement',1,2],['Crapaud non déplacé entre arrière et avant',1,2],['Lectures justes au millimètre',2,6],['Fils stadimétriques lus',1,6],['Fil niveleur contrôlé par la moyenne des fils',1,6],['En-tête du carnet complet',.5,'o'],['Carnet sans gomme ni correcteur',.5,'o'],['Ratures barrées et lisibles',.5]]],
+  ['C10',[['Contrôle arithmétique fait',1,'o'],['ΣAR − ΣAV = Z arrivée − Z départ',1,'o'],['Fermeture calculée',1,'o'],['Fermeture comparée à la tolérance',1,'o'],['Correction répartie',1],['Altitudes données au millimètre',1]]]]},
  {id:'chem',titre:'TP cheminement polygonal',act:'2.1',g:[
-  ['C07',[['Stations intervisibles',1],['Sommets matérialisés (clou, piquet)',1],['Sommets numérotés',.5],['Centrage sur chaque sommet',1],['Calage sur chaque sommet',.5],['Hauteurs mesurées',.5],['Angles lus en cercle gauche et cercle droit',2],['Distances mesurées aller et retour',1],['Stations et visées arrière / avant notées',1],['Numéros cohérents',.5]]],
-  ['C10',[['Gisements calculés de proche en proche',1],['Fermeture angulaire calculée',1],['Fermeture angulaire dans la tolérance',1],['Compensation angulaire faite',1],['ΔE et ΔN calculés',1],['Fermeture planimétrique calculée',1],['Compensation planimétrique faite',1],['Coordonnées finales justes',1],['Arrivée contrôlée sur le point connu',1]]]]},
+  ['C07',[['Stations intervisibles',1,'o'],['Sommets matérialisés (clou, piquet)',1,4],['Sommets numérotés',.5,'o'],['Centrage sur chaque sommet',1,4],['Calage sur chaque sommet',.5,4],['Hauteurs mesurées',.5,4],['Angles lus en cercle gauche et cercle droit',2,4],['Distances mesurées aller et retour',1,4],['Stations et visées arrière / avant notées',1],['Numéros cohérents',.5,'o']]],
+  ['C10',[['Gisements calculés de proche en proche',1],['Fermeture angulaire calculée',1,'o'],['Fermeture angulaire dans la tolérance',1,'o'],['Compensation angulaire faite',1],['ΔE et ΔN calculés',1],['Fermeture planimétrique calculée',1,'o'],['Compensation planimétrique faite',1],['Coordonnées finales justes',1,4],['Arrivée contrôlée sur le point connu',1,'o']]]]},
  {id:'slib',titre:'TP station libre',act:'2.1',g:[
-  ['C07',[['Vue sur les références',.5],['Vue sur la zone de travail',.5],['Références réparties autour de la station',1],['Au moins 3 références visées',1],['Une référence en surabondance',1],['Numéros des références vérifiés sur les fiches',1],['Coordonnées des références vérifiées',1],['Hauteur d’appareil correcte',.5],['Hauteur de prisme correcte',.5],['Visée sur un point de contrôle non utilisé dans le calcul',1],['Écart de contrôle dans la tolérance',1],['Station enregistrée et nommée',.5]]],
-  ['C10',[['Résidus lus',1],['Écarts-types lus',1],['Référence fautive écartée si besoin',1]]]]},
+  ['C07',[['Vue sur les références',.5,'o'],['Vue sur la zone de travail',.5,'o'],['Références réparties autour de la station',1],['Au moins 3 références visées',1,'o'],['Une référence en surabondance',1,'o'],['Numéros des références vérifiés sur les fiches',1,'o'],['Coordonnées des références vérifiées',1,'o'],['Hauteur d’appareil correcte',.5,'o'],['Hauteur de prisme correcte',.5,'o'],['Visée sur un point de contrôle non utilisé dans le calcul',1,'o'],['Écart de contrôle dans la tolérance',1,'o'],['Station enregistrée et nommée',.5,'o']]],
+  ['C10',[['Résidus lus',1,'o'],['Écarts-types lus',1,'o'],['Référence fautive écartée si besoin',1]]]]},
  {id:'gnss',titre:'Géoréférencement GNSS',act:'2.2',g:[
-  ['C09',[['Fiches IGN des repères récupérées',.5],['Repères retrouvés sur le terrain',.5],['Système demandé paramétré (Lambert 93 ou CC48)',1],['Grille altimétrique paramétrée',.5],['Connexion au réseau de correction',1],['Hauteur d’antenne mesurée',.5],['Bon type de mesure de hauteur choisi',.5],['Solution FIXE avant chaque mesure',1],['Précisions horizontale et verticale contrôlées',1],['Nivelle de la canne calée',1],['Durée d’observation respectée',.5],['Contrôle sur un repère connu',1],['Écart de contrôle dans la tolérance',1],['Points matérialisés',.5],['Croquis de repérage fait',.5],['Cotes de rattachement sur le croquis',.5]]],
-  ['C06',[['Canne protégée lors des déplacements',.5]]]]},
+  ['C09',[['Fiches IGN des repères récupérées',.5,'o'],['Repères retrouvés sur le terrain',.5,'o'],['Système demandé paramétré (Lambert 93 ou CC48)',1,'o'],['Grille altimétrique paramétrée',.5,'o'],['Connexion au réseau de correction',1,'o'],['Hauteur d’antenne mesurée',.5,3],['Bon type de mesure de hauteur choisi',.5,'o'],['Solution FIXE avant chaque mesure',1,3],['Précisions horizontale et verticale contrôlées',1,3],['Nivelle de la canne calée',1,3],['Durée d’observation respectée',.5,3],['Contrôle sur un repère connu',1,'o'],['Écart de contrôle dans la tolérance',1,'o'],['Points matérialisés',.5,3],['Croquis de repérage fait',.5,'o'],['Cotes de rattachement sur le croquis',.5]]],
+  ['C06',[['Canne protégée lors des déplacements',.5,'o']]]]},
  {id:'impl',titre:'Implantation',act:'2.3',g:[
-  ['C08',[['Gisements calculés justes',1],['Distances calculées justes',1],['Coordonnées des points vérifiées',1],['Distance entre deux repères contrôlée',1],['Station contrôlée sur une référence',1],['Piquet posé',.5],['Clou centré',.5],['Point numéroté',.5],['Axes reportés hors emprise (chaises)',1],['Écart relevé pour chaque point',1],['Écarts dans la tolérance',2],['Distances entre points implantés contrôlées',1],['Contrôle depuis une autre station',1]]],
-  ['C06',[['Piquets visibles',.5],['Rien de saillant dans les passages',.5]]]]},
+  ['C08',[['Gisements calculés justes',1,4],['Distances calculées justes',1,4],['Coordonnées des points vérifiées',1,'o'],['Distance entre deux repères contrôlée',1,'o'],['Station contrôlée sur une référence',1,'o'],['Piquet posé',.5,4],['Clou centré',.5,4],['Point numéroté',.5,4],['Axes reportés hors emprise (chaises)',1],['Écart relevé pour chaque point',1,4],['Écarts dans la tolérance',2,4],['Distances entre points implantés contrôlées',1],['Contrôle depuis une autre station',1,'o']]],
+  ['C06',[['Piquets visibles',.5,'o'],['Rien de saillant dans les passages',.5,'o']]]]},
  {id:'reco',titre:'Récolement',act:'2.4',g:[
-  ['C07',[['Ouvrages repérés sur le plan projet',.5],['Liste des ouvrages préparée',.5],['Fils d’eau levés',1],['Tampons levés',1],['Regards levés',.5],['Diamètres relevés',.5],['Matériaux relevés',.5],['Profondeurs relevées',.5],['Sens d’écoulement noté',.5],['Classe de précision de la consigne respectée',1],['Croquis de chaque ouvrage',.5],['Photo de chaque ouvrage',.5],['Numéro de l’ouvrage sur croquis et photo',.5],['Point de contrôle levé',.5],['Cohérence des pentes vérifiée',.5]]]]},
+  ['C07',[['Ouvrages repérés sur le plan projet',.5,'o'],['Liste des ouvrages préparée',.5,'o'],['Fils d’eau levés',1,4],['Tampons levés',1,4],['Regards levés',.5,4],['Diamètres relevés',.5,4],['Matériaux relevés',.5,4],['Profondeurs relevées',.5,4],['Sens d’écoulement noté',.5],['Classe de précision de la consigne respectée',1,'o'],['Croquis de chaque ouvrage',.5,4],['Photo de chaque ouvrage',.5,4],['Numéro de l’ouvrage sur croquis et photo',.5,'o'],['Point de contrôle levé',.5,'o'],['Cohérence des pentes vérifiée',.5,'o']]]]},
  {id:'trait',titre:'Traitement des données (calculs et DAO)',act:'2.5',g:[
-  ['C10',[['Fichier brut conservé',.5],['Nombre de points vérifié après import',.5],['Codes contrôlés',1],['Codes corrigés',.5],['Points aberrants repérés',.5],['Gisements justes',1],['Distances justes',1],['Surfaces justes',1],['Coordonnées justes',1],['Fermetures contrôlées',1],['Comparaison avec le croquis',.5],['Fichiers nommés date_projet_version',.5],['Sauvegarde sur le réseau',.5]]],
-  ['C11',[['Calques normalisés',1],['Symboles corrects',1],['Lignes correctement jointes',1],['Cartouche complet',1],['Légende présente',.5],['Échelle indiquée',.5],['Nord indiqué',.5],['Système de coordonnées indiqué',.5]]]]},
+  ['C10',[['Fichier brut conservé',.5,'o'],['Nombre de points vérifié après import',.5,'o'],['Codes contrôlés',1],['Codes corrigés',.5],['Points aberrants repérés',.5],['Gisements justes',1,5],['Distances justes',1,5],['Surfaces justes',1,2],['Coordonnées justes',1,5],['Fermetures contrôlées',1,'o'],['Comparaison avec le croquis',.5,'o'],['Fichiers nommés date_projet_version',.5,'o'],['Sauvegarde sur le réseau',.5,'o']]],
+  ['C11',[['Calques normalisés',1],['Symboles corrects',1],['Lignes correctement jointes',1],['Cartouche complet',1],['Légende présente',.5,'o'],['Échelle indiquée',.5,'o'],['Nord indiqué',.5,'o'],['Système de coordonnées indiqué',.5,'o']]]]},
  {id:'det',titre:'Détection et marquage des réseaux',act:'3.1',g:[
-  ['C12',[['DT/DICT lues',1],['Réseaux attendus listés',1],['Affleurants repérés',1],['Mode actif ou passif adapté',1],['Fréquence notée',.5],['Tracé suivi sur toute l’emprise',2],['Changements de direction marqués',1],['Profondeur mesurée à intervalles réguliers',1],['Profondeur mesurée aux changements de direction',.5],['Passages croisés réalisés',1],['Comparaison avec les plans',.5]]],
-  ['C13',[['Couleurs NF P98-332 respectées',1],['Marquage continu et lisible',1],['Réseaux non identifiés marqués',.5]]],
-  ['C14',[['Classe de précision indiquée par réseau',1],['Fréquences notées dans le compte rendu',.5],['Réseaux non identifiés signalés',.5]]]]}
+  ['C12',[['DT/DICT lues',1,'o'],['Réseaux attendus listés',1,'o'],['Affleurants repérés',1],['Mode actif ou passif adapté',1,'o'],['Fréquence notée',.5,'o'],['Tracé suivi sur toute l’emprise',2],['Changements de direction marqués',1],['Profondeur mesurée à intervalles réguliers',1],['Profondeur mesurée aux changements de direction',.5],['Passages croisés réalisés',1,'o'],['Comparaison avec les plans',.5,'o']]],
+  ['C13',[['Couleurs NF P98-332 respectées',1,'o'],['Marquage continu et lisible',1],['Réseaux non identifiés marqués',.5,'o']]],
+  ['C14',[['Classe de précision indiquée par réseau',1,'o'],['Fréquences notées dans le compte rendu',.5,'o'],['Réseaux non identifiés signalés',.5,'o']]]]}
 ];
+/* Type d'un critère de la banque vers le format de la grille */
+const bankCrit = ([t,p,ty])=> ({t, pts:p, ty: ty==='o'?'on' : typeof ty==='number'?'xn':'lv', n: typeof ty==='number'?ty:null});
 
 const DEFAULT_FAV = ['Bonne autonomie.','Auto-contrôles à systématiser.','Croquis peu exploitable.','Travail soigné.','Consignes de sécurité à respecter.'];
 
@@ -574,7 +592,7 @@ function resOf(ev,st){const id=ev.id+'_'+st.id;return S.results[id]||{id,evaluat
 /* Lignes de la grille : compétences du référentiel ou questions, avec critères notés facultatifs */
 function itemsOf(ev){
   return (ev.comps||[]).filter(c=>c&&!c.meta&&!c.del).map((c,i)=>{
-    const crits=(c.crits||[]).map((x,k)=>({key:(c.id||c.code)+'.'+k,k,t:x.t,pts:Math.max(0,+x.pts||0),del:x.del})).filter(x=>!x.del);
+    const crits=(c.crits||[]).map((x,k)=>({key:(c.id||c.code)+'.'+k,k,t:x.t,pts:Math.max(0,+x.pts||0),ty:x.ty||'lv',n:Math.max(1,+x.n||1),del:x.del})).filter(x=>!x.del);
     const sum=crits.reduce((a,b)=>a+b.pts,0);
     return {id:c.id||c.code, comp:c.code||null, q:!!c.texte, n:i+1, crits,
       texte:c.texte||(c.code&&COMPS[c.code]?COMPS[c.code][0]:''),
@@ -582,6 +600,20 @@ function itemsOf(ev){
   });
 }
 const nb = x=>String(Math.round(x*100)/100).replace('.',',');
+/* Valeur d'un critère (0 à 1, ou null si non évalué) selon son type :
+   lv = niveau (0..3, 4 = Moyen) · on = Oui (3) / Non (0) · xn = {x réussites, n essais} */
+function critVal(c,v){
+  if(v==null) return null;
+  if(typeof v==='object'){ if(v.x==null) return null; const n=v.n||c.n||1; return Math.max(0,Math.min(1,v.x/n)); }
+  return lvF(v);
+}
+const xnN = (c,v)=> (v&&typeof v==='object'&&v.n)||c.n||1;
+function critLabel(c,v){
+  if(v==null||(typeof v==='object'&&v.x==null)) return '–';
+  if(typeof v==='object') return `${v.x} / ${xnN(c,v)}`;
+  if(c.ty==='on') return v===3?'Oui':'Non';
+  return lvLab(v).n;
+}
 /* Points d'une ligne : seuls les critères évalués entrent dans le barème.
    full = barème complet de la ligne, base = part évaluée, got = points obtenus */
 function ptsGot(it,r,qev){
@@ -595,7 +627,7 @@ const equalW = items=> items.every(i=>Math.abs(i.poids-items[0].poids)<=0.5);
 const ptsTxt = x=>{const v=String(Math.round(x*100)/100).replace('.',',');return v+' pt'+(x>1?'s':'')};
 /* Réussite d'une ligne (0 à 1) : moyenne pondérée de ses critères, sinon son niveau */
 function itemEval(it,r){
-  if(it.crits.length){let s=0,m=0,t=0;for(const c of it.crits){const w=c.pts||1;t+=w;const v=r.niveaux?.[c.key];if(v==null)continue;s+=lvF(v)*w;m+=w}return m?{x:s/m,frac:m/t}:null}
+  if(it.crits.length){let s=0,m=0,t=0;for(const c of it.crits){const w=c.pts||1;t+=w;const f=critVal(c,r.niveaux?.[c.key]);if(f==null)continue;s+=f*w;m+=w}return m?{x:s/m,frac:m/t}:null}
   const v=r.niveaux?.[it.id]; return v==null?null:{x:lvF(v),frac:1};
 }
 function itemRatio(it,r){const e=itemEval(it,r);return e?e.x:null}
@@ -861,6 +893,13 @@ function itemRow(r,it,items,eq,qev){
   const ed=ui.editGrid, delQ=ed?`<button class="btn small danger" data-a="delQ" data-id="${esc(it.id)}">Supprimer ${it.q?'la question':'la compétence'}</button>`:'';
   const head=`<span class="t"><span class="code">${esc(itemLabel(it))}</span> ${esc(it.texte)}</span>${tags||off?`<span class="row" style="gap:6px">${tags}${off?`<span class="h">${open?'Masquer':'Voir'} les critères ${it.comp}</span>`:''}</span>`:''}`;
   const lv=(key,v)=>lvOrder().map(i=>[lvLab(i),i]).map(([l,i])=>`<button class="lv" data-a="lvl" data-c="${esc(key)}" data-v="${i}" aria-pressed="${v===i}" ${r.statut?'disabled':''}>${l.h||esc(l.n)}</button>`).join('');
+  const dis=r.statut?'disabled':'';
+  const ctlFor=(c,raw)=>{
+    if(c.ty==='on') return `<button class="lv yn" data-a="lvl" data-c="${esc(c.key)}" data-v="3" aria-pressed="${raw===3}" ${dis}>✓ Oui</button><button class="lv yn" data-a="lvl" data-c="${esc(c.key)}" data-v="0" aria-pressed="${raw===0}" ${dis}>✗ Non</button>`;
+    if(c.ty==='xn'){const n=xnN(c,raw),x=raw&&typeof raw==='object'?raw.x:null;
+      return `<span class="xnbtns">${Array.from({length:n+1},(_,i)=>`<button class="lv xn" data-a="xn" data-c="${esc(c.key)}" data-x="${i}" data-v="${lvlIdx(i/n)}" aria-pressed="${x===i}" aria-label="${i} réussi${i>1?'s':''} sur ${n}" ${dis}>${i}</button>`).join('')}</span><span class="xnof">sur <b class="mono">${n}</b><button class="xnadj" data-a="xnN" data-c="${esc(c.key)}" data-d="-1" aria-label="Un essai de moins" ${dis||(n<=1?'disabled':'')}>−</button><button class="xnadj" data-a="xnN" data-c="${esc(c.key)}" data-d="1" aria-label="Un essai de plus" ${dis}>+</button></span>`;}
+    return lv(c.key,raw);
+  };
   const cam=`<button class="cam" data-a="photo" data-c="${esc(it.id)}" aria-label="Prendre une photo pour ${esc(itemLabel(it))}${ph.length?' ('+ph.length+' déjà)':''}">${IC.cam}${ph.length?`<span class="badge">${ph.length}</span>`:''}</button>`;
   const thumbs=ph.length||up?`<div class="thumbs">${ph.map((p,i)=>`<button class="thumb" data-a="viewPhoto" data-c="${esc(it.id)}" data-i="${i}" aria-label="Agrandir la photo ${i+1} de ${esc(itemLabel(it))}"><img data-path="${esc(p)}" alt=""></button>`).join('')}${Array.from({length:up},()=>'<div class="thumb up" aria-label="Envoi en cours"></div>').join('')}</div>`:'';
   if(it.crits.length){
@@ -868,7 +907,7 @@ function itemRow(r,it,items,eq,qev){
     return `<div class="comp" id="comp-${esc(it.id)}">
      ${ed?`<div class="editbar">${delQ}</div>`:''}
      <div class="chead"><div class="ctitle">${head}</div>${gotB}${x!=null?`<span class="cell sum c${lvlIdx(x)}" title="${Math.round(x*100)} %">${CUR.ech===2?Math.round(x*100)+'%':lvLab(lvlIdx(x)).a}</span>`:''}${cam}</div>
-     ${it.crits.map(c=>{const cv=r.statut?null:r.niveaux?.[c.key];return `<div class="cline sub"><div class="ctitle"><span class="t2">${esc(c.t)}</span><span class="h2">${cv!=null?nb(lvF(cv)*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>${ed?`<button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div>${lv(c.key,r.niveaux?.[c.key])}<span aria-hidden="true"></span></div>${cmtBlock(r,c.key,c.t)}`}).join('')}
+     ${it.crits.map(c=>{const raw=r.statut?null:r.niveaux?.[c.key];const f=critVal(c,raw);return `<div class="cline sub crit-${c.ty}"><div class="ctitle"><span class="t2">${esc(c.t)}</span><span class="h2">${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>${ed?`<button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div><div class="ctl">${ctlFor(c,raw)}</div></div>${cmtBlock(r,c.key,c.t)}`}).join('')}
      ${thumbs}
     </div>`;
   }
@@ -888,7 +927,7 @@ function itemRow(r,it,items,eq,qev){
 
 /* ---------------- NOUVELLE ÉVALUATION ---------------- */
 function splitEq(keys){const p=toPct(keys.map(()=>1));return Object.fromEntries(keys.map((k,i)=>[k,p[i]]))}
-function newDraft(){return {ech:S.defEch||S.echelle,aff:S.defAff||S.affichage,mode:'ref',titre:'',date:today(),type:TYPES[0],act:'1.1',ref:splitEq(ACTS[0].comps),refCrit:{},refOpen:{},items:[],paste:'',actAuto:false}}
+function newDraft(){return {ech:[4,5].includes(S.defEch)?S.defEch:(S.echelle===5?5:4),aff:S.defAff||S.affichage,mode:'ref',titre:'',date:today(),type:TYPES[0],act:'1.1',ref:splitEq(ACTS[0].comps),refCrit:{},refOpen:{},items:[],paste:'',actAuto:false}}
 const critSum = it=>(it.crits||[]).reduce((a,c)=>a+(c.pts==null?1:+c.pts||0),0);
 const v2 = x=>x==null||x===''?'':String(x).replace('.',',');
 function viewEvalPicker(){
@@ -935,7 +974,7 @@ function viewEvalPicker(){
         <span class="pctin qp"><input class="inp mono" data-it-poids="${i}" inputmode="decimal" value="${v2(it.poids)}" placeholder="${v2(it.crits?.length?critSum(it):1)}" aria-label="Points de la question ${i+1}"><span>pts</span></span>
         <button class="btn small ghost qx" data-a="delItem" data-i="${i}" aria-label="Supprimer la question ${i+1}">×</button>
        </div>
-       ${(it.crits||[]).map((c,k)=>`<div class="crow"><span class="muted" aria-hidden="true">•</span><input class="inp" data-cr-text="${i}.${k}" value="${esc(c.t)}" aria-label="Critère ${k+1} de la question ${i+1}" placeholder="Critère"><span class="pctin"><input class="inp mono" data-cr-pts="${i}.${k}" inputmode="decimal" value="${v2(c.pts)}" placeholder="1" aria-label="Points du critère" style="width:58px"><span>pt</span></span><button class="btn small ghost" data-a="delCrit" data-i="${i}" data-k="${k}" aria-label="Supprimer ce critère">×</button></div>`).join('')}
+       ${(it.crits||[]).map((c,k)=>`<div class="crow"><span class="muted" aria-hidden="true">•</span><input class="inp" data-cr-text="${i}.${k}" value="${esc(c.t)}" aria-label="Critère ${k+1} de la question ${i+1}" placeholder="Critère"><select class="inp crty" data-cr-ty="${i}.${k}" aria-label="Type de notation du critère"><option value="lv" ${(c.ty||'lv')==='lv'?'selected':''}>Niveau</option><option value="on" ${c.ty==='on'?'selected':''}>Oui / Non</option><option value="xn" ${c.ty==='xn'?'selected':''}>Réussites</option></select>${c.ty==='xn'?`<span class="pctin"><span>sur</span><input class="inp mono" data-cr-n="${i}.${k}" inputmode="numeric" value="${c.n||3}" aria-label="Nombre d’essais" style="width:50px"></span>`:''}<span class="pctin"><input class="inp mono" data-cr-pts="${i}.${k}" inputmode="decimal" value="${v2(c.pts)}" placeholder="1" aria-label="Points du critère" style="width:58px"><span>pt</span></span><button class="btn small ghost" data-a="delCrit" data-i="${i}" data-k="${k}" aria-label="Supprimer ce critère">×</button></div>`).join('')}
        <button class="linkbtn" data-a="addCrit" data-i="${i}">+ Ajouter un critère</button>
       </div>`).join('')}
       <div class="row"><button class="btn small" data-a="addItem">+ Ajouter une question</button></div>
@@ -956,7 +995,7 @@ function viewEvalPicker(){
     <label class="f">Type<select id="neType">${TYPES.map(t=>`<option ${t===d.type?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="stack" style="gap:12px">
      <div class="stack" style="gap:4px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Échelle de niveaux</span>
-      <div class="seg" role="group" aria-label="Échelle de niveaux"><button data-a="draftEch" data-v="4" aria-pressed="${d.ech===4}">4 niveaux</button><button data-a="draftEch" data-v="5" aria-pressed="${d.ech===5}">5 niveaux</button><button data-a="draftEch" data-v="2" aria-pressed="${d.ech===2}">Validé / Non validé</button></div>
+      <div class="seg" role="group" aria-label="Échelle de niveaux"><button data-a="draftEch" data-v="4" aria-pressed="${d.ech===4}">4 niveaux</button><button data-a="draftEch" data-v="5" aria-pressed="${d.ech===5}">5 niveaux</button></div>
       <span class="muted" style="font-size:.78rem">${d.ech===2?'✓ = tous les points du critère · ✗ = 0 point · non coché = hors barème':(d.ech===5?[0,1,4,2,3]:[0,1,2,3]).map(i=>LEVELS[i].a+' '+Math.round(LEVELS[i].f*100)+' %').join(' · ')}</span></div>
      <div class="stack" style="gap:4px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Résultat affiché</span>
       <div class="seg" role="group" aria-label="Résultat affiché">${[['note20','Note /20'],['pourcent','%'],['niveau','Niveau']].map(o=>`<button data-a="draftAff" data-v="${o[0]}" aria-pressed="${d.aff===o[0]}">${o[1]}</button>`).join('')}</div>
@@ -973,7 +1012,7 @@ function viewEvalPicker(){
 function bankBlock(d){
   if(!ui.bankOpen) return `<button class="btn bankbtn" data-a="toggleBank">+ Ajouter des critères types (nivellement, cheminement, station libre, sécurité…)</button>`;
   return `<div class="bank"><div class="row between"><strong>Critères types</strong><button class="btn small ghost" data-a="toggleBank">Fermer</button></div>
-   <span class="muted" style="font-size:.82rem">Cochez une ou plusieurs séries. Chaque série est ajoutée à la grille, regroupée par compétence, avec ses points. Tout reste modifiable.</span>
+   <span class="muted" style="font-size:.82rem">Cochez une ou plusieurs séries. Chaque série est ajoutée à la grille, regroupée par compétence, avec ses points et le type de chaque critère : Oui / Non, Réussites (x sur n) ou Niveau. Tout reste modifiable.</span>
    ${BANK.map(b=>{const n=b.g.reduce((a,g)=>a+g[1].length,0),t=b.g.reduce((a,g)=>a+g[1].reduce((x,c)=>x+c[1],0),0);return `<label class="bankrow"><input type="checkbox" data-bk="${b.id}" style="width:22px;height:22px;flex:none"><span><b>${esc(b.titre)}</b><span class="muted" style="display:block;font-size:.8rem">${b.act?'Activité '+b.act+' · ':''}${n} critères · ${nb(t)} pts · ${b.g.map(g=>g[0]).join(', ')}</span></span></label>`}).join('')}
    <button class="btn primary" data-a="addBank">Ajouter à la grille</button></div>`;
 }
@@ -1009,6 +1048,8 @@ function readDraft(){
   app.querySelectorAll('[data-it-poids]').forEach(t=>{const it=d.items[+t.dataset.itPoids];if(it)it.poids=num(t.value)});
   app.querySelectorAll('[data-cr-text]').forEach(t=>{const [i,k]=t.dataset.crText.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c)c.t=t.value});
   app.querySelectorAll('[data-cr-pts]').forEach(t=>{const [i,k]=t.dataset.crPts.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c)c.pts=num(t.value)});
+  app.querySelectorAll('[data-cr-ty]').forEach(t=>{const [i,k]=t.dataset.crTy.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c){c.ty=t.value;if(c.ty==='xn'&&!c.n)c.n=3}});
+  app.querySelectorAll('[data-cr-n]').forEach(t=>{const [i,k]=t.dataset.crN.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c)c.n=Math.max(1,Math.round(num(t.value)||1))});
 }
 
 /* ---------------- RÉSULTATS ---------------- */
@@ -1036,7 +1077,7 @@ function viewResultats(){
     ${data.map(({s,r,n})=>`<tr class="click" data-a="openRes" data-ev="${esc(ev.id)}" data-st="${esc(s.id)}"><td class="n">${esc(fullName(s))}</td>${items.map(it=>{const x=r.statut?null:itemRatio(it,r);const v=x==null?null:lvlIdx(x);return `<td><div class="cell ${v!=null?'c'+v:''}" ${x!=null&&it.crits.length?`title="${Math.round(x*100)} %"`:''}>${v==null?'–':CUR.ech===2&&it.crits.length?Math.round(x*100)+'%':lvLab(v).a}</div></td>`}).join('')}<td class="mono" style="text-align:center;color:var(--muted)">${photoCount(r)||''}</td><td class="note">${resLabel(r,n)}</td></tr>`).join('')}
    </tbody></table>
    <div class="legend">${lvOrder().map(i=>`<span><i style="background:var(--l${i})" class="lg${i}"></i>${lvLab(i).a} = ${lvLab(i).n}</span>`).join('')}</div></div>
-   ${qmode||!eq||items.some(i=>i.crits.length)?`<section class="card"><h2 style="font-size:1rem;margin-bottom:8px">Grille</h2><ol class="qlist">${items.map(it=>`<li><span class="code">${esc(itemLabel(it))}</span> ${esc(it.texte)} <span class="muted">${[it.q&&it.comp?it.comp:'',qmode?ptsTxt(it.poids):String(pctOf(it,items)).replace('.',',')+' %'].filter(Boolean).join(' · ')}</span>${it.crits.length?`<ul class="clist">${it.crits.map(c=>`<li>${esc(c.t)} <span class="muted">${ptsTxt(c.pts)}</span></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></section>`:''}
+   ${qmode||!eq||items.some(i=>i.crits.length)?`<section class="card"><h2 style="font-size:1rem;margin-bottom:8px">Grille</h2><ol class="qlist">${items.map(it=>`<li><span class="code">${esc(itemLabel(it))}</span> ${esc(it.texte)} <span class="muted">${[it.q&&it.comp?it.comp:'',qmode?ptsTxt(it.poids):String(pctOf(it,items)).replace('.',',')+' %'].filter(Boolean).join(' · ')}</span>${it.crits.length?`<ul class="clist">${it.crits.map(c=>`<li>${esc(c.t)} <span class="muted">${ptsTxt(c.pts)}${c.ty==='on'?' · oui / non':c.ty==='xn'?' · réussites sur '+c.n:''}</span></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></section>`:''}
    </div>
    <aside class="stack">
     <div class="notebox stats"><span class="muted" style="font-size:.9rem">Moyenne de la classe</span><span class="big">${bigHTML(moy)}</span>
@@ -1134,11 +1175,11 @@ const A = {
     const ids=[...app.querySelectorAll('[data-bk]:checked')].map(x=>x.dataset.bk);
     if(!ids.length){toast('Cochez au moins une série de critères.');return}
     readDraft(); const d=ui.draft; const sets=BANK.filter(b=>ids.includes(b.id)).sort((a,b)=>(!a.act)-(!b.act));
-    sets.forEach(b=>b.g.forEach(([comp,cr])=>d.items.push({texte:`${b.titre} – ${COMPS[comp][0]}`,comp,auto:false,poids:null,crits:cr.map(([t,p])=>({t,pts:p}))})));
+    sets.forEach(b=>b.g.forEach(([comp,cr])=>d.items.push({texte:`${b.titre} – ${COMPS[comp][0]}`,comp,auto:false,poids:null,crits:cr.map(bankCrit)})));
     const main=sets.find(b=>b.act); if(main){d.act=main.act;d.actAuto=false;if(!(d.titre||'').trim())d.titre=main.titre}
-    d.mode='q'; const sw=d.ech!==2; d.ech=2; ui.bankOpen=false;
+    d.mode='q'; ui.bankOpen=false;
     const nc=sets.reduce((a,b)=>a+b.g.reduce((x,g)=>x+g[1].length,0),0);
-    rerenderKeep(); toast(`${nc} critères ajoutés${sw?' · notation Validé / Non validé choisie (modifiable)':''}`);
+    rerenderKeep(); toast(`${nc} critères ajoutés à la grille`);
   },
   addItem(){readDraft();ui.draft.items.push({texte:'',comp:null,auto:false,poids:null,crits:[]});rerenderKeep();const l=app.querySelectorAll('[data-it-text]');l[l.length-1]?.focus()},
   delItem(t){readDraft();ui.draft.items.splice(+t.dataset.i,1);rerenderKeep()},
@@ -1156,7 +1197,7 @@ const A = {
     const titre=(d.titre||'').trim(); if(!titre){toast('Donnez un titre à l’évaluation.');$('#neTitre').focus();return}
     let comps;
     if(d.mode==='ref') comps=CODES.filter(c=>d.ref[c]!=null).map(c=>{const crits=COMPS[c][1].map((t,k)=>({t,on:d.refCrit[c]?.[k]?.on,pts:d.refCrit[c]?.[k]?.pts??1})).filter(x=>x.on).map(x=>({t:x.t,pts:x.pts||0}));return crits.length?{code:c,poids:d.ref[c]||0,crits}:{code:c,poids:d.ref[c]||0}});
-    else comps=d.items.filter(it=>(it.texte||'').trim()).map((it,i)=>{const crits=(it.crits||[]).filter(c=>(c.t||'').trim()).map(c=>({t:c.t.trim(),pts:c.pts??1}));const sum=crits.reduce((a,c)=>a+(+c.pts||0),0);const o={id:'q'+(i+1),code:it.comp||null,texte:it.texte.trim(),poids:it.poids??(crits.length?sum:1)};if(it.poids==null&&crits.length)o.pa=true;if(crits.length)o.crits=crits;return o});
+    else comps=d.items.filter(it=>(it.texte||'').trim()).map((it,i)=>{const crits=(it.crits||[]).filter(c=>(c.t||'').trim()).map(c=>{const o={t:c.t.trim(),pts:c.pts??1};if(c.ty&&c.ty!=='lv')o.ty=c.ty;if(c.ty==='xn')o.n=Math.max(1,c.n||1);return o});const sum=crits.reduce((a,c)=>a+(+c.pts||0),0);const o={id:'q'+(i+1),code:it.comp||null,texte:it.texte.trim(),poids:it.poids??(crits.length?sum:1)};if(it.poids==null&&crits.length)o.pa=true;if(crits.length)o.crits=crits;return o});
     if(!comps.length){toast(d.mode==='ref'?'Cochez au moins une compétence.':'Ajoutez au moins une question.');return}
     if(!comps.some(c=>c.poids>0)) comps.forEach(c=>c.poids=1);
     comps.push({meta:true,echelle:[2,4,5].includes(d.ech)?d.ech:4,affichage:d.aff||'note20'});
@@ -1184,6 +1225,20 @@ const A = {
   },
   openCm(t){ui.cmOpen=ui.cmOpen||{};ui.cmOpen[t.dataset.k]=true;rerenderKeep();const ta=app.querySelector(`[data-cm="${CSS.escape(t.dataset.k)}"]`);ta?.focus()},
   toggleCrit(t){ui.open=ui.open===t.dataset.c?null:t.dataset.c;rerenderKeep()},
+  xn(t){
+    const {ev,r}=curCtx(); const c=itemsOf(ev).flatMap(i=>i.crits).find(k=>k.key===t.dataset.c); if(!c)return;
+    const cur=r.niveaux?.[c.key]; const n=xnN(c,cur), x=+t.dataset.x; r.niveaux=r.niveaux||{};
+    if(cur&&typeof cur==='object'&&cur.x===x){ if(n!==c.n) r.niveaux[c.key]={n}; else delete r.niveaux[c.key]; }
+    else r.niveaux[c.key]=n!==c.n?{x,n}:{x};
+    putRes(r);rerenderKeep();
+  },
+  xnN(t){
+    const {ev,r}=curCtx(); const c=itemsOf(ev).flatMap(i=>i.crits).find(k=>k.key===t.dataset.c); if(!c)return;
+    const cur=r.niveaux?.[c.key]; const n=Math.max(1,xnN(c,cur)+(+t.dataset.d)); const x=cur&&typeof cur==='object'&&cur.x!=null?Math.min(cur.x,n):null;
+    r.niveaux=r.niveaux||{}; const o={}; if(x!=null)o.x=x; if(n!==c.n)o.n=n;
+    if(Object.keys(o).length) r.niveaux[c.key]=o; else delete r.niveaux[c.key];
+    putRes(r);rerenderKeep();
+  },
   lvl(t){const {r}=curCtx();const v=+t.dataset.v,c=t.dataset.c;r.niveaux=r.niveaux||{};if(r.niveaux[c]===v)delete r.niveaux[c];else r.niveaux[c]=v;putRes(r);rerenderKeep()},
   statut(t){const {r}=curCtx();r.statut=r.statut===t.dataset.v?null:t.dataset.v;putRes(r);rerenderKeep()},
   addFav(t){const {r}=curCtx();const f=S.fav[+t.dataset.i];r.commentaire=(r.commentaire?r.commentaire.trim()+' ':'')+f;putRes(r);const ta=$('#com');if(ta)ta.value=r.commentaire},
@@ -1233,6 +1288,7 @@ app.addEventListener('change',e=>{
   else if(t.id==='neAct'){readDraft();const d=ui.draft;d.act=t.value;d.actAuto=false;if(d.mode==='ref')d.ref=splitEq(actOf(t.value).comps);rerenderKeep()}
   else if(t.dataset.cc){readDraft();ui.draft.ref=splitEq(Object.keys(ui.draft.ref));rerenderKeep()}
   else if(t.dataset.rc){readDraft();rerenderKeep()}
+  else if(t.dataset.crTy!=null){readDraft();rerenderKeep()}
   else if(t.dataset.itComp!=null){readDraft();const it=ui.draft.items[+t.dataset.itComp];if(it)it.auto=false;rerenderKeep()}
   else if(t.id==='resClass'){ui.classId=t.value;ui.evalId=evalsOf(t.value)[0]?.id||null;render()}
   else if(t.id==='resEval'){ui.evalId=t.value;render()}
@@ -1317,8 +1373,11 @@ async function makePdf(ev,studs,btn){
         if(!it.crits.length) cmPdf(it.id,6);
         for(const c of it.crits){
           const cl=doc.splitTextToSize(pdfSafe('- '+c.t),W-2*M-70); need(cl.length*4.3+2);
-          doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...mut);doc.text(cl,M+6,y);{const cvv=r.statut?null:r.niveaux?.[c.key];T(`${cvv!=null?nb(lvF(cvv)*c.pts)+' / ':''}${ptsTxt(c.pts)}`,W-M-54,y)}
-          const cv=r.statut?null:r.niveaux?.[c.key]; box(cv??null,y); y+=cl.length*4.3+1.8; cmPdf(c.key,12);
+          const raw=r.statut?null:r.niveaux?.[c.key], f=critVal(c,raw);
+          doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...mut);doc.text(cl,M+6,y);T(`${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}`,W-M-54,y);
+          if(f==null){doc.setTextColor(...mut);doc.setFont('helvetica','normal');T('-',W-M-20,y,{align:'center'})}
+          else{const vv=c.ty==='on'?(raw===3?3:0):lvlIdx(f);doc.setFillColor(...LC[vv]);doc.roundedRect(W-M-40,y-3.8,40,5.6,1.2,1.2,'F');doc.setTextColor(...(vv===3?[255,255,255]:ink));doc.setFont('helvetica','bold');doc.setFontSize(9);T(critLabel(c,raw),W-M-20,y,{align:'center'})}
+          y+=cl.length*4.3+1.8; cmPdf(c.key,12);
         }
       }
       if(qev&&!r.statut){y+=1;need(6);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...ink);T(`Barème : ${nb(n.pts||0)} / ${ptsTxt(n.max)}${n.max<n.tot-1e-9?` évalués (grille sur ${nb(n.tot)})`:''}`,W-M,y,{align:'right'});y+=5}
@@ -1351,7 +1410,7 @@ start();
 
 /* Installation comme application (fonctionne sur GitHub Pages, pas en ouvrant le fichier directement) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=12').catch(e=>console.warn('SW',e)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=13').catch(e=>console.warn('SW',e)));
 }
 </script>
 </body>
