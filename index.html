@@ -209,6 +209,54 @@ tr.click:hover td.n{color:var(--blue)}
 .chead .ctitle{flex:1;min-width:0}
 .chead .cam{width:60px;flex:none}
 .cell.sum{min-width:46px;flex:none}
+.cam.mini{min-height:46px;width:46px;flex:none;border-radius:8px}
+.cam.mini svg{width:20px;height:20px}
+.comp{border-left:5px solid var(--line)}
+.comp.st0{border-left-color:var(--l0)}.comp.st1{border-left-color:var(--l1)}.comp.st2{border-left-color:var(--l2)}.comp.st3{border-left-color:var(--l3)}.comp.st4{border-left-color:var(--l4)}
+.levels2 .comp.st3{border-left-color:#2E7D4F}
+.progline{display:flex;align-items:center;gap:10px;margin:-6px 0 12px;font-size:.82rem}
+.pbar{flex:1;height:8px;border-radius:4px;background:var(--soft);overflow:hidden}
+.pbar i{display:block;height:100%;background:var(--blue);border-radius:4px}
+.bilan{padding:12px 14px;display:flex;flex-direction:column;gap:6px}
+.brow{display:grid;grid-template-columns:52px 1fr 44px;gap:8px;align-items:center;font-size:.82rem}
+.bbar{height:10px;border-radius:5px;background:var(--soft);overflow:hidden}
+.bbar i{display:block;height:100%;border-radius:0 4px 4px 0}
+.b0{background:var(--l0)}.b1{background:var(--l1)}.b2{background:var(--l2)}.b3{background:var(--l3)}.b4{background:var(--l4)}
+.levels2 .b3{background:#2E7D4F}
+.bval{font-family:var(--f-mono);text-align:right;color:var(--muted)}
+.pill.dip-bts_bat{background:#FDE7D9;color:#8A3A0A}.pill.dip-bacpro{background:#E3ECF7;color:#1D4E89}
+.dipnote{font-size:.85rem;background:var(--soft);border-radius:8px;padding:8px 12px;margin:-6px 0 14px}
+.ana{display:flex;flex-direction:column;gap:14px;margin-bottom:14px}
+.ana h2{font-size:1.1rem}.ana h3{font-size:.92rem;margin:0 0 8px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:700px){.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.kpi{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:10px;padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.kpi span{font-size:.78rem;color:var(--muted)}.kpi b{font-family:var(--f-mono);font-size:1.5rem;font-weight:600;color:var(--blue);line-height:1.1}.kpi small{font-size:.78rem;color:var(--muted)}
+.keys{background:#F4F7EC;border:1px solid #D5E2B8;border-radius:10px;padding:12px 14px}
+.keys ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:4px;font-size:.9rem}
+.anagrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:800px){.anagrid{grid-template-columns:1fr}}
+.anabox{border:1px solid var(--line);border-radius:10px;padding:12px 14px;min-width:0}
+.irow{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:.84rem;padding:3px 0}
+.ilab{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ival{font-family:var(--f-mono);text-align:right}
+.stk{display:flex;gap:2px;height:14px;border-radius:4px;overflow:hidden;background:var(--soft)}
+.stk i{display:block;height:100%}
+.legend i.b0,.legend i.b1,.legend i.b2,.legend i.b3,.legend i.b4{width:12px;height:12px}
+.hist{display:flex;align-items:flex-end;gap:10px;height:140px;padding-top:6px}
+.hcol{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:4px;min-width:0}
+.hb{width:100%;max-width:56px;border-radius:4px 4px 0 0}
+.hn{font-family:var(--f-mono);font-weight:700;font-size:.95rem}
+.hl{font-size:.72rem;color:var(--muted);text-align:center;line-height:1.15}
+.anabox .sub{font-size:.78rem;font-weight:700;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.03em}
+.anabox .sub:first-of-type{margin-top:0}
+.sub.ok{color:#2E7D4F}.sub.ko{color:var(--warn-ink,#9A4A00)}
+.crow2{display:flex;justify-content:space-between;gap:10px;font-size:.86rem;padding:4px 0;border-bottom:1px dashed var(--line)}
+.crow2 b{white-space:nowrap;flex:none}.crow2.click{cursor:pointer}.crow2.click:hover{background:var(--soft)}
+.evo{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;font-size:.85rem;padding:4px 0;border-bottom:1px dashed var(--line);align-items:center}
+.delta{font-family:var(--f-mono);font-size:.8rem;font-weight:700;white-space:nowrap}
+.delta.up{color:#2E7D4F}.delta.down{color:var(--danger)}.delta.eq{color:var(--muted)}
+
 .cline.sub{padding-left:12px;border-left:3px solid var(--line)}
 .cline.sub .lv{min-height:46px}
 .cline.sub .ctitle{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:6px}
@@ -231,6 +279,9 @@ tr.click:hover td.n{color:var(--blue)}
 .cdel{min-height:32px;padding:0 10px;font-size:.78rem;margin-left:auto}
 .sheet .btn.big{min-height:56px;font-size:1.05rem;width:100%}
 .sheet .btn.big svg{width:22px;height:22px}
+.pdfopt{flex-direction:column;align-items:flex-start;height:auto;padding:10px 14px;gap:2px;text-align:left}
+.pdfopt small{font-weight:400;font-size:.8rem;opacity:.85}
+.pdfopt .sw{display:flex;gap:3px}.pdfopt .sw i{width:16px;height:8px;border-radius:2px}
 .levels2 .cline{grid-template-columns:minmax(0,1fr) 120px 120px 60px}
 .levels2 .cline.sub{grid-template-columns:minmax(0,1fr) 120px 120px 60px}
 @media (max-width:760px){.levels2 .cline{grid-template-columns:repeat(2,minmax(0,1fr)) 54px}.levels2 .cline.sub{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -256,6 +307,35 @@ tr.click:hover td.n{color:var(--blue)}
 .crow{flex-wrap:wrap}
 @media (max-width:760px){.chead{flex-wrap:wrap}.chead .ctitle{flex:1 1 100%}}
 .crow > input.inp{flex:1 1 200px}
+.stuedit{flex-wrap:wrap;gap:6px}
+.stuedit .inp{flex:1 1 140px;min-height:40px}
+.lbl{font-size:.85rem;font-weight:700;color:var(--muted)}
+.acts{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.actchip{display:flex;gap:8px;align-items:flex-start;border:1px solid var(--line);border-radius:8px;padding:8px 10px;background:var(--surface);font-size:.85rem;cursor:pointer;line-height:1.3}
+.actchip.on{border:2px solid var(--blue);background:var(--blue-soft)}
+.actchip input,.offhead input,.tylab input{width:20px;height:20px;flex:none;margin-top:1px}
+.compcard{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.compcard.on{border-color:var(--blue-line);box-shadow:inset 3px 0 0 var(--blue)}
+.compcard h3{font-size:.95rem;line-height:1.3}
+.picker{display:flex;flex-direction:column}
+.offrow{border-top:1px solid var(--line);padding:6px 0}
+.offrow:first-child{border-top:0}
+.offhead{display:flex;gap:8px;align-items:flex-start}
+.offtxt{flex:1;min-width:0;border:0;background:transparent;text-align:left;padding:0;font-size:.86rem;line-height:1.35;color:var(--ink)}
+.offrow.on .offtxt{font-weight:700}
+.offhead .pctin{flex:none}
+.offhead .pctin input{width:56px;min-height:36px}
+.offmeta{display:block;font-weight:400;font-size:.75rem;color:var(--blue);margin-top:2px}
+.tylist{display:flex;flex-direction:column;gap:4px;margin:6px 0 2px 28px}
+.tyrow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;justify-content:space-between;background:var(--bg);border-radius:8px;padding:6px 8px}
+.tyrow.on{background:var(--blue-soft)}
+.tylab{display:flex;gap:8px;align-items:flex-start;flex:1 1 220px;font-size:.85rem;line-height:1.3;cursor:pointer}
+.tag{display:inline-block;font-size:.68rem;font-weight:700;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:0 6px;margin-left:4px;vertical-align:1px}
+.tyopts{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.tyopts .pctin input{min-height:34px}
+.qofficial{border-top:1px dashed var(--line2);padding-top:6px;margin-left:36px;display:flex;flex-direction:column;gap:4px}
+.offh{font-size:.8rem;font-weight:700;color:var(--accent);margin:8px 0 0 12px;line-height:1.3}
+@media (max-width:640px){.tylist{margin-left:8px}.qofficial{margin-left:0}}
 /* overlays */
 .ov{position:fixed;inset:0;z-index:50;background:rgba(15,22,30,.85);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .ov img{max-width:100%;max-height:72vh;border-radius:8px}
@@ -299,7 +379,7 @@ const CONFIG = {
 /* ======================================================================
    2. RÉFÉRENTIEL BAC PRO GÉOMÈTRE (arrêté du 6 avril 2024)
    ====================================================================== */
-const COMPS = {
+let COMPS = {
   C01:['Gérer les informations liées à son intervention au sein d’un collectif de travail',['Les consignes et prescriptions sont respectées','Le site est identifié','Les informations (foncières, DT/DICT, portails, archives …) et les pièces complémentaires sont collectées et exploitables','La synthèse des données concessionnaires est réalisée (assemblage des plans concessionnaires sur un seul plan)','Les Business Process Model and Notation (BPMN) sont identifiés','La convention BIM/CIM est analysée','Le rôle des interlocuteurs et la hiérarchie est identifiée']],
   C02:['Choisir le matériel',['Le matériel est en adéquation avec l’activité à réaliser','Le matériel est prêt à être utilisé','La procédure de contrôle du fonctionnement est décrite','La signalisation est prévue en nombre suffisant et adaptée à l’intervention']],
   C03:['Intégrer les enjeux du développement durable',['L’identification des déchets/matériaux et leurs catégories sont conformes aux règles environnementales et la gestion des déchets respecte le principe 3RVE en vigueur dans l’entreprise','Les pratiques éco-responsables (volume des fichiers envoyés, tirages, stockage des données …) sont appliquées','Les mesures préventives adaptées sont proposées','Les matériels, matériaux choisis prennent en compte les exigences environnementales']],
@@ -315,8 +395,8 @@ const COMPS = {
   C13:['Matérialiser les réseaux',['Les affleurants (émergences) des réseaux existants sont repérés','Le marquage/piquetage est effectué dans son intégralité et respecte le tableau 3 de la norme NF P98-332','Les auto-contrôles sont réalisés','Le compte rendu de l’intervention est réalisé avec les éléments liés à la détection (fréquence, classe de précision par réseau détecté, masque, réseau non identifié, réseaux détectés avec code couleur, symbolique, profondeur, plan, photos …)']],
   C14:['Rendre compte oralement ou par écrit',['Le langage utilisé est approprié aux interlocuteurs','Le support et les outils sont adaptés','Le vocabulaire technique est maîtrisé','Les informations écrites transmises sont exploitables','Les contributions sur les plateformes collaboratives sont exploitables']]
 };
-const CODES = Object.keys(COMPS);
-const ACTS = [
+let CODES = Object.keys(COMPS);
+let ACTS = [
   {id:'1.1',name:'Préparation et organisation des interventions',pole:'Pôle 1 · Préparation et mission foncière',unit:'U2',comps:['C01','C02','C03','C04','C05']},
   {id:'1.2',name:'Prestations topographiques dans le cadre d’une mission foncière',pole:'Pôle 1 · Préparation et mission foncière',unit:'U2',comps:['C01','C02','C03','C04','C05']},
   {id:'2.1',name:'Réalisation d’un levé topographique',pole:'Pôle 2 · Topographie',unit:'U31',comps:['C06','C07']},
@@ -327,7 +407,7 @@ const ACTS = [
   {id:'3.1',name:'Détection et matérialisation des réseaux',pole:'Pôle 3 · Détection de réseaux',unit:'U32',comps:['C12','C13','C14']}
 ];
 ACTS.forEach(a=>{['C03','C14'].forEach(t=>{if(!a.comps.includes(t))a.comps.push(t)});a.comps.sort()});
-const UNITS = [
+let UNITS = [
   {id:'U2',name:'Préparation et mission foncière',comps:['C01','C02','C03','C04','C05']},
   {id:'U31',name:'Activités topographiques et traitement de données',comps:['C06','C07','C08','C09','C10','C11']},
   {id:'U32',name:'Détection de réseaux',comps:['C12','C13','C14']}
@@ -337,55 +417,98 @@ const LEVELS = [{n:'Non acquis',a:'NA',f:0},{n:'Fragile',a:'F',f:1/3},{n:'Satisf
 let CUR={aff:'note20',ech:4};
 const AFF_LBL={note20:'note /20',pourcent:'pourcentage',niveau:'niveau seul'};
 const evMeta = ev=> (ev?.comps||[]).find(c=>c&&c.meta)||{};
-const setCur = ev=>{const m=evMeta(ev);CUR={aff:m.affichage||ev?.affichage||S.affichage,ech:m.echelle||ev?.echelle||S.echelle};return CUR};
+const setCur = ev=>{if(ev&&ev.class_id&&typeof S!=='undefined')useDip(dipOf(ev.class_id));const m=evMeta(ev);CUR={aff:m.affichage||ev?.affichage||S.affichage,ech:m.echelle||ev?.echelle||S.echelle};return CUR};
 const lvOrder = ()=> CUR.ech===2 ? [3,0] : CUR.ech===5 ? [0,1,4,2,3] : [0,1,2,3];
 /* Libellés selon l'échelle de l'évaluation : en « Validé / Non validé », 3 = ✓ et 0 = ✗ */
 const lvLab = i=> CUR.ech===2 ? (i===3?{n:'Validé',a:'✓',h:'✓ Validé'}:{n:'Non validé',a:'✗',h:'✗ Non validé'}) : LEVELS[i];
 const echLbl = e=> e===2 ? 'validé / non validé' : e+' niveaux';
 const lvF = v=> LEVELS[v]?.f ?? v/3;
 const TYPES = ['TP terrain','Contrôle écrit','DAO / CAO','Oral'];
-/* Banque de critères types. Chaque critère : [texte, points, type]
-   type 'o' = Oui / Non · nombre n = réussites « x sur n » · absent = niveau (4 ou 5 niveaux de l'évaluation) */
-const BANK = [
- {id:'secu',titre:'Sécurité et comportement (transversal)',act:null,g:[
-  ['C06',[['Gilet haute visibilité porté et fermé',.5,'o'],['Chaussures de sécurité portées',.5,'o'],['Casque porté sur chantier',.5,'o'],['Cônes posés autour de la station',.5,'o'],['Rubalise ou barrières autour de la zone de travail',.5,'o'],['Panneau de signalisation posé en voirie',.5,'o'],['Instrument jamais laissé seul sur le trépied',.5,'o'],['Trépied hors des zones de passage',.5,'o'],['Instrument retiré du trépied pour les déplacements',.5,'o'],['Instrument transporté dans sa mallette',.5,'o'],['Porte-prisme ou porte-mire face à la circulation',.5,'o']]],
-  ['C03',[['Piquets inutiles retirés',.5,'o'],['Clous, bombes et emballages récupérés',.5,'o'],['Déchets triés',.5,'o']]],
-  ['C02',[['Matériel rendu complet',.5,'o'],['Matériel rendu propre et rangé',.5,'o'],['Batteries mises en charge au retour',.5,'o']]],
-  ['C14',[['Vocabulaire technique juste à l’oral',1],['Compte rendu : objectif énoncé',.5,'o'],['Compte rendu : méthode décrite',.5],['Compte rendu : résultats présentés',.5],['Compte rendu : contrôles présentés',.5],['Compte rendu : conclusion rédigée',.5]]]]},
- {id:'prep',titre:'Préparation de l’intervention',act:'1.1',g:[
-  ['C01',[['Objectif de la mission reformulé',1],['Livrable attendu identifié',1,'o'],['Tolérance de la consigne notée',1,'o'],['Délai noté',.5,'o'],['Plan de situation récupéré',1,'o'],['Fiches des points connus récupérées',1,'o'],['DT/DICT consultées si nécessaire',1,'o'],['Opérateur désigné',.5,'o'],['Porte-prisme ou porte-mire désigné',.5,'o'],['Secrétaire désigné',.5,'o'],['Rotation des rôles prévue',.5,'o']]],
-  ['C02',[['Instrument prévu',.5,'o'],['Trépied prévu',.5,'o'],['Prisme et canne, ou mire et crapaud prévus',.5,'o'],['Carnet ou tablette prévu',.5,'o'],['Piquets, massette et bombe prévus',.5,'o'],['Batteries chargées',1,'o'],['Nivelle contrôlée',1,'o'],['Constante de prisme vérifiée',.5,'o'],['Date et heure de l’appareil correctes',.5,'o'],['Cônes prévus',.5,'o'],['Un gilet par élève prévu',.5,'o'],['Panneaux prévus si voirie',.5,'o']]],
-  ['C03',[['Impressions limitées au nécessaire',.5,'o'],['Fichiers au bon format',.5,'o']]]]},
- {id:'leve',titre:'Levé tachéométrique',act:'2.1',g:[
-  ['C07',[['Plomb laser sur le point',1,2],['Nivelle électronique calée',1,2],['Hauteur d’appareil mesurée',.5,2],['Hauteur d’appareil saisie',.5,2],['Visée sur une première référence connue',1,2],['Visée de contrôle sur une deuxième référence',1,2],['Écart de contrôle noté',.5,'o'],['Écart de contrôle dans la tolérance',1,2],['Hauteur de prisme saisie à chaque changement',1],['Constante de prisme correcte',.5,'o'],['Codes de la charte utilisés',1],['Lignes ouvertes et fermées correctes',1],['Bordures levées',.5],['Angles de bâti levés',.5],['Regards et affleurants levés',.5],['Arbres et mobilier levés',.5],['Points aux ruptures de pente',1],['Croquis orienté',.5,'o'],['Numéros du croquis identiques à ceux de l’appareil',1],['Détails cotés sur le croquis',.5],['Référence revisée en fin de station',1,2],['Point commun entre deux stations',.5,'o'],['Fichier nommé date_groupe',.5,'o'],['Export fait avant de quitter le terrain',.5,'o']]],
-  ['C06',[['Visées hors de la circulation',.5,'o']]]]},
- {id:'niv',titre:'TP nivellement direct',act:'2.1',g:[
-  ['C07',[['Trépied stable, pieds enfoncés',.5,3],['Nivelle sphérique centrée',1,3],['Trépied non touché pendant les lectures',.5,3],['Portées arrière et avant équilibrées',1,3],['Portée maximale respectée',1,'o'],['Nivelle de mire calée pendant la lecture',1,6],['Crapaud posé à chaque point de changement',1,2],['Crapaud non déplacé entre arrière et avant',1,2],['Lectures justes au millimètre',2,6],['Fils stadimétriques lus',1,6],['Fil niveleur contrôlé par la moyenne des fils',1,6],['En-tête du carnet complet',.5,'o'],['Carnet sans gomme ni correcteur',.5,'o'],['Ratures barrées et lisibles',.5]]],
-  ['C10',[['Contrôle arithmétique fait',1,'o'],['ΣAR − ΣAV = Z arrivée − Z départ',1,'o'],['Fermeture calculée',1,'o'],['Fermeture comparée à la tolérance',1,'o'],['Correction répartie',1],['Altitudes données au millimètre',1]]]]},
- {id:'chem',titre:'TP cheminement polygonal',act:'2.1',g:[
-  ['C07',[['Stations intervisibles',1,'o'],['Sommets matérialisés (clou, piquet)',1,4],['Sommets numérotés',.5,'o'],['Centrage sur chaque sommet',1,4],['Calage sur chaque sommet',.5,4],['Hauteurs mesurées',.5,4],['Angles lus en cercle gauche et cercle droit',2,4],['Distances mesurées aller et retour',1,4],['Stations et visées arrière / avant notées',1],['Numéros cohérents',.5,'o']]],
-  ['C10',[['Gisements calculés de proche en proche',1],['Fermeture angulaire calculée',1,'o'],['Fermeture angulaire dans la tolérance',1,'o'],['Compensation angulaire faite',1],['ΔE et ΔN calculés',1],['Fermeture planimétrique calculée',1,'o'],['Compensation planimétrique faite',1],['Coordonnées finales justes',1,4],['Arrivée contrôlée sur le point connu',1,'o']]]]},
- {id:'slib',titre:'TP station libre',act:'2.1',g:[
-  ['C07',[['Vue sur les références',.5,'o'],['Vue sur la zone de travail',.5,'o'],['Références réparties autour de la station',1],['Au moins 3 références visées',1,'o'],['Une référence en surabondance',1,'o'],['Numéros des références vérifiés sur les fiches',1,'o'],['Coordonnées des références vérifiées',1,'o'],['Hauteur d’appareil correcte',.5,'o'],['Hauteur de prisme correcte',.5,'o'],['Visée sur un point de contrôle non utilisé dans le calcul',1,'o'],['Écart de contrôle dans la tolérance',1,'o'],['Station enregistrée et nommée',.5,'o']]],
-  ['C10',[['Résidus lus',1,'o'],['Écarts-types lus',1,'o'],['Référence fautive écartée si besoin',1]]]]},
- {id:'gnss',titre:'Géoréférencement GNSS',act:'2.2',g:[
-  ['C09',[['Fiches IGN des repères récupérées',.5,'o'],['Repères retrouvés sur le terrain',.5,'o'],['Système demandé paramétré (Lambert 93 ou CC48)',1,'o'],['Grille altimétrique paramétrée',.5,'o'],['Connexion au réseau de correction',1,'o'],['Hauteur d’antenne mesurée',.5,3],['Bon type de mesure de hauteur choisi',.5,'o'],['Solution FIXE avant chaque mesure',1,3],['Précisions horizontale et verticale contrôlées',1,3],['Nivelle de la canne calée',1,3],['Durée d’observation respectée',.5,3],['Contrôle sur un repère connu',1,'o'],['Écart de contrôle dans la tolérance',1,'o'],['Points matérialisés',.5,3],['Croquis de repérage fait',.5,'o'],['Cotes de rattachement sur le croquis',.5]]],
-  ['C06',[['Canne protégée lors des déplacements',.5,'o']]]]},
- {id:'impl',titre:'Implantation',act:'2.3',g:[
-  ['C08',[['Gisements calculés justes',1,4],['Distances calculées justes',1,4],['Coordonnées des points vérifiées',1,'o'],['Distance entre deux repères contrôlée',1,'o'],['Station contrôlée sur une référence',1,'o'],['Piquet posé',.5,4],['Clou centré',.5,4],['Point numéroté',.5,4],['Axes reportés hors emprise (chaises)',1],['Écart relevé pour chaque point',1,4],['Écarts dans la tolérance',2,4],['Distances entre points implantés contrôlées',1],['Contrôle depuis une autre station',1,'o']]],
-  ['C06',[['Piquets visibles',.5,'o'],['Rien de saillant dans les passages',.5,'o']]]]},
- {id:'reco',titre:'Récolement',act:'2.4',g:[
-  ['C07',[['Ouvrages repérés sur le plan projet',.5,'o'],['Liste des ouvrages préparée',.5,'o'],['Fils d’eau levés',1,4],['Tampons levés',1,4],['Regards levés',.5,4],['Diamètres relevés',.5,4],['Matériaux relevés',.5,4],['Profondeurs relevées',.5,4],['Sens d’écoulement noté',.5],['Classe de précision de la consigne respectée',1,'o'],['Croquis de chaque ouvrage',.5,4],['Photo de chaque ouvrage',.5,4],['Numéro de l’ouvrage sur croquis et photo',.5,'o'],['Point de contrôle levé',.5,'o'],['Cohérence des pentes vérifiée',.5,'o']]]]},
- {id:'trait',titre:'Traitement des données (calculs et DAO)',act:'2.5',g:[
-  ['C10',[['Fichier brut conservé',.5,'o'],['Nombre de points vérifié après import',.5,'o'],['Codes contrôlés',1],['Codes corrigés',.5],['Points aberrants repérés',.5],['Gisements justes',1,5],['Distances justes',1,5],['Surfaces justes',1,2],['Coordonnées justes',1,5],['Fermetures contrôlées',1,'o'],['Comparaison avec le croquis',.5,'o'],['Fichiers nommés date_projet_version',.5,'o'],['Sauvegarde sur le réseau',.5,'o']]],
-  ['C11',[['Calques normalisés',1],['Symboles corrects',1],['Lignes correctement jointes',1],['Cartouche complet',1],['Légende présente',.5,'o'],['Échelle indiquée',.5,'o'],['Nord indiqué',.5,'o'],['Système de coordonnées indiqué',.5,'o']]]]},
- {id:'det',titre:'Détection et marquage des réseaux',act:'3.1',g:[
-  ['C12',[['DT/DICT lues',1,'o'],['Réseaux attendus listés',1,'o'],['Affleurants repérés',1],['Mode actif ou passif adapté',1,'o'],['Fréquence notée',.5,'o'],['Tracé suivi sur toute l’emprise',2],['Changements de direction marqués',1],['Profondeur mesurée à intervalles réguliers',1],['Profondeur mesurée aux changements de direction',.5],['Passages croisés réalisés',1,'o'],['Comparaison avec les plans',.5,'o']]],
-  ['C13',[['Couleurs NF P98-332 respectées',1,'o'],['Marquage continu et lisible',1],['Réseaux non identifiés marqués',.5,'o']]],
-  ['C14',[['Classe de précision indiquée par réseau',1,'o'],['Fréquences notées dans le compte rendu',.5,'o'],['Réseaux non identifiés signalés',.5,'o']]]]}
-];
-/* Type d'un critère de la banque vers le format de la grille */
-const bankCrit = ([t,p,ty])=> ({t, pts:p, ty: ty==='o'?'on' : typeof ty==='number'?'xn':'lv', n: typeof ty==='number'?ty:null});
+/* Critères types (mesurables) rangés sous les critères officiels du référentiel.
+   TY[compétence][n° du critère officiel] = [[texte, points, type, TP], …]
+   type : 'o' = Oui / Non · nombre n = réussites « x sur n » · null = niveau */
+let TP_TAGS = ['Préparation','Sécurité','Levé','Nivellement','Cheminement','Station libre','GNSS','Implantation','Récolement','Traitement','Détection','Compte rendu'];
+let TY = {
+ C01:{
+  0:[['Objectif de la mission reformulé',1,null,'Préparation'],['Livrable attendu identifié',1,'o','Préparation'],['Tolérance de la consigne notée',1,'o','Préparation'],['Délai noté',.5,'o','Préparation']],
+  1:[['Plan de situation récupéré',1,'o','Préparation']],
+  2:[['Fiches des points connus récupérées',1,'o','Préparation'],['DT/DICT consultées si nécessaire',1,'o','Préparation']],
+  6:[['Opérateur désigné',.5,'o','Préparation'],['Porte-prisme ou porte-mire désigné',.5,'o','Préparation'],['Secrétaire désigné',.5,'o','Préparation'],['Rotation des rôles prévue',.5,'o','Préparation']]},
+ C02:{
+  0:[['Instrument prévu',.5,'o','Préparation'],['Trépied prévu',.5,'o','Préparation'],['Prisme et canne, ou mire et crapaud prévus',.5,'o','Préparation'],['Carnet ou tablette prévu',.5,'o','Préparation'],['Piquets, massette et bombe prévus',.5,'o','Préparation']],
+  1:[['Batteries chargées',1,'o','Préparation'],['Date et heure de l’appareil correctes',.5,'o','Préparation'],['Matériel rendu complet',.5,'o','Sécurité'],['Matériel rendu propre et rangé',.5,'o','Sécurité'],['Batteries mises en charge au retour',.5,'o','Sécurité']],
+  2:[['Nivelle contrôlée',1,'o','Préparation'],['Constante de prisme vérifiée',.5,'o','Préparation']],
+  3:[['Cônes prévus',.5,'o','Préparation'],['Un gilet par élève prévu',.5,'o','Préparation'],['Panneaux prévus si voirie',.5,'o','Préparation']]},
+ C03:{
+  0:[['Piquets inutiles retirés',.5,'o','Sécurité'],['Clous, bombes et emballages récupérés',.5,'o','Sécurité'],['Déchets triés',.5,'o','Sécurité']],
+  1:[['Impressions limitées au nécessaire',.5,'o','Préparation'],['Fichiers au bon format',.5,'o','Préparation']]},
+ C06:{
+  1:[['Gilet haute visibilité porté et fermé',.5,'o','Sécurité'],['Chaussures de sécurité portées',.5,'o','Sécurité'],['Casque porté sur chantier',.5,'o','Sécurité'],['Cônes posés autour de la station',.5,'o','Sécurité'],['Rubalise ou barrières autour de la zone de travail',.5,'o','Sécurité'],['Panneau de signalisation posé en voirie',.5,'o','Sécurité'],['Piquets d’implantation visibles',.5,'o','Implantation']],
+  2:[['Rien de saillant dans les passages',.5,'o','Implantation']],
+  4:[['Instrument jamais laissé seul sur le trépied',.5,'o','Sécurité'],['Trépied hors des zones de passage',.5,'o','Sécurité'],['Instrument retiré du trépied pour les déplacements',.5,'o','Sécurité'],['Instrument transporté dans sa mallette',.5,'o','Sécurité'],['Porte-prisme ou porte-mire face à la circulation',.5,'o','Sécurité'],['Visées hors de la circulation',.5,'o','Levé'],['Canne GNSS protégée lors des déplacements',.5,'o','GNSS']]},
+ C07:{
+  0:[['Stations intervisibles',1,'o','Cheminement'],['Vue sur les références',.5,'o','Station libre'],['Vue sur la zone de travail',.5,'o','Station libre']],
+  1:[['Numéros des références vérifiés sur les fiches',1,'o','Station libre'],['Coordonnées des références vérifiées',1,'o','Station libre'],['Ouvrages repérés sur le plan projet',.5,'o','Récolement']],
+  2:[['Liste des ouvrages préparée',.5,'o','Récolement']],
+  3:[['Visée sur une première référence connue',1,2,'Levé'],['Sommets matérialisés (clou, piquet)',1,4,'Cheminement'],['Sommets numérotés',.5,'o','Cheminement'],['Références réparties autour de la station',1,null,'Station libre'],['Au moins 3 références visées',1,'o','Station libre']],
+  4:[['Plomb laser sur le point',1,2,'Levé'],['Nivelle électronique calée',1,2,'Levé'],['Hauteur d’appareil mesurée',.5,2,'Levé'],['Hauteur d’appareil saisie',.5,2,'Levé'],['Hauteur de prisme saisie à chaque changement',1,null,'Levé'],['Constante de prisme correcte',.5,'o','Levé'],
+     ['Trépied stable, pieds enfoncés',.5,3,'Nivellement'],['Nivelle sphérique centrée',1,3,'Nivellement'],['Trépied non touché pendant les lectures',.5,3,'Nivellement'],['Portées arrière et avant équilibrées',1,3,'Nivellement'],['Portée maximale respectée',1,'o','Nivellement'],['Nivelle de mire calée pendant la lecture',1,6,'Nivellement'],['Crapaud posé à chaque point de changement',1,2,'Nivellement'],['Crapaud non déplacé entre arrière et avant',1,2,'Nivellement'],
+     ['Centrage sur chaque sommet',1,4,'Cheminement'],['Calage sur chaque sommet',.5,4,'Cheminement'],['Hauteurs mesurées',.5,4,'Cheminement'],['Angles lus en cercle gauche et cercle droit',2,4,'Cheminement'],
+     ['Hauteur d’appareil correcte',.5,'o','Station libre'],['Hauteur de prisme correcte',.5,'o','Station libre']],
+  5:[['Codes de la charte utilisés',1,null,'Levé'],['Lignes ouvertes et fermées correctes',1,null,'Levé'],['Bordures levées',.5,null,'Levé'],['Angles de bâti levés',.5,null,'Levé'],['Regards et affleurants levés',.5,null,'Levé'],['Arbres et mobilier levés',.5,null,'Levé'],['Points aux ruptures de pente',1,null,'Levé'],['Fichier nommé date_groupe',.5,'o','Levé'],['Export fait avant de quitter le terrain',.5,'o','Levé'],
+     ['Lectures justes au millimètre',2,6,'Nivellement'],['En-tête du carnet complet',.5,'o','Nivellement'],['Carnet sans gomme ni correcteur',.5,'o','Nivellement'],['Ratures barrées et lisibles',.5,null,'Nivellement'],
+     ['Stations et visées arrière / avant notées',1,null,'Cheminement'],['Numéros cohérents',.5,'o','Cheminement'],['Station enregistrée et nommée',.5,'o','Station libre'],
+     ['Fils d’eau levés',1,4,'Récolement'],['Tampons levés',1,4,'Récolement'],['Regards levés',.5,4,'Récolement'],['Classe de précision de la consigne respectée',1,'o','Récolement']],
+  6:[['Diamètres relevés',.5,4,'Récolement'],['Matériaux relevés',.5,4,'Récolement'],['Profondeurs relevées',.5,4,'Récolement'],['Sens d’écoulement noté',.5,null,'Récolement']],
+  7:[['Visée de contrôle sur une deuxième référence',1,2,'Levé'],['Écart de contrôle noté',.5,'o','Levé'],['Écart de contrôle dans la tolérance',1,2,'Levé'],['Référence revisée en fin de station',1,2,'Levé'],['Point commun entre deux stations',.5,'o','Levé'],
+     ['Fils stadimétriques lus',1,6,'Nivellement'],['Fil niveleur contrôlé par la moyenne des fils',1,6,'Nivellement'],['Distances mesurées aller et retour',1,4,'Cheminement'],
+     ['Une référence en surabondance',1,'o','Station libre'],['Visée sur un point de contrôle non utilisé dans le calcul',1,'o','Station libre'],['Écart de contrôle dans la tolérance',1,'o','Station libre'],
+     ['Point de contrôle levé',.5,'o','Récolement'],['Cohérence des pentes vérifiée',.5,'o','Récolement']],
+  8:[['Croquis orienté',.5,'o','Levé'],['Numéros du croquis identiques à ceux de l’appareil',1,null,'Levé'],['Détails cotés sur le croquis',.5,null,'Levé'],['Croquis de chaque ouvrage',.5,4,'Récolement'],['Photo de chaque ouvrage',.5,4,'Récolement'],['Numéro de l’ouvrage sur croquis et photo',.5,'o','Récolement']]},
+ C08:{
+  1:[['Distance entre deux repères contrôlée',1,'o','Implantation']],
+  2:[['Station contrôlée sur une référence',1,'o','Implantation']],
+  3:[['Gisements calculés justes',1,4,'Implantation'],['Distances calculées justes',1,4,'Implantation'],['Coordonnées des points vérifiées',1,'o','Implantation']],
+  5:[['Piquet posé',.5,4,'Implantation'],['Clou centré',.5,4,'Implantation'],['Point numéroté',.5,4,'Implantation'],['Axes reportés hors emprise (chaises)',1,null,'Implantation'],['Écarts dans la tolérance',2,4,'Implantation']],
+  6:[['Contrôle depuis une autre station',1,'o','Implantation']],
+  8:[['Écart relevé pour chaque point',1,4,'Implantation'],['Distances entre points implantés contrôlées',1,null,'Implantation']]},
+ C09:{
+  1:[['Fiches IGN des repères récupérées',.5,'o','GNSS'],['Repères retrouvés sur le terrain',.5,'o','GNSS']],
+  3:[['Points matérialisés',.5,3,'GNSS']],
+  4:[['Système demandé paramétré (Lambert 93 ou CC48)',1,'o','GNSS'],['Grille altimétrique paramétrée',.5,'o','GNSS'],['Connexion au réseau de correction',1,'o','GNSS'],['Hauteur d’antenne mesurée',.5,3,'GNSS'],['Bon type de mesure de hauteur choisi',.5,'o','GNSS'],['Nivelle de la canne calée',1,3,'GNSS']],
+  5:[['Solution FIXE avant chaque mesure',1,3,'GNSS'],['Précisions horizontale et verticale contrôlées',1,3,'GNSS'],['Durée d’observation respectée',.5,3,'GNSS']],
+  7:[['Contrôle sur un repère connu',1,'o','GNSS'],['Écart de contrôle dans la tolérance',1,'o','GNSS']],
+  8:[['Croquis de repérage fait',.5,'o','GNSS'],['Cotes de rattachement sur le croquis',.5,null,'GNSS']]},
+ C10:{
+  1:[['Fichier brut conservé',.5,'o','Traitement'],['Nombre de points vérifié après import',.5,'o','Traitement']],
+  2:[['Codes contrôlés',1,null,'Traitement'],['Codes corrigés',.5,null,'Traitement'],['Points aberrants repérés',.5,null,'Traitement']],
+  4:[['Fermeture du nivellement calculée',1,'o','Nivellement'],['Correction répartie',1,null,'Nivellement'],['Altitudes données au millimètre',1,null,'Nivellement'],
+     ['Gisements calculés de proche en proche',1,null,'Cheminement'],['Fermeture angulaire calculée',1,'o','Cheminement'],['Compensation angulaire faite',1,null,'Cheminement'],['ΔE et ΔN calculés',1,null,'Cheminement'],['Fermeture planimétrique calculée',1,'o','Cheminement'],['Compensation planimétrique faite',1,null,'Cheminement'],
+     ['Gisements justes',1,5,'Traitement'],['Distances justes',1,5,'Traitement'],['Surfaces justes',1,2,'Traitement'],['Coordonnées justes',1,5,'Traitement']],
+  6:[['Contrôle arithmétique fait',1,'o','Nivellement'],['ΣAR − ΣAV = Z arrivée − Z départ',1,'o','Nivellement'],['Fermeture comparée à la tolérance',1,'o','Nivellement'],
+     ['Fermeture angulaire dans la tolérance',1,'o','Cheminement'],['Coordonnées finales justes',1,4,'Cheminement'],['Arrivée contrôlée sur le point connu',1,'o','Cheminement'],
+     ['Résidus lus',1,'o','Station libre'],['Écarts-types lus',1,'o','Station libre'],['Référence fautive écartée si besoin',1,null,'Station libre'],
+     ['Fermetures contrôlées',1,'o','Traitement'],['Comparaison avec le croquis',.5,'o','Traitement']],
+  8:[['Fichiers nommés date_projet_version',.5,'o','Traitement'],['Sauvegarde sur le réseau',.5,'o','Traitement']]},
+ C11:{
+  0:[['Lignes correctement jointes',1,null,'Traitement']],
+  2:[['Calques normalisés',1,null,'Traitement'],['Symboles corrects',1,null,'Traitement']],
+  3:[['Cartouche complet',1,null,'Traitement'],['Légende présente',.5,'o','Traitement'],['Échelle indiquée',.5,'o','Traitement'],['Nord indiqué',.5,'o','Traitement'],['Système de coordonnées indiqué',.5,'o','Traitement']]},
+ C12:{
+  2:[['DT/DICT lues',1,'o','Détection'],['Réseaux attendus listés',1,'o','Détection']],
+  3:[['Affleurants repérés',1,null,'Détection']],
+  4:[['Mode actif ou passif adapté',1,'o','Détection'],['Fréquence notée',.5,'o','Détection']],
+  5:[['Tracé suivi sur toute l’emprise',2,null,'Détection'],['Changements de direction marqués',1,null,'Détection'],['Profondeur mesurée à intervalles réguliers',1,null,'Détection'],['Profondeur mesurée aux changements de direction',.5,null,'Détection']],
+  6:[['Passages croisés réalisés',1,'o','Détection'],['Comparaison avec les plans',.5,'o','Détection']]},
+ C13:{
+  1:[['Couleurs NF P98-332 respectées',1,'o','Détection'],['Marquage continu et lisible',1,null,'Détection'],['Réseaux non identifiés marqués',.5,'o','Détection']],
+  3:[['Classe de précision indiquée par réseau',1,'o','Détection'],['Fréquences notées dans le compte rendu',.5,'o','Détection'],['Réseaux non identifiés signalés',.5,'o','Détection']]},
+ C14:{
+  2:[['Vocabulaire technique juste à l’oral',1,null,'Compte rendu']],
+  3:[['Compte rendu : objectif énoncé',.5,'o','Compte rendu'],['Compte rendu : méthode décrite',.5,null,'Compte rendu'],['Compte rendu : résultats présentés',.5,null,'Compte rendu'],['Compte rendu : contrôles présentés',.5,null,'Compte rendu'],['Compte rendu : conclusion rédigée',.5,null,'Compte rendu']]}
+};
+const tyOf = (code,k)=> (TY[code]&&TY[code][k])||[];
+const tyCrit = (x,o)=> ({t:x[0], pts:x[1], ty: x[2]==='o'?'on' : typeof x[2]==='number'?'xn':'lv', n: typeof x[2]==='number'?x[2]:null, o});
 
 const DEFAULT_FAV = ['Bonne autonomie.','Auto-contrôles à systématiser.','Croquis peu exploitable.','Travail soigné.','Consignes de sécurité à respecter.'];
 
@@ -407,25 +530,91 @@ const KW = {
   C13:['marquage|4','piquetage|2','peinture','p98|3','code couleur|2','materialiser les reseaux|3'],
   C14:['compte rendu|3','compte-rendu|3',' oral|3','expliqu|2','justifi|2','rendre compte|3','present','rapport','vocabulaire|2','communiq|2','argument','redig']
 };
-const KWP = Object.fromEntries(Object.entries(KW).map(([c,l])=>[c,l.map(k=>{const [w,p]=k.split('|');return [w,+(p||1)]})]));
+let KWP = Object.fromEntries(Object.entries(KW).map(([c,l])=>[c,l.map(k=>{const [w,p]=k.split('|');return [w,+(p||1)]})]));
 function suggestComp(t){
   const x=' '+norm(t).replace(/[^a-z0-9%-]+/g,' ')+' ';
+  if(CODES.length===1) return CODES[0];
   let best=null,bs=0;
   for(const c of CODES){let s=0;for(const [k,w] of KWP[c]) if(x.includes(k)) s+=w; if(s>bs){bs=s;best=c}}
   return best;
 }
-const ACT_KW = {'1.1':['prepar','organis'],'1.2':['foncier','bornage','cadastr','division'],'2.1':['nivellement',' leve','topographique','cheminement'],'2.2':['georef','gnss','rattach'],'2.3':['implant'],'2.4':['recolement'],'2.5':['traitement','dao','dessin'],'3.1':['reseau','detect']};
+let ACT_KW = {'1.1':['prepar','organis'],'1.2':['foncier','bornage','cadastr','division'],'2.1':['nivellement',' leve','topographique','cheminement'],'2.2':['georef','gnss','rattach'],'2.3':['implant'],'2.4':['recolement'],'2.5':['traitement','dao','dessin'],'3.1':['reseau','detect']};
 function suggestAct(items){
   const txt=' '+norm(items.map(i=>i.texte).join(' ')).replace(/[^a-z0-9]+/g,' ')+' ';
-  let best='1.1',bs=-1;
+  let best=ACTS[0].id,bs=-1;
   for(const a of ACTS){
     let s=0;
-    items.forEach(i=>{if(i.comp&&!['C03','C06','C14'].includes(i.comp)&&a.comps.includes(i.comp))s+=2});
+    items.forEach(i=>{if(i.comp&&!REF.TRANSV.includes(i.comp)&&a.comps.includes(i.comp))s+=2});
     (ACT_KW[a.id]||[]).forEach(k=>{if(txt.includes(k))s+=3});
     if(s>bs){bs=s;best=a.id}
   }
   return best;
 }
+/* ======================================================================
+   2 bis. RÉFÉRENTIEL BTS BÂTIMENT (session 2025) · Bloc 4, épreuve E8
+   Seule la compétence de topographie C14 est reprise.
+   ====================================================================== */
+const APP_V='21';
+const REFS = {
+  bacpro:{name:'Bac Pro Géomètre',short:'Bac Pro',src:'Arrêté du 6 avril 2024 · Annexe III, référentiel de compétences',actLbl:'Activités évaluées (une ou plusieurs)',actWord:'Activité',
+    COMPS,CODES,ACTS,UNITS,TY,TP_TAGS,KWP,ACT_KW,TRANSV:['C03','C06','C14']}
+};
+{
+  const COMPS={C14:['Implanter et vérifier les caractéristiques géométriques des ouvrages',[
+    'Des points ou des axes sont implantés : les travaux d’implantation sont préparés',
+    'Des points ou des axes sont implantés : les données d’implantation et de contrôle sont établies de manière informatique',
+    'Des points ou des axes sont implantés : les implantations sont réalisées',
+    'Des points ou des axes sont implantés : les implantations sont contrôlées',
+    'Les traits de niveau sont positionnés',
+    'Les interfaces sont validées',
+    'Des coffrages, des inserts, sont tracés pour les ouvrages courants',
+    'Les relevés d’ouvrages sont réalisés suivant un plan de contrôle dont les tolérances sont précisées (géométrie, dimensions, positionnement)']]};
+  const P='E8 · Contrôle qualité et réception des ouvrages (A4.1 Réception et implantation)';
+  const ACTS=[
+    {id:'T1',name:'Implantation planimétrique (axes, coffrages, inserts, réservations)',pole:P,unit:'E8',comps:['C14']},
+    {id:'T2',name:'Implantation altimétrique (niveaux, trait de 1 m NGF, nivellement direct)',pole:P,unit:'E8',comps:['C14']},
+    {id:'T3',name:'Relevé et contrôle d’ouvrages existants',pole:P,unit:'E8',comps:['C14']}];
+  const UNITS=[{id:'E8',name:'Contrôle qualité et réception des ouvrages (partie C14, 3 h)',comps:['C14']}];
+  const TP_TAGS=['Préparation','Matériel','Sécurité','Niveau','Laser','Tachéomètre','Méthode manuelle','Traits de niveau','Relevé - contrôle','Tolérances','Carnet','Calculs nivellement','Calculs implantation','Calculs contrôle'];
+  const ACT_TAGS={T1:['Préparation','Matériel','Sécurité','Tachéomètre','Méthode manuelle','Tolérances','Carnet','Calculs implantation','Calculs contrôle'],T2:['Préparation','Matériel','Sécurité','Niveau','Laser','Traits de niveau','Tolérances','Carnet','Calculs nivellement','Calculs contrôle'],T3:['Préparation','Matériel','Sécurité','Tachéomètre','Niveau','Laser','Méthode manuelle','Relevé - contrôle','Tolérances','Carnet','Calculs nivellement','Calculs contrôle']};
+  const TY={C14:{
+    0:[['Plan d’implantation et cotes lus correctement',1,null,'Préparation'],['Repères de référence identifiés sur le terrain',1,'o','Préparation'],['Méthode d’implantation choisie et justifiée',1,null,'Préparation'],['Croquis d’implantation préparé',1,null,'Préparation'],['Rôles répartis (opérateur, porte-mire ou porte-prisme, secrétaire)',.5,'o','Préparation'],
+       ['Tolérance demandée notée avant de commencer',.5,'o','Tolérances'],['Précision du matériel comparée à la tolérance',1,'o','Tolérances'],
+       ['Altitude du repère NGF relevée sur sa fiche',.5,'o','Niveau'],
+       ['Instrument adapté à la tâche choisi',1,'o','Matériel'],['Trépied, mire et crapaud prévus',.5,'o','Niveau'],['Prisme, canne et embase prévus',.5,'o','Tachéomètre'],['Ruban, fil à plomb, cordeau, bombe, piquets et clous prévus',.5,'o','Méthode manuelle'],['Batteries chargées',.5,'o','Matériel'],['Matériel vérifié complet et en état avant le départ',.5,'o','Matériel'],['Niveau contrôlé (collimation, méthode des deux stations)',1,'o','Niveau'],['Horizontalité du laser contrôlée',1,'o','Laser']],
+    1:[['Coordonnées des points calculées au tableur',1,4,'Calculs implantation'],['Gisement de la station vers la référence calculé',1,'o','Calculs implantation'],['Gisements des points à implanter calculés',1,4,'Calculs implantation'],['Angles d’implantation calculés (gisement du point − gisement de la référence)',1,4,'Calculs implantation'],['Distances horizontales d’implantation calculées',1,4,'Calculs implantation'],['Passage rectangulaire / polaire juste',1,null,'Calculs implantation'],['Cotes cumulées calculées depuis l’axe de référence',1,4,'Calculs implantation'],['Distances de report calculées (3-4-5, triangulation)',1,2,'Calculs implantation'],['Unités et décimales cohérentes (gon au dmgon, m au mm)',.5,'o','Calculs implantation'],['Formules du tableur vérifiées sur un point connu',1,'o','Calculs implantation'],['Fichier de points importé dans l’appareil et vérifié',1,'o','Tachéomètre'],
+       ['Altitude du repère de départ reportée',.5,'o','Calculs nivellement'],['Altitude du plan de visée calculée (Z repère + lecture arrière)',1,4,'Calculs nivellement'],['Lectures sur mire à obtenir calculées (plan de visée − Z projet)',1,4,'Calculs nivellement'],['Altitudes projet reprises du plan',.5,4,'Calculs nivellement'],['Dénivelées calculées (arrière − avant)',1,6,'Calculs nivellement'],['Altitudes calculées de proche en proche',1,6,'Calculs nivellement'],['Altitudes données au millimètre',.5,'o','Calculs nivellement'],
+       ['Tableau d’implantation et de contrôle préparé (distances, diagonales, écarts)',1,'o','Calculs contrôle'],['Carnet de nivellement préparé (en-tête, colonnes)',.5,'o','Carnet']],
+    2:[['Trépied stable, pieds enfoncés',.5,3,'Niveau'],['Tête du trépied à peu près horizontale',.5,'o','Niveau'],['Bulle (nivelle sphérique) calée',1,3,'Niveau'],['Trépied non touché pendant les lectures',.5,3,'Niveau'],['Mise au point faite, parallaxe éliminée',.5,'o','Niveau'],['Visées arrière puis avant dans l’ordre',.5,'o','Niveau'],['Portées arrière et avant équilibrées',1,3,'Niveau'],['Portée maximale respectée',1,'o','Niveau'],['Mire tenue verticale (nivelle de mire calée)',1,6,'Niveau'],['Mire posée sur le crapaud ou sur le point',.5,4,'Niveau'],['Crapaud posé à chaque point de changement',1,2,'Niveau'],['Crapaud non déplacé entre lecture avant et arrière',1,2,'Niveau'],
+       ['Laser posé et calé (calage automatique vérifié)',1,'o','Laser'],['Cellule réglée à la bonne hauteur',1,4,'Laser'],['Hauteur lue au millimètre sur la règle',1,4,'Laser'],
+       ['Centrage au plomb laser sur le point',1,3,'Tachéomètre'],['Nivelle électronique calée',1,3,'Tachéomètre'],['Hauteur d’appareil mesurée et saisie',.5,'o','Tachéomètre'],['Bon fichier (job) ouvert',.5,'o','Tachéomètre'],['Orientation prise sur une référence connue',1,'o','Tachéomètre'],['Canne du prisme tenue verticale, nivelle centrée',1,4,'Tachéomètre'],['Hauteur de prisme saisie à chaque changement',1,null,'Tachéomètre'],['Constante de prisme correcte',.5,'o','Tachéomètre'],['Pointé fin sur le centre du prisme',1,4,'Tachéomètre'],['Porte-prisme guidé jusqu’au point (écarts annoncés)',1,null,'Tachéomètre'],
+       ['Ruban tendu et horizontal',1,4,'Méthode manuelle'],['Angle droit construit (3-4-5 ou équerre)',1,2,'Méthode manuelle'],['Report par triangulation juste',1,3,'Méthode manuelle'],['Points reportés au fil à plomb',.5,'o','Méthode manuelle'],
+       ['Points matérialisés (clou, piquet, trait de bombe)',1,4,'Tachéomètre'],['Points numérotés',.5,'o','Tachéomètre'],
+       ['Instrument jamais laissé seul sur le trépied',.5,'o','Matériel'],['Instrument retiré du trépied et rangé dans sa mallette pour les déplacements',.5,'o','Matériel'],['Mire repliée et canne portée, jamais traînées',.5,'o','Matériel'],['Objectif protégé (pas de visée vers le soleil, capot remis)',.5,'o','Matériel'],['Laser et trépied protégés des chocs',.5,'o','Matériel'],['Matériel rendu complet, propre et rangé',.5,'o','Matériel'],['Batteries mises en charge au retour',.5,'o','Matériel'],
+       ['En-tête du carnet complet (date, opérateurs, appareil, repère de départ)',.5,'o','Carnet'],['Lectures arrière et avant dans les bonnes colonnes',1,6,'Carnet'],['Lectures notées au millimètre, sans arrondi',2,6,'Carnet'],['Noms des points cohérents avec le croquis',.5,null,'Carnet'],['Ni gomme ni correcteur, ratures barrées et lisibles',.5,'o','Carnet'],['Croquis du cheminement joint au carnet',.5,'o','Carnet'],['Station notée (point, hauteur d’appareil, références visées)',.5,null,'Carnet'],['Croquis de repérage des points implantés ou relevés',.5,null,'Carnet'],
+       ['Casque et chaussures de sécurité portés sur chantier',.5,'o','Sécurité'],['Gilet haute visibilité porté',.5,'o','Sécurité'],['Trépied hors des zones de passage',.5,'o','Sécurité'],['Pas de visée à travers une zone de circulation d’engins',.5,'o','Sécurité']],
+    3:[['Distances entre points implantés contrôlées',1,4,'Tolérances'],['Diagonales contrôlées',1,2,'Tolérances'],['Contrôle depuis une autre station ou une autre méthode',1,'o','Tolérances'],['Écart relevé pour chaque point',1,4,'Tolérances'],['Écarts dans la tolérance',2,4,'Tolérances'],['Point hors tolérance repris',.5,'o','Tolérances'],
+       ['Référence revisée en fin de station',1,'o','Tachéomètre'],['Écart sur la référence noté',.5,'o','Tachéomètre'],
+       ['Fils stadimétriques lus',1,6,'Niveau'],['Retour sur le repère de départ',1,'o','Niveau'],
+       ['Fil niveleur contrôlé par la moyenne des fils',1,6,'Calculs nivellement'],['Portées calculées avec les fils stadimétriques',.5,6,'Calculs nivellement'],['Contrôle arithmétique (ΣAR − ΣAV = Z arrivée − Z départ)',1,'o','Calculs nivellement'],['Fermeture du nivellement calculée',1,'o','Calculs nivellement'],['Tolérance de fermeture calculée',1,'o','Calculs nivellement'],['Fermeture comparée à la tolérance',1,'o','Calculs nivellement'],['Compensation répartie (selon les portées ou les stations)',1,null,'Calculs nivellement'],['Somme des compensations égale à la fermeture',.5,'o','Calculs nivellement'],['Altitudes compensées calculées',1,6,'Calculs nivellement'],
+       ['Distances théoriques entre points calculées',1,4,'Calculs contrôle'],['Diagonales théoriques calculées',1,2,'Calculs contrôle'],['Écarts calculés avec leur signe (mesuré − théorique)',1,4,'Calculs contrôle'],['Écart planimétrique calculé (√(ΔE² + ΔN²))',1,4,'Calculs contrôle'],['Conclusion conforme ou non conforme pour chaque point',1,null,'Calculs contrôle']],
+    4:[['Trait de 1 m repéré au NGF reporté',1,4,'Traits de niveau'],['Niveaux d’arrêt de bétonnage tracés',1,3,'Traits de niveau'],['Niveau de fond de fouille ou de terrassement implanté',1,3,'Traits de niveau'],['Lecture sur mire à obtenir respectée au millimètre',1,4,'Traits de niveau'],['Trait net, horizontal et repéré (valeur inscrite)',.5,4,'Traits de niveau'],
+       ['Trait contrôlé par une seconde lecture',1,'o','Tolérances'],['Écart du trait dans la tolérance',1,4,'Tolérances'],['Trait reporté au laser à la bonne hauteur',1,4,'Laser']],
+    5:[['Position du support comparée au plan',1,null,'Relevé - contrôle'],['Altimétrie de l’arase du support contrôlée',1,4,'Niveau'],['Axes de l’ouvrage support vérifiés',1,null,'Tachéomètre'],['Écarts avec les ouvrages voisins relevés',1,null,'Relevé - contrôle'],['Non-conformité signalée',1,'o','Relevé - contrôle']],
+    6:[['Axes des coffrages tracés',1,4,'Tachéomètre'],['Chaises d’implantation posées de niveau',1,4,'Méthode manuelle'],['Cordeaux tendus et axes reportés au fil à plomb',1,'o','Méthode manuelle'],['Réservations et inserts positionnés',1,3,'Tachéomètre'],['Position des inserts cotée par rapport aux axes',1,null,'Méthode manuelle'],['Traits de coffrage repérés (couleur, nom)',.5,'o','Méthode manuelle']],
+    7:[['Plan de contrôle établi avec ses tolérances',1,null,'Relevé - contrôle'],['Points de contrôle choisis et repérés',1,null,'Relevé - contrôle'],['Géométrie relevée (équerrage, alignement)',1,3,'Relevé - contrôle'],['Dimensions mesurées',1,4,'Méthode manuelle'],['Positionnement relevé par rapport aux axes',1,3,'Tachéomètre'],['Planéité contrôlée à la règle de 2 m et de 20 cm',1,4,'Relevé - contrôle'],['Verticalité contrôlée (fil à plomb ou station)',1,3,'Relevé - contrôle'],['Horizontalité contrôlée',1,3,'Laser'],['Altitudes de points accessibles relevées',1,4,'Niveau'],
+       ['Écarts calculés (mesuré − théorique)',1,4,'Calculs contrôle'],['Flèche de planéité calculée',1,3,'Calculs contrôle'],['Faux aplomb calculé (écart de verticalité rapporté à la hauteur)',1,3,'Calculs contrôle'],['Pente ou dévers calculé en %',1,3,'Calculs contrôle'],['Écart maximal et écart moyen identifiés',.5,'o','Calculs contrôle'],['Tableur programmé (écarts et conformité calculés automatiquement)',1,'o','Calculs contrôle'],['Chaque écart comparé à la tolérance',1,'o','Tolérances'],['Conclusion rédigée (conforme ou non conforme)',1,null,'Relevé - contrôle'],['Tableau de relevé complet et lisible',1,null,'Relevé - contrôle']]
+  }};
+  const KWP={C14:[['implant',3],['axe',1],['niveau',1],['controle',1],['releve',1],['coffrage',1]]};
+  const ACT_KW={T1:['axe','coffrage','insert','reservation','planim','station totale','theodolite','polaire','gisement','chaise'],T2:['niveau','altim','ngf','trait','nivellement','laser','mire','fouille','arret de betonnage'],T3:['releve','controle','planeite','verticalite','horizontalite','tolerance','existant']};
+  REFS.bts_bat={name:'BTS Bâtiment',short:'BTS Bât.',src:'Référentiel BTS Bâtiment 2025 · Bloc 4, épreuve E8 (compétence de topographie)',actLbl:'Thèmes de l’épreuve E8 (un ou plusieurs)',actWord:'Thème',
+    COMPS,CODES:Object.keys(COMPS),ACTS,UNITS,TY,TP_TAGS,KWP,ACT_KW,ACT_TAGS,TRANSV:[]};
+}
+const DIPS=[['bacpro','Bac Pro Géomètre'],['bts_bat','BTS Bâtiment (topographie, C14)']];
+let REF=REFS.bacpro;
+const dipOf = cid=> (S.dips&&S.dips[cid])||'bacpro';
+async function setDip(cid,d){S.dips={...(S.dips||{}),[cid]:d};if(d==='bacpro')delete S.dips[cid];await save('settings',{id:'diplomes',valeur:S.dips},'Diplôme de la classe enregistré')}
+function useDip(d){const R=REFS[d]||REFS.bacpro;REF=R;({COMPS,CODES,ACTS,UNITS,TY,TP_TAGS,KWP,ACT_KW}=R);return R}
 /* Lecture d'un texte collé : questions, critères et barème.
    Exemples acceptés :
      Question 1 : Quelle est la valeur de l'angle ? Critères : résultat 1 pt ; unité 1 pt
@@ -592,7 +781,7 @@ function resOf(ev,st){const id=ev.id+'_'+st.id;return S.results[id]||{id,evaluat
 /* Lignes de la grille : compétences du référentiel ou questions, avec critères notés facultatifs */
 function itemsOf(ev){
   return (ev.comps||[]).filter(c=>c&&!c.meta&&!c.del).map((c,i)=>{
-    const crits=(c.crits||[]).map((x,k)=>({key:(c.id||c.code)+'.'+k,k,t:x.t,pts:Math.max(0,+x.pts||0),ty:x.ty||'lv',n:Math.max(1,+x.n||1),del:x.del})).filter(x=>!x.del);
+    const crits=(c.crits||[]).map((x,k)=>({key:(c.id||c.code)+'.'+k,k,t:x.t,pts:Math.max(0,+x.pts||0),ty:x.ty||'lv',n:Math.max(1,+x.n||1),o:x.o,w:!!x.w,del:x.del})).filter(x=>!x.del);
     const sum=crits.reduce((a,b)=>a+b.pts,0);
     return {id:c.id||c.code, comp:c.code||null, q:!!c.texte, n:i+1, crits,
       texte:c.texte||(c.code&&COMPS[c.code]?COMPS[c.code][0]:''),
@@ -652,6 +841,7 @@ const resLabel = (r,n)=> r.statut==='absent'?'Abs.':r.statut==='non_rendu'?'N.R.
 const comOf = (r,key)=> (r.niveaux?._c?.[key])||'';
 const photoCount = r=>Object.values(r.photos||{}).reduce((a,l)=>a+l.length,0);
 const isQEval = ev=> itemsOf(ev).some(i=>i.q);
+const isPts = ev=> itemsOf(ev).some(i=>i.q)||!!evMeta(ev).pts;
 
 /* --- sauvegarde automatique (résultats) --- */
 const pending = new Map(); let timer=null, inflight=0, errState=false;
@@ -696,7 +886,7 @@ async function hydrateImgs(){
    6. DÉMARRAGE ET CONNEXION
    ====================================================================== */
 async function start(){
-  $('#etab').textContent=CONFIG.ETABLISSEMENT||'';
+  $('#etab').textContent=(CONFIG.ETABLISSEMENT||'')+' · version '+APP_V;
   if(CLOUD && !window.supabase){app.innerHTML='<div class="empty">Le module de connexion n’a pas pu se charger. Vérifiez la connexion Internet puis rechargez la page.</div>';return}
   B = CLOUD ? makeSupa() : makeLocal();
   if(CLOUD){
@@ -730,7 +920,7 @@ async function loadData(){
     const fav=d.settings.find(x=>x.id==='favoris'); if(fav&&Array.isArray(fav.valeur)) S.fav=fav.valeur;
     const aff=d.settings.find(x=>x.id==='affichage'); if(aff&&['note20','pourcent','niveau'].includes(aff.valeur)) S.affichage=aff.valeur;
     const ech=d.settings.find(x=>x.id==='echelle'); if(ech&&[2,4,5].includes(ech.valeur)) S.echelle=ech.valeur;
-    const dA=d.settings.find(x=>x.id==='def_affichage'), dE=d.settings.find(x=>x.id==='def_echelle'); S.defAff=dA?.valeur||S.affichage; S.defEch=dE?.valeur||S.echelle;
+    const dA=d.settings.find(x=>x.id==='def_affichage'), dE=d.settings.find(x=>x.id==='def_echelle'); S.defAff=dA?.valeur||S.affichage; S.defEch=dE?.valeur||S.echelle; S.pdfStyle=d.settings.find(x=>x.id==='pdf_style')?.valeur||'lycee'; S.dips=d.settings.find(x=>x.id==='diplomes')?.valeur||{};
   }catch(e){console.error(e);app.innerHTML=`<div class="empty">Impossible de charger les données (${esc(e.message||e)}). Vérifiez la connexion et les réglages Supabase, puis rechargez.</div>`;return}
   if(!S.classes.find(c=>c.id===ui.classId)) ui.classId=S.classes[0]?.id||null;
   if(!curEval()) ui.evalId=null;
@@ -748,6 +938,8 @@ function render(){
   document.querySelectorAll('.tab').forEach(t=>t.setAttribute('aria-current',t.dataset.tab===ui.tab?'page':'false'));
   const demo = B.mode==='local' ? `<div class="banner"><strong>Mode démo :</strong> les données restent sur cet appareil. Renseignez les réglages Supabase en haut du fichier pour les partager.</div>` : '';
   let html=''; CUR={aff:S.affichage,ech:S.echelle};
+  const fs=ui.ficheId&&S.students.find(x=>x.id===ui.ficheId);
+  useDip(ui.tab==='referentiel'||(ui.tab!=='classes'&&ui.tab!=='evaluer'&&ui.tab!=='resultats')?(ui.refDip||dipOf(ui.classId)):fs?dipOf(fs.class_id):dipOf(ui.classId||S.classes[0]?.id));
   if(ui.tab==='classes') html = ui.ficheId ? viewFiche() : viewClasses();
   else if(ui.tab==='evaluer') html = viewEvaluer();
   else if(ui.tab==='resultats') html = viewResultats();
@@ -768,17 +960,18 @@ function viewClasses0(){
   const hasSample=S.classes.some(x=>x.exemple);
   return `<div class="row between" style="margin-bottom:14px"><h1>Classes</h1>
     <div class="row">${hasSample?`<button class="btn ghost" data-a="delSample">Supprimer l’exemple</button>`:S.classes.length?'':`<button class="btn ghost" data-a="sample">Charger un exemple</button>`}</div></div>
-  <form class="row" id="newClass" style="margin-bottom:14px"><input class="inp" id="ncName" placeholder="Nom de la nouvelle classe (ex. 1re Bac Pro TGT)" style="flex:1;min-width:200px" required><button class="btn primary" type="submit">Créer la classe</button></form>
-  ${cls.length?`<div class="classlist">${cls.map(k=>`<button class="classcard" data-a="pickClass" data-id="${esc(k.id)}" aria-current="${k.id===ui.classId}"><b>${esc(k.nom)}</b><span class="muted">${stuOf(k.id).length} élèves · ${evalsOf(k.id).length} évaluation${evalsOf(k.id).length>1?'s':''}</span>${k.exemple?'<span class="pill" style="align-self:flex-start">Exemple</span>':''}</button>`).join('')}</div>`
+  <form class="row" id="newClass" style="margin-bottom:14px"><input class="inp" id="ncName" placeholder="Nom de la nouvelle classe (ex. 1re Bac Pro TGT, BTS Bât 1)" style="flex:2;min-width:200px" required><select class="inp" id="ncDip" aria-label="Diplôme préparé" style="flex:1;min-width:200px">${DIPS.map(([k,l])=>`<option value="${k}">${esc(l)}</option>`).join('')}</select><button class="btn primary" type="submit">Créer la classe</button></form>
+  ${cls.length?`<div class="classlist">${cls.map(k=>`<button class="classcard" data-a="pickClass" data-id="${esc(k.id)}" aria-current="${k.id===ui.classId}"><b>${esc(k.nom)}</b><span class="pill dip-${dipOf(k.id)}" style="align-self:flex-start">${esc(REFS[dipOf(k.id)].name)}</span><span class="muted">${stuOf(k.id).length} élèves · ${evalsOf(k.id).length} évaluation${evalsOf(k.id).length>1?'s':''}</span>${k.exemple?'<span class="pill" style="align-self:flex-start">Exemple</span>':''}</button>`).join('')}</div>`
   :`<div class="empty"><strong>Aucune classe.</strong><br>Créez votre première classe ci-dessus, ou chargez l’exemple (6 élèves et une évaluation) pour découvrir l’appli.</div>`}
   ${c?`<section class="card stack" style="margin-top:20px">
     <div class="row between"><h2>${esc(c.nom)} · ${studs.length} élèves</h2>
+      <label class="row" style="gap:8px;font-size:.88rem"><span class="muted">Diplôme</span>${evalsOf(c.id).length?`<b>${esc(REFS[dipOf(c.id)].name)}</b><span class="muted" style="font-size:.78rem">(fixé : la classe a déjà des évaluations)</span>`:`<select class="inp" id="clsDip" style="width:auto;min-height:38px">${DIPS.map(([k,l])=>`<option value="${k}" ${dipOf(c.id)===k?'selected':''}>${esc(l)}</option>`).join('')}</select>`}</label>
       <div class="row"><button class="btn" data-a="toggleImport">Importer une liste</button><button class="btn danger small" data-a="delClass">Supprimer la classe</button></div></div>
     ${ui.import?`<div class="stack" style="background:var(--bg);border-radius:10px;padding:14px">
       <label class="f">Collez la liste (une ligne par élève : Nom ; Prénom — ou Nom et Prénom séparés par une tabulation)<textarea id="impTxt" class="inp" placeholder="DUPONT;Léa&#10;MARTIN;Hugo"></textarea></label>
       <div class="row"><button class="btn primary" data-a="doImport">Ajouter ces élèves</button><button class="btn" data-a="csvPick">Choisir un fichier CSV</button><button class="btn ghost" data-a="toggleImport">Fermer</button></div></div>`:''}
     <form class="row" id="newStu"><input class="inp" id="nsNom" placeholder="Nom" style="flex:1;min-width:140px" required><input class="inp" id="nsPrenom" placeholder="Prénom" style="flex:1;min-width:140px"><button class="btn" type="submit">Ajouter l’élève</button></form>
-    <div>${studs.map(s=>`<div class="stu"><button class="name" data-a="fiche" data-id="${esc(s.id)}">${esc(fullName(s))}</button><button class="btn small ghost" data-a="delStu" data-id="${esc(s.id)}" aria-label="Retirer ${esc(fullName(s))}">Retirer</button></div>`).join('')||'<p class="muted">Aucun élève pour l’instant.</p>'}</div>
+    <div>${studs.map(s=>ui.editStu===s.id?`<form class="stu stuedit" data-stu="${esc(s.id)}"><input class="inp" id="esNom" value="${esc(s.nom)}" aria-label="Nom" placeholder="Nom" required><input class="inp" id="esPrenom" value="${esc(s.prenom)}" aria-label="Prénom" placeholder="Prénom"><button class="btn small primary" type="submit">Enregistrer</button><button class="btn small ghost" type="button" data-a="cancelStu">Annuler</button></form>`:`<div class="stu"><button class="name" data-a="fiche" data-id="${esc(s.id)}">${esc(fullName(s))}</button><button class="btn small ghost" data-a="editStu" data-id="${esc(s.id)}" aria-label="Modifier ${esc(fullName(s))}">Modifier</button><button class="btn small ghost" data-a="delStu" data-id="${esc(s.id)}" aria-label="Retirer ${esc(fullName(s))}">Retirer</button></div>`).join('')||'<p class="muted">Aucun élève pour l’instant.</p>'}</div>
     ${studs.length?'<p class="muted" style="margin:0;font-size:.85rem">Touchez un nom pour ouvrir sa fiche (progression par compétence et bilan par unité).</p>':''}
   </section>`:''}`;
 }
@@ -842,19 +1035,22 @@ function viewEvaluer(){
   if(!studs.length) return `<button class="btn ghost" data-a="changeEval">← Changer d’évaluation</button><div class="empty" style="margin-top:14px">Cette classe n’a pas encore d’élèves.</div>`;
   setCur(ev); ui.stuIdx=Math.max(0,Math.min(ui.stuIdx,studs.length-1));
   const st=studs[ui.stuIdx], r=resOf(ev,st), n=score(ev,r), act=actOf(ev.activite), cls=S.classes.find(c=>c.id===ev.class_id);
-  const items=itemsOf(ev), eq=equalW(items), pc=photoCount(r), qev=items.some(i=>i.q);
+  const items=itemsOf(ev), eq=equalW(items), pc=photoCount(r), qev=isPts(ev);
   let ov='';
   if(CUR.aff==='note20') ov=`<label class="f" style="margin-top:8px">Ajuster la note à la main (sur 20)<input id="override" class="mono" inputmode="decimal" placeholder="vide = note calculée" value="${r.note_manuelle!=null?esc(String(r.note_manuelle).replace('.',',')):''}"></label>`;
   else if(CUR.aff==='pourcent') ov=`<label class="f" style="margin-top:8px">Ajuster à la main (en %)<input id="override" class="mono" inputmode="decimal" placeholder="vide = calculé" value="${r.note_manuelle!=null?Math.round(r.note_manuelle*5):''}"></label>`;
   else ov=`<label class="f" style="margin-top:8px">Ajuster le niveau à la main<select id="override"><option value="">Niveau calculé</option>${lvOrder().map(i=>LEVELS[i]).map((l,j,_,i=lvOrder()[j])=>`<option value="${i}" ${r.note_manuelle!=null&&lvlIdx(r.note_manuelle/20)===i?'selected':''}>${esc(lvLab(i).n)}</option>`).join('')}</select></label>`;
-  const doneItems=Object.keys(r.photos||{}).filter(k=>r.photos[k].length).map(k=>{const it=items.find(i=>i.id===k);return it?itemLabel(it):k});
+  const doneItems=[...new Set(Object.keys(r.photos||{}).filter(k=>r.photos[k].length).map(k=>{const it=items.find(i=>i.id===k||i.crits.some(c=>c.key===k));return it?itemLabel(it):null}).filter(Boolean))];
+  const nCrit=items.reduce((a,it)=>a+(it.crits.length||1),0), nDone=r.statut?0:items.reduce((a,it)=>a+(it.crits.length?it.crits.filter(c=>critVal(c,r.niveaux?.[c.key])!=null).length:(r.niveaux?.[it.id]!=null?1:0)),0);
+  const bilan=r.statut?'':`<div class="card bilan"><strong style="font-size:.9rem">Bilan de l’élève</strong>${items.map(it=>{const x=itemRatio(it,r);const v=x==null?null:lvlIdx(x);return `<div class="brow" title="${esc(it.texte)}"><span class="code">${esc(itemLabel(it))}</span><span class="bbar"><i class="${v!=null?'b'+v:''}" style="width:${x==null?0:Math.max(4,Math.round(x*100))}%"></i></span><span class="bval">${x==null?'–':Math.round(x*100)+' %'}</span></div>`}).join('')}</div>`;
   return `<div class="row between" style="margin-bottom:8px">
      <span class="row" style="gap:8px"><button class="btn ghost" data-a="changeEval">← ${esc(ev.titre)}</button><button class="btn small ${ui.editGrid?'primary':''}" data-a="toggleEdit" aria-pressed="${!!ui.editGrid}">${ui.editGrid?'Terminer les modifications':'Modifier la grille'}</button></span>
-     <span class="muted" style="font-size:.88rem">${esc(cls?.nom||'')} · ${esc(frDate(ev.date))} · ${esc(ev.type||'')}${ev.activite?' · Activité '+esc(ev.activite):''}${act?' · '+act.unit:''} · ${echLbl(CUR.ech)} · ${AFF_LBL[CUR.aff]}</span></div>
+     <span class="muted" style="font-size:.88rem">${esc(cls?.nom||'')} · ${esc(frDate(ev.date))} · ${esc(ev.type||'')}${ev.activite?' · '+REF.actWord+' '+esc(ev.activite):''}${act?' · '+act.unit:''} · ${echLbl(CUR.ech)} · ${AFF_LBL[CUR.aff]}</span></div>
   <div class="who" style="margin-bottom:14px">
     <div class="nm">${esc(fullName(st))}</div>
     <div class="nav"><button data-a="prevStu" aria-label="Élève précédent" ${ui.stuIdx===0?'disabled':''}>${IC.prev}</button><span class="mono">${ui.stuIdx+1} / ${studs.length}</span><button class="next" data-a="nextStu" aria-label="Élève suivant" ${ui.stuIdx>=studs.length-1?'disabled':''}>${IC.next}</button></div>
   </div>
+  <div class="progline" aria-label="Avancement de la saisie"><span class="pbar"><i style="width:${nCrit?Math.round(nDone/nCrit*100):0}%"></i></span><span class="muted">${nDone} / ${nCrit} critère${nCrit>1?'s':''} évalué${nDone>1?'s':''}</span></div>
   <div class="split">
    <div>
     ${ui.editGrid?`<div class="banner">Modification de la grille : supprimez les questions ou critères inutiles. Les notes déjà saisies sur une ligne supprimée ne comptent plus, pour tous les élèves.</div>`:''}
@@ -868,16 +1064,18 @@ function viewEvaluer(){
       ${qev&&!r.statut?`<span class="muted" style="font-size:.85rem">Barème : ${nb(n.pts||0)} / ${ptsTxt(n.max)}${n.max<n.tot-1e-9?` évalués (grille sur ${nb(n.tot)})`:''}</span>`:''}
       ${ov}
     </div>
+    ${bilan}
     <label class="f">Commentaire<textarea id="com" class="inp" rows="4">${esc(r.commentaire||'')}</textarea></label>
     <div class="chips">${S.fav.map((f,i)=>`<span class="chip"><button class="chip" style="border:0;min-height:auto;padding:0" data-a="addFav" data-i="${i}">+ ${esc(f)}</button><button class="x" data-a="delFav" data-i="${i}" aria-label="Retirer ce commentaire favori">×</button></span>`).join('')}</div>
     <button class="btn small ghost" data-a="saveFav" style="align-self:flex-start">☆ Garder ce commentaire en favori</button>
     <div class="row"><button class="btn toggle" style="flex:1" data-a="statut" data-v="absent" aria-pressed="${r.statut==='absent'}">Absent</button><button class="btn toggle" style="flex:1" data-a="statut" data-v="non_rendu" aria-pressed="${r.statut==='non_rendu'}">Non rendu</button></div>
-    <div class="card stack" style="padding:12px 14px;gap:4px"><strong style="font-size:.9rem">Photos de terrain</strong><span class="muted" style="font-size:.85rem">${pc?`${pc} photo${pc>1?'s':''} sur ${doneItems.join(', ')}. Elles figurent dans la fiche PDF.`:'Touchez l’appareil photo d’une ligne pour joindre une preuve prise sur le terrain.'}</span></div>
+    <div class="card stack" style="padding:12px 14px;gap:4px"><strong style="font-size:.9rem">Photos de terrain</strong><span class="muted" style="font-size:.85rem">${pc?`${pc} photo${pc>1?'s':''} sur ${doneItems.join(', ')}. Elles figurent dans la fiche PDF.`:'Touchez l’appareil photo d’une compétence ou d’un critère pour joindre une preuve prise sur le terrain.'}</span></div>
     <button class="btn" data-a="pdfOne">${IC.dl}Fiche PDF de l’élève</button>
     <span class="savestate" id="savest">Enregistré automatiquement</span>
    </aside>
   </div>`;
 }
+const offHdr=(it,c,j)=> c.o!=null&&!c.w&&it.comp&&(j===0||it.crits[j-1].o!==c.o)?`<div class="offh">${esc(COMPS[it.comp][1][c.o]||'')}</div>`:'';
 function cmtBlock(r,key,label){
   const v=comOf(r,key), open=v||ui.cmOpen?.[key];
   if(!open) return `<button class="linkbtn cmtadd" data-a="openCm" data-k="${esc(key)}">+ Commentaire pour l’élève</button>`;
@@ -901,17 +1099,20 @@ function itemRow(r,it,items,eq,qev){
     return lv(c.key,raw);
   };
   const cam=`<button class="cam" data-a="photo" data-c="${esc(it.id)}" aria-label="Prendre une photo pour ${esc(itemLabel(it))}${ph.length?' ('+ph.length+' déjà)':''}">${IC.cam}${ph.length?`<span class="badge">${ph.length}</span>`:''}</button>`;
-  const thumbs=ph.length||up?`<div class="thumbs">${ph.map((p,i)=>`<button class="thumb" data-a="viewPhoto" data-c="${esc(it.id)}" data-i="${i}" aria-label="Agrandir la photo ${i+1} de ${esc(itemLabel(it))}"><img data-path="${esc(p)}" alt=""></button>`).join('')}${Array.from({length:up},()=>'<div class="thumb up" aria-label="Envoi en cours"></div>').join('')}</div>`:'';
+  const thumbsOf=(key,lab)=>{const ph=(r.photos?.[key])||[], up=uploading[r.id+'|'+key]||0;return ph.length||up?`<div class="thumbs">${ph.map((p,i)=>`<button class="thumb" data-a="viewPhoto" data-c="${esc(key)}" data-i="${i}" aria-label="Agrandir la photo ${i+1} de ${esc(lab)}"><img data-path="${esc(p)}" alt=""></button>`).join('')}${Array.from({length:up},()=>'<div class="thumb up" aria-label="Envoi en cours"></div>').join('')}</div>`:''};
+  const thumbs=thumbsOf(it.id,itemLabel(it));
+  const camMini=(c)=>{const n=((r.photos?.[c.key])||[]).length;return `<button class="cam mini" data-a="photo" data-c="${esc(c.key)}" aria-label="Photo pour le critère ${esc(c.t)}${n?' ('+n+' déjà)':''}">${IC.cam}${n?`<span class="badge">${n}</span>`:''}</button>`};
   if(it.crits.length){
     const x=itemRatio(it,r);
-    return `<div class="comp" id="comp-${esc(it.id)}">
+    return `<div class="comp${x!=null?' st'+lvlIdx(x):''}" id="comp-${esc(it.id)}">
      ${ed?`<div class="editbar">${delQ}</div>`:''}
      <div class="chead"><div class="ctitle">${head}</div>${gotB}${x!=null?`<span class="cell sum c${lvlIdx(x)}" title="${Math.round(x*100)} %">${CUR.ech===2?Math.round(x*100)+'%':lvLab(lvlIdx(x)).a}</span>`:''}${cam}</div>
-     ${it.crits.map(c=>{const raw=r.statut?null:r.niveaux?.[c.key];const f=critVal(c,raw);return `<div class="cline sub crit-${c.ty}"><div class="ctitle"><span class="t2">${esc(c.t)}</span><span class="h2">${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>${ed?`<button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div><div class="ctl">${ctlFor(c,raw)}</div></div>${cmtBlock(r,c.key,c.t)}`}).join('')}
+     ${it.crits.map((c,j)=>{const raw=r.statut?null:r.niveaux?.[c.key];const f=critVal(c,raw);return `${offHdr(it,c,j)}<div class="cline sub crit-${c.ty}"><div class="ctitle"><span class="t2">${esc(c.t)}</span><span class="h2">${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>${ed?`<button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div><div class="ctl">${ctlFor(c,raw)}${camMini(c)}</div></div>${cmtBlock(r,c.key,c.t)}${thumbsOf(c.key,c.t)}`}).join('')}
      ${thumbs}
     </div>`;
   }
-  return `<div class="comp" id="comp-${esc(it.id)}">
+  const v0=r.statut?null:r.niveaux?.[it.id];
+  return `<div class="comp${v0!=null?' st'+v0:''}" id="comp-${esc(it.id)}">
    ${ed?`<div class="editbar">${delQ}</div>`:''}
    ${gotB?`<div class="gotrow">${gotB}</div>`:''}
    <div class="cline">
@@ -926,67 +1127,103 @@ function itemRow(r,it,items,eq,qev){
 }
 
 /* ---------------- NOUVELLE ÉVALUATION ---------------- */
+/* Grille construite à partir du référentiel : activités → compétences → critères officiels → critères types mesurables.
+   sel[k] = {on, open, pts (critère officiel noté d'un bloc), t:{[i]:{on, pts, ty, n}}} */
 function splitEq(keys){const p=toPct(keys.map(()=>1));return Object.fromEntries(keys.map((k,i)=>[k,p[i]]))}
-function newDraft(){return {ech:[4,5].includes(S.defEch)?S.defEch:(S.echelle===5?5:4),aff:S.defAff||S.affichage,mode:'ref',titre:'',date:today(),type:TYPES[0],act:'1.1',ref:splitEq(ACTS[0].comps),refCrit:{},refOpen:{},items:[],paste:'',actAuto:false}}
 const critSum = it=>(it.crits||[]).reduce((a,c)=>a+(c.pts==null?1:+c.pts||0),0);
 const v2 = x=>x==null||x===''?'':String(x).replace('.',',');
+function newDraft(){return {ech:[4,5].includes(S.defEch)?S.defEch:(S.echelle===5?5:4),aff:S.defAff||S.affichage,mode:'comp',titre:'',date:today(),type:TYPES[0],acts:[],tag:'Tous',comps:{},extra:[],items:[],paste:''}}
+const draftComps = d=>{const set=new Set();d.acts.forEach(a=>actOf(a)?.comps.forEach(c=>set.add(c)));d.extra.forEach(c=>set.add(c));return CODES.filter(c=>set.has(c))};
+const tyTypeOf = x=> x[2]==='o'?'on':typeof x[2]==='number'?'xn':'lv';
+function scopeCode(scope){return scope.startsWith('c:')?scope.slice(2):ui.draft.items[+scope.slice(2)]?.comp}
+function scopeObj(scope){const d=ui.draft;if(scope.startsWith('c:')){const c=scope.slice(2);return d.comps[c]=d.comps[c]||{sel:{}}}return d.items[+scope.slice(2)]}
+function selOf(scope,k){const o=scopeObj(scope);o.sel=o.sel||{};return o.sel[k]=o.sel[k]||{on:false,open:false,pts:1,t:{}}}
+/* Points d'un critère officiel coché : somme de ses critères types cochés, sinon ses propres points */
+function selPts(code,sel){let t=0;for(const k in sel){const s=sel[k];if(!s.on)continue;const ty=Object.entries(s.t||{}).filter(([,v])=>v.on);t+=ty.length?ty.reduce((a,[,v])=>a+(+v.pts||0),0):(+s.pts||0)}return t}
+function buildCrits(code,sel){
+  const out=[];
+  Object.keys(sel||{}).map(Number).sort((a,b)=>a-b).forEach(k=>{
+    const s=sel[k]; if(!s.on) return;
+    const ty=Object.entries(s.t||{}).filter(([,v])=>v.on).sort((a,b)=>a[0]-b[0]);
+    if(ty.length) ty.forEach(([i,v])=>{const x=tyOf(code,k)[+i];const o={t:x[0],pts:+v.pts||0,o:k};if(v.ty!=='lv')o.ty=v.ty;if(v.ty==='xn')o.n=Math.max(1,v.n||1);out.push(o)});
+    else out.push({t:COMPS[code][1][k],pts:+s.pts||0,o:k,w:true});
+  });
+  return out;
+}
+/* Choix des critères officiels d'une compétence, et de leurs critères types */
+function critPicker(scope,code,sel,d){
+  const off=COMPS[code][1];
+  const tagOn=d.tag!=='Tous'; let hid=0;
+  return `<div class="picker">${off.map((txt,k)=>{
+    const s=sel?.[k]||{}; const types=tyOf(code,k); const nTy=Object.values(s.t||{}).filter(v=>v.on).length;
+    const nTag=tagOn?types.filter(x=>x[3]===d.tag).length:0;
+    if(tagOn&&!nTag&&!s.on){hid++;return ''}
+    const open=s.open||(tagOn&&nTag>0);
+    const allow=REF.ACT_TAGS&&d.acts.length?new Set(d.acts.flatMap(a=>REF.ACT_TAGS[a]||[])):null;
+    const shown=types.map((x,i)=>[x,i]).filter(([x,i])=>s.t?.[i]?.on||(d.tag==='Tous'?(!allow||allow.has(x[3])):x[3]===d.tag));
+    const id=`${scope}|${k}`;
+    return `<div class="offrow${s.on?' on':''}">
+      <div class="offhead"><input type="checkbox" id="pk-${esc(id)}" data-pk="${esc(id)}" ${s.on?'checked':''}>
+        <button class="offtxt" data-a="pkOpen" data-id="${esc(id)}" aria-expanded="${!!open}">${esc(txt)}${s.auto?' <span class="auto">proposé</span>':''}<span class="offmeta">${tagOn&&nTag?`${nTag} critère${nTag>1?'s':''} « ${esc(d.tag)} » · `:''}${types.length?`${nTy?nTy+' / ':''}${types.length} critère${types.length>1?'s':''} mesurable${types.length>1?'s':''} ${open?'▴':'▾'}`:'à noter d’un bloc'}</span></button>
+        ${s.on&&!nTy?`<span class="pctin"><input class="inp mono" data-pkp="${esc(id)}" inputmode="decimal" value="${v2(s.pts??1)}" aria-label="Points du critère officiel"><span>pt</span></span>`:''}
+      </div>
+      ${open?`<div class="tylist">${types.length?'':'<span class="muted" style="font-size:.82rem">Pas de critère type : ce critère officiel se note d’un bloc, sur 4 ou 5 niveaux.</span>'}
+        ${shown.map(([x,i])=>{const v=s.t?.[i]||{};const on=!!v.on;const ty=v.ty||tyTypeOf(x);const n=v.n??(typeof x[2]==='number'?x[2]:3);
+          return `<div class="tyrow${on?' on':''}"><label class="tylab"><input type="checkbox" data-pt="${esc(id)}|${i}" ${on?'checked':''}><span>${esc(x[0])} <span class="tag">${esc(x[3])}</span></span></label>
+          ${on?`<span class="tyopts"><select class="inp crty" data-ptty="${esc(id)}|${i}" aria-label="Type de notation"><option value="lv" ${ty==='lv'?'selected':''}>Niveau</option><option value="on" ${ty==='on'?'selected':''}>Oui / Non</option><option value="xn" ${ty==='xn'?'selected':''}>Réussites</option></select>${ty==='xn'?`<span class="pctin"><span>sur</span><input class="inp mono" data-ptn="${esc(id)}|${i}" inputmode="numeric" value="${n}" aria-label="Nombre d’essais" style="width:48px"></span>`:''}<span class="pctin"><input class="inp mono" data-ptp="${esc(id)}|${i}" inputmode="decimal" value="${v2(v.pts??x[1])}" aria-label="Points" style="width:56px"><span>pt</span></span></span>`:`<span class="muted mono" style="font-size:.78rem">${{on:'oui/non',xn:'réussites',lv:'niveau'}[tyTypeOf(x)]} · ${v2(x[1])} pt</span>`}</div>`}).join('')}
+        ${types.length&&shown.length<types.length?`<span class="muted" style="font-size:.78rem">${types.length-shown.length} autre${types.length-shown.length>1?'s':''} critère${types.length-shown.length>1?'s':''} masqué${types.length-shown.length>1?'s':''} ${d.tag==='Tous'?'(hors des thèmes cochés)':'par le filtre « '+esc(d.tag)+' »'}.</span>`:''}
+      </div>`:''}
+    </div>`}).join('')}${hid?`<span class="muted" style="font-size:.78rem">${hid} critère${hid>1?'s':''} officiel${hid>1?'s':''} sans critère « ${esc(d.tag)} » masqué${hid>1?'s':''}.</span>`:''}</div>`;
+}
 function viewEvalPicker(){
   const cid=ui.classId||S.classes[0].id;
   const list=evalsOf(cid);
-  const d=ui.draft=ui.draft||newDraft(); d.refCrit=d.refCrit||{}; d.refOpen=d.refOpen||{};
-  const act=actOf(d.act)||ACTS[0];
-  const compOpts=sel=>`<option value="">Aucune compétence</option>${CODES.map(c=>`<option value="${c}" ${c===sel?'selected':''}>${c} – ${esc(COMPS[c][0].length>48?COMPS[c][0].slice(0,46)+'…':COMPS[c][0])}</option>`).join('')}`;
-  const actSel=`<label class="f">Activité professionnelle<select id="neAct">${ACTS.map(a=>`<option value="${a.id}" ${a.id===act.id?'selected':''}>Activité ${a.id} – ${esc(a.name)}</option>`).join('')}</select></label>`;
+  const d=ui.draft=ui.draft&&ui.draft.acts?ui.draft:newDraft();
+  if(d.dip!==dipOf(cid)){Object.assign(d,{dip:dipOf(cid),acts:[],comps:{},extra:[],tag:'Tous'});d.items.forEach(it=>{const tx=(it.texte||'')+' '+(it.crits||[]).map(c=>c.t).join(' ');it.comp=suggestComp(tx)||null;it.sel={};it.auto=!!it.comp;if(it.comp){const {k}=suggestOff(it.comp,tx);it.sel[k]={on:!(it.crits||[]).length,open:true,auto:true,pts:it.poids??1,t:{}}}})}
+  if(d.tag!=='Tous'&&!TP_TAGS.includes(d.tag)) d.tag='Tous';
+  const tagBar=`<div class="stack" style="gap:4px"><span class="lbl">Type de TP (filtre les critères mesurables proposés)</span><div class="chips">${['Tous',...(REF.ACT_TAGS&&d.acts.length?TP_TAGS.filter(t=>d.acts.some(x=>(REF.ACT_TAGS[x]||[]).includes(t))):TP_TAGS)].map(t=>`<button class="chip toggle" data-a="draftTag" data-v="${esc(t)}" aria-pressed="${d.tag===t}">${esc(t)}</button>`).join('')}</div></div>`;
+  const actBar=`<div class="stack" style="gap:4px"><span class="lbl">${esc(REF.actLbl)}</span><div class="acts">${ACTS.map(a=>`<label class="actchip${d.acts.includes(a.id)?' on':''}"><input type="checkbox" data-act="${a.id}" ${d.acts.includes(a.id)?'checked':''}><span><b>${a.id}</b> ${esc(a.name)}</span></label>`).join('')}</div></div>`;
   let body='';
-  if(d.mode==='ref'){
-    body=`${actSel}
-    <div class="stack" style="gap:6px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Compétences évaluées et pondération</span>
-     ${CODES.map(c=>{
-       const on=d.ref[c]!=null, rc=d.refCrit[c]||[], nsel=rc.filter(x=>x&&x.on).length, openC=on&&d.refOpen[c];
-       return `<div class="refrow${on?' on':''}">
-        <div class="row" style="gap:8px;flex-wrap:nowrap"><input type="checkbox" id="nc-${c}" data-cc="${c}" ${on?'checked':''} style="width:22px;height:22px;flex:none"><label for="nc-${c}" style="flex:1;min-width:0;font-size:.9rem"><span class="code">${c}</span> ${esc(COMPS[c][0])}${act.comps.includes(c)?'':' <span class="muted">(hors activité)</span>'}</label><span class="pctin"><input class="inp mono" data-poids="${c}" inputmode="decimal" value="${on?v2(d.ref[c]):''}" aria-label="Pondération ${c} en %" ${on?'':'disabled'}><span>%</span></span></div>
-        ${on?`<button class="linkbtn" data-a="toggleRC" data-c="${c}" aria-expanded="${!!openC}">${openC?'Masquer':'Noter par'} les critères officiels${nsel?` · ${nsel} affiché${nsel>1?'s':''}`:''}</button>`:''}
-        ${openC?`<div class="stack" style="gap:4px;padding-left:30px">
-          <span class="muted" style="font-size:.8rem">Cochez les critères à faire apparaître dans la grille, avec leurs points. Sans critère coché, la compétence est notée d’un seul bloc.</span>
-          ${COMPS[c][1].map((t,k)=>{const x=rc[k]||{};return `<div class="row" style="gap:8px;flex-wrap:nowrap;align-items:flex-start"><input type="checkbox" id="rc-${c}-${k}" data-rc="${c}.${k}" ${x.on?'checked':''} style="width:20px;height:20px;flex:none;margin-top:6px"><label for="rc-${c}-${k}" style="flex:1;min-width:0;font-size:.85rem;line-height:1.35">${esc(t)}</label><span class="pctin"><input class="inp mono" data-rp="${c}.${k}" inputmode="decimal" value="${v2(x.pts??1)}" aria-label="Points du critère" ${x.on?'':'disabled'} style="width:58px"><span>pt</span></span></div>`}).join('')}
-        </div>`:''}
-       </div>`}).join('')}
-    </div>`;
+  if(d.mode==='comp'){
+    const codes=draftComps(d);
+    const others=CODES.filter(c=>!codes.includes(c));
+    body=`${actBar}${tagBar}
+     ${codes.length?codes.map(c=>{const o=d.comps[c]||{sel:{}};const p=selPts(c,o.sel);const nOn=Object.values(o.sel).filter(s=>s.on).length;
+       return `<section class="compcard${nOn?' on':''}"><div class="row between" style="align-items:baseline;gap:4px 10px"><h3><span class="code">${c}</span> ${esc(COMPS[c][0])}</h3><span class="mono muted" style="flex:none">${nOn?`${nOn} critère${nOn>1?'s':''} · ${v2(Math.round(p*100)/100)} pts`:'non évaluée'}</span></div>
+        ${critPicker('c:'+c,c,o.sel,d)}</section>`}).join(''):'<div class="empty">Cochez au moins une activité : ses compétences et leurs critères officiels apparaîtront ici.</div>'}
+     ${codes.length&&others.length?`<label class="f">Ajouter une compétence hors de ces activités<select id="addComp" class="inp"><option value="">Choisir…</option>${others.map(c=>`<option value="${c}">${c} – ${esc(COMPS[c][0])}</option>`).join('')}</select></label>`:''}`;
   } else {
     body=`<label class="f">Collez vos questions et leurs critères
       <textarea id="nePaste" class="inp" rows="7" placeholder="${esc(EXEMPLE_Q)}">${esc(d.paste)}</textarea></label>
-    <div class="hint">
-      <strong>Format conseillé</strong> : une question par ligne, ses critères sur la même ligne après « Critères : », ou en dessous avec un tiret.
-      <pre>${esc(EXEMPLE_Q)}</pre>
-      Points facultatifs : « 1 pt », « (2 pts) », « 0,5 point ». Sans critères, chaque ligne devient une question notée d’un bloc.
-      <div class="row" style="margin-top:6px"><button class="btn small" data-a="exampleQ">Utiliser cet exemple</button></div>
-    </div>
+    <div class="hint"><strong>Format conseillé</strong> : une question par ligne, ses critères sur la même ligne après « Critères : », ou en dessous avec un tiret.<pre>${esc(EXEMPLE_Q)}</pre>
+      Pour chaque question, l’appli propose la compétence et le critère officiel ; ouvrez-le pour cocher des critères mesurables.
+      <div class="row" style="margin-top:6px"><button class="btn small" data-a="exampleQ">Utiliser cet exemple</button></div></div>
     <button class="btn" data-a="parseQ">Créer la grille à partir de ce texte</button>
-    ${d.items.length?`
-     ${d.actAuto?`<div class="sugg">Activité proposée d’après vos questions : <strong>${act.id} – ${esc(act.name)}</strong>. Les compétences marquées « proposée » ont été devinées à partir des mots de chaque question : vérifiez-les.</div>`:''}
-     ${actSel}
-     <div class="stack" style="gap:8px">
+    ${d.items.length?`${actBar}${tagBar}
+     <div class="stack" style="gap:10px">
       ${d.items.map((it,i)=>`<div class="qcard">
        <div class="qrow">
         <span class="qn code">Q${i+1}</span>
         <textarea class="inp qt" data-it-text="${i}" rows="1" aria-label="Texte de la question ${i+1}">${esc(it.texte)}</textarea>
-        <label class="qc"><select class="inp" data-it-comp="${i}" aria-label="Compétence de la question ${i+1}">${compOpts(it.comp)}</select>${it.auto&&it.comp?'<span class="auto">proposée</span>':it.auto?'<span class="auto warn">à choisir</span>':''}</label>
-        <span class="pctin qp"><input class="inp mono" data-it-poids="${i}" inputmode="decimal" value="${v2(it.poids)}" placeholder="${v2(it.crits?.length?critSum(it):1)}" aria-label="Points de la question ${i+1}"><span>pts</span></span>
+        <label class="qc"><select class="inp" data-it-comp="${i}" aria-label="Compétence de la question ${i+1}"><option value="">Aucune compétence</option>${CODES.map(c=>`<option value="${c}" ${c===it.comp?'selected':''}>${c} – ${esc(COMPS[c][0].length>48?COMPS[c][0].slice(0,46)+'…':COMPS[c][0])}</option>`).join('')}</select>${it.auto&&it.comp?'<span class="auto">proposée</span>':it.auto?'<span class="auto warn">à choisir</span>':''}</label>
+        <span class="pctin qp"><input class="inp mono" data-it-poids="${i}" inputmode="decimal" value="${v2(it.poids)}" placeholder="${v2(Math.round((critSum(it)+(it.comp?selPts(it.comp,it.sel||{}):0))*100)/100||1)}" aria-label="Points de la question ${i+1}"><span>pts</span></span>
         <button class="btn small ghost qx" data-a="delItem" data-i="${i}" aria-label="Supprimer la question ${i+1}">×</button>
        </div>
+       ${(it.crits||[]).length?`<span class="lbl" style="padding-left:36px">Critères de la question</span>`:''}
        ${(it.crits||[]).map((c,k)=>`<div class="crow"><span class="muted" aria-hidden="true">•</span><input class="inp" data-cr-text="${i}.${k}" value="${esc(c.t)}" aria-label="Critère ${k+1} de la question ${i+1}" placeholder="Critère"><select class="inp crty" data-cr-ty="${i}.${k}" aria-label="Type de notation du critère"><option value="lv" ${(c.ty||'lv')==='lv'?'selected':''}>Niveau</option><option value="on" ${c.ty==='on'?'selected':''}>Oui / Non</option><option value="xn" ${c.ty==='xn'?'selected':''}>Réussites</option></select>${c.ty==='xn'?`<span class="pctin"><span>sur</span><input class="inp mono" data-cr-n="${i}.${k}" inputmode="numeric" value="${c.n||3}" aria-label="Nombre d’essais" style="width:50px"></span>`:''}<span class="pctin"><input class="inp mono" data-cr-pts="${i}.${k}" inputmode="decimal" value="${v2(c.pts)}" placeholder="1" aria-label="Points du critère" style="width:58px"><span>pt</span></span><button class="btn small ghost" data-a="delCrit" data-i="${i}" data-k="${k}" aria-label="Supprimer ce critère">×</button></div>`).join('')}
-       <button class="linkbtn" data-a="addCrit" data-i="${i}">+ Ajouter un critère</button>
+       <button class="linkbtn" data-a="addCrit" data-i="${i}">+ Ajouter un critère personnel</button>
+       ${it.comp?`<div class="qofficial"><span class="lbl">Critères officiels de ${it.comp}</span>${critPicker('q:'+i,it.comp,it.sel||{},d)}</div>`:''}
       </div>`).join('')}
       <div class="row"><button class="btn small" data-a="addItem">+ Ajouter une question</button></div>
      </div>`:''}`;
   }
-  const showTot = d.mode==='ref' || d.items.length;
   return `<h1>Évaluer</h1>
-  <div class="row" style="margin:14px 0"><label class="f" style="flex:1;min-width:220px">Classe<select id="evClass" class="inp">${S.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===cid?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></label></div>
+  <div class="row" style="margin:14px 0"><label class="f" style="flex:1;min-width:220px">Classe<select id="evClass" class="inp">${S.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===cid?'selected':''}>${esc(c.nom)} · ${esc(REFS[dipOf(c.id)].short)}</option>`).join('')}</select></label></div>
+  <div class="dipnote">Référentiel utilisé : <b>${esc(REF.name)}</b>${CODES.length===1?` · compétence ${CODES[0]} « ${esc(COMPS[CODES[0]][0])} »`:''}. Les compétences d’un autre diplôme ne sont pas proposées.</div>
   <div class="split wide">
    <section class="stack">
     <h2>Reprendre une évaluation</h2>
-    ${list.length?list.map(e=>{const studs=stuOf(cid);const done=studs.filter(s=>{const r=resOf(e,s);return r.statut||score(e,r).n}).length;const m=setCur(e);return `<div class="evitem"><button class="classcard" data-a="openEval" data-id="${esc(e.id)}" style="min-height:auto"><b>${esc(e.titre)}</b><span class="muted">${esc(frDate(e.date))} · ${esc(e.type||'')}${e.activite?' · Activité '+esc(e.activite):''} · ${done}/${studs.length} élèves notés · ${echLbl(m.ech)} · ${AFF_LBL[m.aff]}</span></button><button class="btn ghost evdel" data-a="delEval" data-id="${esc(e.id)}" aria-label="Supprimer l’évaluation ${esc(e.titre)}">${IC.trash}</button></div>`}).join(''):'<div class="empty">Aucune évaluation pour cette classe. Créez la première ici.</div>'}
+    ${list.length?list.map(e=>{const studs=stuOf(cid);const done=studs.filter(s=>{const r=resOf(e,s);return r.statut||score(e,r).n}).length;const m=setCur(e);return `<div class="evitem"><button class="classcard" data-a="openEval" data-id="${esc(e.id)}" style="min-height:auto"><b>${esc(e.titre)}</b><span class="muted">${esc(frDate(e.date))} · ${esc(e.type||'')}${e.activite?' · '+REF.actWord+' '+esc(e.activite):''} · ${done}/${studs.length} élèves notés · ${echLbl(m.ech)} · ${AFF_LBL[m.aff]}</span></button><button class="btn ghost evdel" data-a="delEval" data-id="${esc(e.id)}" aria-label="Supprimer l’évaluation ${esc(e.titre)}">${IC.trash}</button></div>`}).join(''):'<div class="empty">Aucune évaluation pour cette classe. Créez la première ici.</div>'}
    </section>
    <section class="card stack">
     <h2>Nouvelle évaluation</h2>
@@ -994,62 +1231,44 @@ function viewEvalPicker(){
     <div class="grid2"><label class="f">Date<input id="neDate" type="date" value="${esc(d.date)}"></label>
     <label class="f">Type<select id="neType">${TYPES.map(t=>`<option ${t===d.type?'selected':''}>${t}</option>`).join('')}</select></label></div>
     <div class="stack" style="gap:12px">
-     <div class="stack" style="gap:4px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Échelle de niveaux</span>
+     <div class="stack" style="gap:4px"><span class="lbl">Échelle de niveaux</span>
       <div class="seg" role="group" aria-label="Échelle de niveaux"><button data-a="draftEch" data-v="4" aria-pressed="${d.ech===4}">4 niveaux</button><button data-a="draftEch" data-v="5" aria-pressed="${d.ech===5}">5 niveaux</button></div>
-      <span class="muted" style="font-size:.78rem">${d.ech===2?'✓ = tous les points du critère · ✗ = 0 point · non coché = hors barème':(d.ech===5?[0,1,4,2,3]:[0,1,2,3]).map(i=>LEVELS[i].a+' '+Math.round(LEVELS[i].f*100)+' %').join(' · ')}</span></div>
-     <div class="stack" style="gap:4px"><span style="font-size:.85rem;font-weight:700;color:var(--muted)">Résultat affiché</span>
-      <div class="seg" role="group" aria-label="Résultat affiché">${[['note20','Note /20'],['pourcent','%'],['niveau','Niveau']].map(o=>`<button data-a="draftAff" data-v="${o[0]}" aria-pressed="${d.aff===o[0]}">${o[1]}</button>`).join('')}</div>
-      <span class="muted" style="font-size:.78rem">${{note20:'Note ramenée sur 20.',pourcent:'Pourcentage de réussite, sans note.',niveau:'Niveau global seul, sans chiffre.'}[d.aff]}</span></div>
+      <span class="muted" style="font-size:.78rem">${(d.ech===5?[0,1,4,2,3]:[0,1,2,3]).map(i=>LEVELS[i].a+' '+Math.round(LEVELS[i].f*100)+' %').join(' · ')} · le niveau de chaque compétence se calcule à partir de ses critères</span></div>
+     <div class="stack" style="gap:4px"><span class="lbl">Résultat affiché</span>
+      <div class="seg" role="group" aria-label="Résultat affiché">${[['note20','Note /20'],['pourcent','%'],['niveau','Niveau']].map(o=>`<button data-a="draftAff" data-v="${o[0]}" aria-pressed="${d.aff===o[0]}">${o[1]}</button>`).join('')}</div></div>
     </div>
-    <div class="seg" role="group" aria-label="Contenu de la grille"><button data-a="draftMode" data-v="ref" aria-pressed="${d.mode==='ref'}">Compétences du référentiel</button><button data-a="draftMode" data-v="q" aria-pressed="${d.mode==='q'}">Mes questions / critères</button></div>
-    ${bankBlock(d)}
+    <div class="seg" role="group" aria-label="Construction de la grille"><button data-a="draftMode" data-v="comp" aria-pressed="${d.mode==='comp'}">Par activités et compétences</button><button data-a="draftMode" data-v="q" aria-pressed="${d.mode==='q'}">À partir de mes questions</button></div>
     ${body}
-    ${showTot?`<div class="row between"><span id="tot" class="tot mono"></span><button class="btn small ghost" data-a="equalW">Répartir également</button></div>`:''}
+    <div class="row between"><span id="tot" class="tot mono"></span></div>
     <button class="btn primary" data-a="createEval">Créer et commencer à noter</button>
    </section>
   </div>`;
 }
-function bankBlock(d){
-  if(!ui.bankOpen) return `<button class="btn bankbtn" data-a="toggleBank">+ Ajouter des critères types (nivellement, cheminement, station libre, sécurité…)</button>`;
-  return `<div class="bank"><div class="row between"><strong>Critères types</strong><button class="btn small ghost" data-a="toggleBank">Fermer</button></div>
-   <span class="muted" style="font-size:.82rem">Cochez une ou plusieurs séries. Chaque série est ajoutée à la grille, regroupée par compétence, avec ses points et le type de chaque critère : Oui / Non, Réussites (x sur n) ou Niveau. Tout reste modifiable.</span>
-   ${BANK.map(b=>{const n=b.g.reduce((a,g)=>a+g[1].length,0),t=b.g.reduce((a,g)=>a+g[1].reduce((x,c)=>x+c[1],0),0);return `<label class="bankrow"><input type="checkbox" data-bk="${b.id}" style="width:22px;height:22px;flex:none"><span><b>${esc(b.titre)}</b><span class="muted" style="display:block;font-size:.8rem">${b.act?'Activité '+b.act+' · ':''}${n} critères · ${nb(t)} pts · ${b.g.map(g=>g[0]).join(', ')}</span></span></label>`}).join('')}
-   <button class="btn primary" data-a="addBank">Ajouter à la grille</button></div>`;
-}
 function updateTotal(){
-  const el=$('#tot'); if(!el) return;
-  const d=ui.draft;
-  if(d&&d.mode==='q'){
-    let t=0;
-    app.querySelectorAll('[data-it-poids]').forEach(inp=>{
-      const i=inp.dataset.itPoids; let cs=0,has=false;
-      app.querySelectorAll(`[data-cr-pts^="${i}."]`).forEach(c=>{has=true;cs+=num(c.value)??1});
-      if(has) inp.placeholder=v2(Math.round(cs*100)/100);
-      t+=num(inp.value)??(has?cs:1);
-    });
-    el.textContent=`Total : ${v2(Math.round(t*100)/100)} pts`; el.classList.remove('bad'); return;
-  }
-  const ins=[...app.querySelectorAll('[data-poids]:not(:disabled)')];
-  const t=Math.round(ins.reduce((a,i)=>a+(num(i.value)||0),0)*10)/10;
-  el.textContent=`Total : ${v2(t)} %`+(Math.abs(t-100)>0.05?' (le résultat reste calculé en proportion)':'');
-  el.classList.toggle('bad',Math.abs(t-100)>0.05);
+  const el=$('#tot'); const d=ui.draft; if(!el||!d) return;
+  let t=0;
+  if(d.mode==='comp') draftComps(d).forEach(c=>{t+=selPts(c,d.comps[c]?.sel||{})});
+  else d.items.forEach(it=>{const p=critSum(it)+(it.comp?selPts(it.comp,it.sel||{}):0);t+=it.poids??(p||1)});
+  el.textContent=`Total : ${v2(Math.round(t*100)/100)} pts`;
 }
 function readDraft(){
   const d=ui.draft; if(!d) return;
   const g=id=>$(id)?.value;
   if($('#neTitre')) d.titre=g('#neTitre'); if($('#neDate')) d.date=g('#neDate'); if($('#neType')) d.type=g('#neType');
-  if($('#neAct')) d.act=g('#neAct'); if($('#nePaste')) d.paste=g('#nePaste');
-  if(d.mode==='ref' && app.querySelector('[data-cc]')){
-    const r={};app.querySelectorAll('[data-cc]').forEach(cb=>{if(cb.checked)r[cb.dataset.cc]=num(app.querySelector(`[data-poids="${cb.dataset.cc}"]`).value)??0});d.ref=r;
-    app.querySelectorAll('[data-rc]').forEach(cb=>{const [c,k]=cb.dataset.rc.split('.');const l=d.refCrit[c]=d.refCrit[c]||[];const p=app.querySelector(`[data-rp="${c}.${k}"]`);l[+k]={on:cb.checked,pts:num(p?.value)??1}});
-  }
+  if($('#nePaste')) d.paste=g('#nePaste');
   app.querySelectorAll('[data-it-text]').forEach(t=>{const it=d.items[+t.dataset.itText];if(it)it.texte=t.value});
-  app.querySelectorAll('[data-it-comp]').forEach(t=>{const it=d.items[+t.dataset.itComp];if(it)it.comp=t.value||null});
   app.querySelectorAll('[data-it-poids]').forEach(t=>{const it=d.items[+t.dataset.itPoids];if(it)it.poids=num(t.value)});
   app.querySelectorAll('[data-cr-text]').forEach(t=>{const [i,k]=t.dataset.crText.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c)c.t=t.value});
   app.querySelectorAll('[data-cr-pts]').forEach(t=>{const [i,k]=t.dataset.crPts.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c)c.pts=num(t.value)});
-  app.querySelectorAll('[data-cr-ty]').forEach(t=>{const [i,k]=t.dataset.crTy.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c){c.ty=t.value;if(c.ty==='xn'&&!c.n)c.n=3}});
   app.querySelectorAll('[data-cr-n]').forEach(t=>{const [i,k]=t.dataset.crN.split('.').map(Number);const c=d.items[i]?.crits?.[k];if(c)c.n=Math.max(1,Math.round(num(t.value)||1))});
+}
+/* Critère officiel le plus proche du texte d'une question (mots en commun) */
+const STOP=new Set(['dans','avec','pour','entre','sont','est','les','des','une','par','sur','aux','du','de','la','le','et','en','au','son','ses','leur','quelle','quel','quels','quelles','valeur','calculer','donner','faire','realiser']);
+const words = t=> norm(t).replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(w=>w.length>=4&&!STOP.has(w)).map(w=>w.slice(0,6));
+function suggestOff(code,text){
+  const q=new Set(words(text)); let best=0,bs=0;
+  COMPS[code][1].forEach((txt,k)=>{const pool=words(txt+' '+tyOf(code,k).map(x=>x[0]).join(' '));let sc=0;q.forEach(w=>{sc+=Math.min(3,pool.filter(x=>x===w).length)});if(sc>bs){bs=sc;best=k}});
+  return {k:best,score:bs};
 }
 
 /* ---------------- RÉSULTATS ---------------- */
@@ -1062,40 +1281,126 @@ function viewResultats(){
     <label class="f" style="flex:1;min-width:200px">Classe<select id="resClass" class="inp">${S.classes.map(c=>`<option value="${esc(c.id)}" ${c.id===cid?'selected':''}>${esc(c.nom)}</option>`).join('')}</select></label>
     <label class="f" style="flex:2;min-width:240px">Évaluation<select id="resEval" class="inp">${list.map(e=>`<option value="${esc(e.id)}" ${ev&&e.id===ev.id?'selected':''}>${esc(frDate(e.date))} · ${esc(e.titre)}</option>`).join('')||'<option>Aucune évaluation</option>'}</select></label></div>`;
   if(!ev) return head+'<div class="empty">Aucune évaluation pour cette classe.</div>';
-  setCur(ev); const studs=stuOf(cid), items=itemsOf(ev), eq=equalW(items), qmode=items.some(i=>i.q);
+  setCur(ev); const studs=stuOf(cid), items=itemsOf(ev), eq=equalW(items), qmode=isPts(ev);
   const data=studs.map(s=>{const r=resOf(ev,s);return {s,r,n:score(ev,r)}});
   const vals=data.map(d=>d.n.ratio).filter(x=>x!=null);
   const moy=vals.length?vals.reduce((a,b)=>a+b,0)/vals.length:null;
   const abs=data.filter(d=>d.r.statut==='absent').length, nr=data.filter(d=>d.r.statut==='non_rendu').length;
-  const alerts=items.map(it=>{const g=data.filter(d=>!d.r.statut&&itemRatio(it,d.r)!=null);const low=g.filter(d=>CUR.ech===2?itemRatio(it,d.r)<.5:lvlIdx(itemRatio(it,d.r))<=1).length;return {it,g:g.length,low}}).filter(x=>x.g&&x.low>x.g/3);
   const unitHead={note20:'/20',pourcent:'%',niveau:'Niveau'}[CUR.aff];
-  return head+`<div class="row between" style="margin-bottom:12px"><span class="muted">${esc(ev.type||'')}${ev.activite?' · Activité '+esc(ev.activite)+' – '+esc(actOf(ev.activite)?.name||''):''} · ${echLbl(CUR.ech)} · ${AFF_LBL[CUR.aff]}</span>
+  return head+`<div class="row between" style="margin-bottom:12px"><span class="muted">${esc(ev.type||'')}${ev.activite?' · '+REF.actWord+(String(ev.activite).includes(',')?'s ':' ')+esc(ev.activite)+(actOf(ev.activite)?' – '+esc(actOf(ev.activite).name):''):''} · ${echLbl(CUR.ech)} · ${AFF_LBL[CUR.aff]}</span>
    <div class="row"><button class="btn danger" data-a="delEval" data-id="${esc(ev.id)}">Supprimer l’évaluation</button><button class="btn" data-a="csv">${IC.dl}Export Pronote (CSV)</button><button class="btn primary" data-a="pdfAll">${IC.dl}Fiches PDF de la classe</button></div></div>
-  <div class="split">
-   <div class="stack">
+  ${analyse(ev,data,items,vals,moy,abs,nr)}
+  <div class="stack">
    <div class="tblwrap"><table class="res"><thead><tr><th>Élève</th>${items.map(it=>`<th title="${esc(it.texte)}">${esc(itemLabel(it))}</th>`).join('')}<th>Photos</th><th style="text-align:right">${unitHead}</th></tr></thead><tbody>
     ${data.map(({s,r,n})=>`<tr class="click" data-a="openRes" data-ev="${esc(ev.id)}" data-st="${esc(s.id)}"><td class="n">${esc(fullName(s))}</td>${items.map(it=>{const x=r.statut?null:itemRatio(it,r);const v=x==null?null:lvlIdx(x);return `<td><div class="cell ${v!=null?'c'+v:''}" ${x!=null&&it.crits.length?`title="${Math.round(x*100)} %"`:''}>${v==null?'–':CUR.ech===2&&it.crits.length?Math.round(x*100)+'%':lvLab(v).a}</div></td>`}).join('')}<td class="mono" style="text-align:center;color:var(--muted)">${photoCount(r)||''}</td><td class="note">${resLabel(r,n)}</td></tr>`).join('')}
    </tbody></table>
    <div class="legend">${lvOrder().map(i=>`<span><i style="background:var(--l${i})" class="lg${i}"></i>${lvLab(i).a} = ${lvLab(i).n}</span>`).join('')}</div></div>
    ${qmode||!eq||items.some(i=>i.crits.length)?`<section class="card"><h2 style="font-size:1rem;margin-bottom:8px">Grille</h2><ol class="qlist">${items.map(it=>`<li><span class="code">${esc(itemLabel(it))}</span> ${esc(it.texte)} <span class="muted">${[it.q&&it.comp?it.comp:'',qmode?ptsTxt(it.poids):String(pctOf(it,items)).replace('.',',')+' %'].filter(Boolean).join(' · ')}</span>${it.crits.length?`<ul class="clist">${it.crits.map(c=>`<li>${esc(c.t)} <span class="muted">${ptsTxt(c.pts)}${c.ty==='on'?' · oui / non':c.ty==='xn'?' · réussites sur '+c.n:''}</span></li>`).join('')}</ul>`:''}</li>`).join('')}</ol></section>`:''}
-   </div>
-   <aside class="stack">
-    <div class="notebox stats"><span class="muted" style="font-size:.9rem">Moyenne de la classe</span><span class="big">${bigHTML(moy)}</span>
-     <div class="grid2" style="gap:8px;margin-top:6px"><div><span class="muted" style="font-size:.85rem">Min</span><div class="mono" style="font-size:1.3rem">${vals.length?fmtShort(Math.min(...vals)):'–'}</div></div><div><span class="muted" style="font-size:.85rem">Max</span><div class="mono" style="font-size:1.3rem">${vals.length?fmtShort(Math.max(...vals)):'–'}</div></div></div>
-     <span class="muted" style="font-size:.85rem">${vals.length} noté${vals.length>1?'s':''}${abs?` · ${abs} absent${abs>1?'s':''}`:''}${nr?` · ${nr} non rendu${nr>1?'s':''}`:''}</span></div>
-    ${alerts.length?`<div class="alert"><strong>À retravailler</strong>${alerts.map(a=>`<span><span class="code">${esc(itemLabel(a.it))}</span> ${esc(a.it.texte)} : ${a.low} élève${a.low>1?'s':''} sur ${a.g} ${CUR.ech===2?'sous 50 % de critères validés':'en Non acquis ou Fragile'}</span>`).join('')}</div>`:''}
-   </aside>
   </div>`;
 }
 
+/* ---------------- ANALYSE DES RÉSULTATS ---------------- */
+const pc = x=> x==null?'–':Math.round(x*100)+' %';
+const mean = a=> a.length?a.reduce((x,y)=>x+y,0)/a.length:null;
+const median = a=>{if(!a.length)return null;const b=[...a].sort((x,y)=>x-y),m=b.length>>1;return b.length%2?b[m]:(b[m-1]+b[m])/2};
+const fmtDelta = (d)=>{if(d==null)return '';const v=CUR.aff==='note20'?d*20:d*100;const t=(v>0?'+':'')+String(Math.round(v*10)/10).replace('.',',')+(CUR.aff==='note20'?' pt':' pt de %');return `<span class="delta ${Math.abs(v)<(CUR.aff==='note20'?.5:2.5)?'eq':v>0?'up':'down'}">${v>0?'▲':v<0?'▼':'='} ${t}</span>`};
+/* Réussite de chaque critère (ou ligne notée d'un bloc) sur la classe */
+function critStats(items,graded){
+  const out=[];
+  for(const it of items){
+    const list=it.crits.length?it.crits.map(c=>({it,c,lab:c.t,get:r=>critVal(c,r.niveaux?.[c.key])})):[{it,c:null,lab:it.texte,get:r=>{const v=r.niveaux?.[it.id];return v==null?null:lvF(v)}}];
+    for(const L of list){const xs=graded.map(d=>({d,x:L.get(d.r)})).filter(o=>o.x!=null);if(!xs.length)continue;
+      out.push({...L,m:mean(xs.map(o=>o.x)),n:xs.length,low:xs.filter(o=>o.x<.5).map(o=>o.d)})}
+  }
+  return out;
+}
+function analyse(ev,data,items,vals,moy,abs,nr){
+  const graded=data.filter(d=>!d.r.statut&&d.n.ratio!=null);
+  if(!graded.length) return `<section class="card ana"><h2>Analyse</h2><p class="muted">L’analyse apparaîtra dès qu’un élève aura été évalué.</p></section>`;
+  const order=lvOrder(), med=median(vals), reach=vals.filter(x=>x>=.5).length;
+  /* répartition des élèves par niveau */
+  const byLv=Object.fromEntries(order.map(i=>[i,[]])); graded.forEach(d=>byLv[lvlIdx(d.n.ratio)].push(d));
+  const maxLv=Math.max(1,...order.map(i=>byLv[i].length));
+  /* compétences / questions */
+  const its=items.map(it=>{const xs=graded.map(d=>({d,x:itemRatio(it,d.r)})).filter(o=>o.x!=null);const cnt=Object.fromEntries(order.map(i=>[i,0]));xs.forEach(o=>cnt[lvlIdx(o.x)]++);return {it,m:mean(xs.map(o=>o.x)),n:xs.length,cnt}});
+  const rated=its.filter(o=>o.m!=null);
+  const best=[...rated].sort((a,b)=>b.m-a.m)[0], worst=[...rated].sort((a,b)=>a.m-b.m)[0];
+  /* critères */
+  const cs=critStats(items,graded);
+  const top=[...cs].sort((a,b)=>b.m-a.m).filter(o=>o.m>=.6).slice(0,3);
+  const hard=[...cs].sort((a,b)=>a.m-b.m).filter(o=>o.m<.6).slice(0,3);
+  /* élèves */
+  const help=graded.filter(d=>d.n.ratio<.5).sort((a,b)=>a.n.ratio-b.n.ratio);
+  const far=graded.filter(d=>d.n.ratio>=.85).sort((a,b)=>b.n.ratio-a.n.ratio);
+  const weakOf=d=>{let w=null;for(const it of items){const x=itemRatio(it,d.r);if(x!=null&&(!w||x<w.x))w={it,x}}return w};
+  const incompl=data.filter(d=>!d.r.statut&&d.n.n<items.length);
+  /* évolution : évaluation précédente de la classe */
+  const prevEv=evalsOf(ev.class_id).filter(e=>e.id!==ev.id&&(e.date||'')<=(ev.date||'')&&((e.date||'')<(ev.date||'')||(e.created_at||'')<(ev.created_at||''))).sort((a,b)=>(b.date||'').localeCompare(a.date||''))[0];
+  let evo='';
+  if(prevEv){
+    const pd=stuOf(ev.class_id).map(s=>resOf(prevEv,s)).filter(r=>!r.statut).map(r=>score(prevEv,r).ratio).filter(x=>x!=null);
+    const pm=mean(pd);
+    const pitems=itemsOf(prevEv);
+    const shared=[...new Set(items.map(i=>i.comp).filter(Boolean))].filter(c=>pitems.some(i=>i.comp===c));
+    const compM=(e,its2,c)=>mean(stuOf(ev.class_id).map(s=>resOf(e,s)).filter(r=>!r.statut).flatMap(r=>its2.filter(i=>i.comp===c).map(i=>itemRatio(i,r))).filter(x=>x!=null));
+    const rows=shared.map(c=>({c,now:compM(ev,items,c),bef:compM(prevEv,pitems,c)})).filter(o=>o.now!=null&&o.bef!=null);
+    if(pm!=null) evo=`<div class="anabox"><h3>Évolution</h3><p class="muted" style="font-size:.82rem">Par rapport à « ${esc(prevEv.titre)} » du ${esc(frDate(prevEv.date))}</p>
+      <div class="evo"><span>Moyenne de la classe</span><span class="mono">${fmtShort(pm)} → ${fmtShort(moy)}</span>${fmtDelta(moy-pm)}</div>
+      ${rows.map(o=>`<div class="evo" title="${esc(COMPS[o.c]?.[0]||'')}"><span><span class="code">${o.c}</span> ${esc((COMPS[o.c]?.[0]||'').slice(0,46))}${(COMPS[o.c]?.[0]||'').length>46?'…':''}</span><span class="mono">${pc(o.bef)} → ${pc(o.now)}</span>${(()=>{const v=(o.now-o.bef)*100;return `<span class="delta ${Math.abs(v)<2.5?'eq':v>0?'up':'down'}">${v>0?'▲ +':v<0?'▼ ':'= '}${Math.round(v)} pts</span>`})()}</div>`).join('')}</div>`;
+  }
+  /* points clés rédigés */
+  const keys=[];
+  const tot=data.length-abs;
+  keys.push(`${reach} élève${reach>1?'s':''} sur ${graded.length} atteigne${reach>1?'nt':''} au moins la moitié des attendus${CUR.aff==='note20'?' (10/20)':''}.`);
+  if(best&&worst&&best!==worst){
+    keys.push(`Point fort de la classe : <b>${esc(itemLabel(best.it))}</b> ${esc(short(best.it.texte))} (${pc(best.m)} de réussite).`);
+    const wl=worst.n-(worst.cnt[2]||0)-(worst.cnt[3]||0);
+    keys.push(`Principale difficulté : <b>${esc(itemLabel(worst.it))}</b> ${esc(short(worst.it.texte))} (${pc(worst.m)})${CUR.ech!==2&&wl>0?`, ${wl} élève${wl>1?'s':''} sous Satisfaisant`:''}.`);
+  }
+  if(hard[0]) keys.push(`Critère à reprendre en priorité : « ${esc(short(hard[0].lab,70))} », réussi à ${pc(hard[0].m)} en moyenne${hard[0].low.length?` (${hard[0].low.length} élève${hard[0].low.length>1?'s':''} sous 50 %)`:''}.`);
+  if(vals.length>2){const sd=Math.sqrt(mean(vals.map(x=>(x-moy)**2)));keys.push(sd>.2?'Résultats très dispersés : une remédiation par groupes de besoin est à envisager.':sd<.1?'Résultats homogènes dans la classe.':'Dispersion moyenne des résultats.')}
+  if(incompl.length) keys.push(`${incompl.length} élève${incompl.length>1?'s ont':' a'} une grille incomplète : ${incompl.slice(0,4).map(d=>esc(fullName(d.s))).join(', ')}${incompl.length>4?'…':''}.`);
+  const bar=(cnt,n)=>`<span class="stk" role="img" aria-label="${order.map(i=>`${cnt[i]} ${lvLab(i).n}`).join(', ')}">${order.filter(i=>cnt[i]).map(i=>`<i class="b${i}" style="flex:${cnt[i]}" title="${lvLab(i).n} : ${cnt[i]} élève${cnt[i]>1?'s':''}"></i>`).join('')}</span>`;
+  return `<section class="card ana" aria-label="Analyse des résultats">
+   <div class="row between"><h2>Analyse</h2><span class="muted" style="font-size:.85rem">${graded.length} élève${graded.length>1?'s':''} évalué${graded.length>1?'s':''} sur ${data.length}${abs?` · ${abs} absent${abs>1?'s':''}`:''}${nr?` · ${nr} non rendu${nr>1?'s':''}`:''}</span></div>
+   <div class="kpis">
+    <div class="kpi"><span>Moyenne</span><b>${fmtShort(moy)}</b>${CUR.aff==='note20'?'<small>/20</small>':''}</div>
+    <div class="kpi"><span>Médiane</span><b>${fmtShort(med)}</b>${CUR.aff==='note20'?'<small>/20</small>':''}</div>
+    <div class="kpi"><span>Écart min – max</span><b>${fmtShort(Math.min(...vals))} – ${fmtShort(Math.max(...vals))}</b></div>
+    <div class="kpi"><span>Au moins la moitié des attendus</span><b>${reach} / ${graded.length}</b><small>${Math.round(reach/graded.length*100)} %</small></div>
+   </div>
+   <div class="keys"><h3>Points clés</h3><ul>${keys.map(k=>`<li>${k}</li>`).join('')}</ul></div>
+   <div class="anagrid">
+    <div class="anabox"><h3>Réussite par ${items.some(i=>i.q)?'question':'compétence'}</h3>
+     ${its.map(o=>`<div class="irow" title="${esc(o.it.texte)}"><span class="ilab"><span class="code">${esc(itemLabel(o.it))}</span> ${esc(short(o.it.texte,60))}</span>${o.n?bar(o.cnt,o.n):'<span class="stk empty"></span>'}<span class="ival">${pc(o.m)}</span></div>`).join('')}
+     <div class="legend" style="margin-top:6px">${order.map(i=>`<span><i class="b${i}"></i>${lvLab(i).n}</span>`).join('')}</div>
+    </div>
+    <div class="anabox"><h3>Répartition des élèves</h3>
+     <div class="hist">${order.map(i=>`<div class="hcol" title="${esc(byLv[i].map(d=>fullName(d.s)).join(', ')||'Aucun élève')}"><span class="hn">${byLv[i].length}</span><span class="hb b${i}" style="height:${Math.max(byLv[i].length?6:2,Math.round(byLv[i].length/maxLv*90))}px"></span><span class="hl">${esc(lvLab(i).n)}</span></div>`).join('')}</div>
+    </div>
+    <div class="anabox"><h3>Critères</h3>
+     ${top.length?`<p class="sub ok">Les mieux réussis</p>${top.map(o=>`<div class="crow2"><span>${esc(short(o.lab,70))} <span class="muted">· ${esc(itemLabel(o.it))}</span></span><b class="mono">${pc(o.m)}</b></div>`).join('')}`:''}
+     ${hard.length?`<p class="sub ko">Les plus difficiles</p>${hard.map(o=>`<div class="crow2" title="${esc(o.low.map(d=>fullName(d.s)).join(', '))}"><span>${esc(short(o.lab,70))} <span class="muted">· ${esc(itemLabel(o.it))}${o.low.length?` · ${o.low.length} élève${o.low.length>1?'s':''} sous 50 %`:''}</span></span><b class="mono">${pc(o.m)}</b></div>`).join('')}`:'<p class="muted" style="font-size:.85rem">Aucun critère sous 60 % de réussite.</p>'}
+    </div>
+    <div class="anabox"><h3>Élèves</h3>
+     <p class="sub ko">À accompagner${help.length?` (${help.length})`:''}</p>
+     ${help.length?help.map(d=>{const w=weakOf(d);return `<div class="crow2 click" data-a="openRes" data-ev="${esc(ev.id)}" data-st="${esc(d.s.id)}"><span>${esc(fullName(d.s))}${w?` <span class="muted">· surtout ${esc(itemLabel(w.it))}</span>`:''}</span><b class="mono">${fmtShort(d.n.ratio)}</b></div>`}).join(''):'<p class="muted" style="font-size:.85rem">Personne sous la moitié des attendus.</p>'}
+     ${far.length?`<p class="sub ok">Peuvent aller plus loin (${far.length})</p><p style="font-size:.88rem;margin:0">${far.map(d=>esc(fullName(d.s))).join(', ')}</p>`:''}
+    </div>
+    ${evo}
+   </div>
+  </section>`;
+}
+const short=(t,n=50)=>{t=String(t||'');return t.length>n?t.slice(0,n-1).replace(/\s+\S*$/,'')+'…':t};
+
 /* ---------------- RÉFÉRENTIEL ---------------- */
 function viewRef(){
-  const rowsA=ACTS.map((a,i)=>`<tr class="${i===0||ACTS[i-1].pole!==a.pole?'pole':''}"><td><strong>Activité ${a.id} – ${esc(a.name)}</strong>${i===0||ACTS[i-1].pole!==a.pole?`<div class="muted" style="font-size:.78rem">${esc(a.pole)}</div>`:''}</td>${CODES.map(c=>`<td>${a.comps.includes(c)?'<span class="dot" style="background:var(--accent)" aria-label="mobilisée"></span>':''}</td>`).join('')}</tr>`).join('');
+  const rowsA=ACTS.map((a,i)=>`<tr class="${i===0||ACTS[i-1].pole!==a.pole?'pole':''}"><td><strong>${REF.actWord} ${a.id} – ${esc(a.name)}</strong>${i===0||ACTS[i-1].pole!==a.pole?`<div class="muted" style="font-size:.78rem">${esc(a.pole)}</div>`:''}</td>${CODES.map(c=>`<td>${a.comps.includes(c)?'<span class="dot" style="background:var(--accent)" aria-label="mobilisée"></span>':''}</td>`).join('')}</tr>`).join('');
   const rowsU=UNITS.map((u,i)=>`<tr class="unit ${i===0?'pole':''}"><td>${u.id} : ${esc(u.name)}${i===0?'<div class="muted" style="font-size:.78rem">Unités certificatives</div>':''}</td>${CODES.map(c=>`<td>${u.comps.includes(c)?'<span class="dot" style="background:#1D4E89" aria-label="incluse"></span>':''}</td>`).join('')}</tr>`).join('');
-  return `<span class="muted">Arrêté du 6 avril 2024 · Annexe III, référentiel de compétences</span><h1>Bac Pro Géomètre : activités et compétences</h1>
-  <section class="card" style="margin-top:16px;overflow-x:auto"><table class="matrix"><thead><tr><th style="text-align:left">Activité professionnelle</th>${CODES.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rowsA}${rowsU}</tbody></table></section>
+  return `<div class="row between"><span class="muted">${esc(REF.src)}</span><label class="row" style="gap:8px"><span class="muted">Diplôme</span><select id="refDip" class="inp" style="width:auto;min-height:38px">${DIPS.map(([k,l])=>`<option value="${k}" ${REF===REFS[k]?'selected':''}>${esc(l)}</option>`).join('')}</select></label></div><h1>${esc(REF.name)} : ${REF===REFS.bacpro?'activités et compétences':'compétence de topographie'}</h1>
+  <section class="card" style="margin-top:16px;overflow-x:auto"><table class="matrix"><thead><tr><th style="text-align:left">${REF===REFS.bacpro?'Activité professionnelle':'Thème de l’épreuve'}</th>${CODES.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${rowsA}${rowsU}</tbody></table></section>
   <h2 style="margin:22px 0 12px">Compétences et critères d’évaluation</h2>
-  <div class="refcards">${CODES.map(c=>`<article class="card stack" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:baseline"><h3 style="font-size:1rem"><span class="code">${c}</span> ${esc(COMPS[c][0])}</h3><span class="pill">${UNITS.find(u=>u.comps.includes(c)).id}</span></div><span class="muted" style="font-size:.82rem">Activités : ${ACTS.filter(a=>a.comps.includes(c)).map(a=>a.id).join(', ')}</span><ul>${COMPS[c][1].map(x=>`<li>${esc(x)}</li>`).join('')}</ul></article>`).join('')}</div>`;
+  <div class="refcards">${CODES.map(c=>`<article class="card stack" style="gap:8px"><div class="row between" style="flex-wrap:nowrap;align-items:baseline"><h3 style="font-size:1rem"><span class="code">${c}</span> ${esc(COMPS[c][0])}</h3><span class="pill">${UNITS.find(u=>u.comps.includes(c)).id}</span></div><span class="muted" style="font-size:.82rem">${REF.actWord}s : ${ACTS.filter(a=>a.comps.includes(c)).map(a=>a.id).join(', ')}</span><ul>${COMPS[c][1].map((x,k)=>`<li>${esc(x)}${tyOf(c,k).length?`<span class="muted" style="font-size:.78rem"> · ${tyOf(c,k).length} critères mesurables</span>`:''}</li>`).join('')}</ul></article>`).join('')}</div>`;
 }
 
 /* ======================================================================
@@ -1107,7 +1412,7 @@ function rerenderKeep(){const y=window.scrollY;render();window.scrollTo(0,y)}
 
 const A = {
   async sample(){
-    const cid=uid(); const names=[['BERNARD','Tom'],['DUBOIS','Inès'],['MARTIN','Léa'],['MOREAU','Hugo'],['PETIT','Sarah'],['ROUX','Nathan']];
+    useDip('bacpro'); const cid=uid(); const names=[['BERNARD','Tom'],['DUBOIS','Inès'],['MARTIN','Léa'],['MOREAU','Hugo'],['PETIT','Sarah'],['ROUX','Nathan']];
     const studs=names.map(([n,p])=>({id:uid(),class_id:cid,nom:n,prenom:p}));
     const codes=ACTS[0].comps; const pp=toPct(codes.map(()=>1));
     const ev={id:uid(),class_id:cid,titre:'Préparation d’un levé (exemple)',date:today(),type:'TP terrain',activite:'1.1',comps:codes.map((c,i)=>({code:c,poids:pp[i]})),created_at:new Date().toISOString()};
@@ -1133,10 +1438,12 @@ const A = {
     if(ui.evalId===ev.id){ui.evalId=null;if(ui.tab==='evaluer')ui.newEval=true}
     render(); toast('Évaluation supprimée');
   },
-  pickClass(t){ui.classId=t.dataset.id;ui.import=false;render()},
+  pickClass(t){ui.classId=t.dataset.id;ui.import=false;ui.editStu=null;render()},
   toggleImport(){ui.import=!ui.import;render()},
   async doImport(){await addStudents(parseList($('#impTxt').value))},
   csvPick(){$('#csvIn').value='';$('#csvIn').click()},
+  editStu(t){ui.editStu=t.dataset.id;render();const i=$('#esNom');i?.focus();i?.select()},
+  cancelStu(){ui.editStu=null;render()},
   async delStu(t){
     const s=S.students.find(x=>x.id===t.dataset.id);
     if(!await confirmBox('Retirer l’élève ?',`${fullName(s)} et toutes ses notes et photos seront supprimés.`,'Retirer'))return;
@@ -1159,49 +1466,48 @@ const A = {
   back(){ui.ficheId=null;render()},
   openRes(t){flush();const ev=S.evaluations.find(e=>e.id===t.dataset.ev);ui.evalId=ev.id;ui.classId=ev.class_id;ui.stuIdx=stuOf(ev.class_id).findIndex(s=>s.id===t.dataset.st);ui.tab='evaluer';ui.ficheId=null;ui.newEval=false;ui.open=null;render();window.scrollTo(0,0)},
   openEval(t){ui.evalId=t.dataset.id;ui.stuIdx=0;ui.newEval=false;ui.open=null;render();window.scrollTo(0,0)},
-  changeEval(){flush();ui.editGrid=false;ui.bankOpen=false;ui.newEval=true;ui.draft=newDraft();render()},
+  changeEval(){flush();ui.editGrid=false;ui.newEval=true;ui.draft=newDraft();render()},
   draftMode(t){readDraft();ui.draft.mode=t.dataset.v;rerenderKeep()},
+  draftTag(t){readDraft();ui.draft.tag=t.dataset.v;rerenderKeep()},
+  pkOpen(t){readDraft();const [scope,k]=t.dataset.id.split('|');const s=selOf(scope,+k);s.open=!s.open;rerenderKeep()},
   parseQ(){
     readDraft(); const d=ui.draft; const qs=parseQuestions(d.paste);
     if(!qs.length){toast('Collez au moins une question.');$('#nePaste')?.focus();return}
-    d.items=qs.map(q=>({texte:q.texte,comp:suggestComp(q.texte+' '+q.crits.map(c=>c.t).join(' ')),auto:true,poids:q.w,crits:q.crits.map(c=>({t:c.t,pts:c.pts}))}));
-    d.act=suggestAct(d.items); d.actAuto=true;
+    d.items=qs.map(q=>{
+      const full=q.texte+' '+q.crits.map(c=>c.t).join(' ');
+      const comp=suggestComp(full); const it={texte:q.texte,comp,auto:true,poids:q.w,crits:q.crits.map(c=>({t:c.t,pts:c.pts})),sel:{}};
+      if(comp){const {k}=suggestOff(comp,full);it.sel[k]={on:!q.crits.length,open:true,auto:true,pts:q.w??1,t:{}}}
+      return it;
+    });
+    if(!d.acts.length){const a=suggestAct(d.items);if(a)d.acts=[a]}
     const nc=qs.reduce((s,q)=>s+q.crits.length,0);
-    rerenderKeep(); toast(`${qs.length} question${qs.length>1?'s':''}${nc?` et ${nc} critère${nc>1?'s':''}`:''} ajoutés à la grille`);
+    rerenderKeep(); toast(`${qs.length} question${qs.length>1?'s':''}${nc?` et ${nc} critère${nc>1?'s':''}`:''} : compétences et critères officiels proposés`);
   },
   exampleQ(){readDraft();ui.draft.paste=EXEMPLE_Q;rerenderKeep()},
-  toggleBank(){readDraft();ui.bankOpen=!ui.bankOpen;rerenderKeep()},
-  addBank(){
-    const ids=[...app.querySelectorAll('[data-bk]:checked')].map(x=>x.dataset.bk);
-    if(!ids.length){toast('Cochez au moins une série de critères.');return}
-    readDraft(); const d=ui.draft; const sets=BANK.filter(b=>ids.includes(b.id)).sort((a,b)=>(!a.act)-(!b.act));
-    sets.forEach(b=>b.g.forEach(([comp,cr])=>d.items.push({texte:`${b.titre} – ${COMPS[comp][0]}`,comp,auto:false,poids:null,crits:cr.map(bankCrit)})));
-    const main=sets.find(b=>b.act); if(main){d.act=main.act;d.actAuto=false;if(!(d.titre||'').trim())d.titre=main.titre}
-    d.mode='q'; ui.bankOpen=false;
-    const nc=sets.reduce((a,b)=>a+b.g.reduce((x,g)=>x+g[1].length,0),0);
-    rerenderKeep(); toast(`${nc} critères ajoutés à la grille`);
-  },
-  addItem(){readDraft();ui.draft.items.push({texte:'',comp:null,auto:false,poids:null,crits:[]});rerenderKeep();const l=app.querySelectorAll('[data-it-text]');l[l.length-1]?.focus()},
+  addItem(){readDraft();ui.draft.items.push({texte:'',comp:null,auto:false,poids:null,crits:[],sel:{}});rerenderKeep();const l=app.querySelectorAll('[data-it-text]');l[l.length-1]?.focus()},
   delItem(t){readDraft();ui.draft.items.splice(+t.dataset.i,1);rerenderKeep()},
   addCrit(t){readDraft();const it=ui.draft.items[+t.dataset.i];(it.crits=it.crits||[]).push({t:'',pts:1});rerenderKeep();app.querySelector(`[data-cr-text="${t.dataset.i}.${it.crits.length-1}"]`)?.focus()},
   delCrit(t){readDraft();ui.draft.items[+t.dataset.i].crits.splice(+t.dataset.k,1);rerenderKeep()},
-  toggleRC(t){readDraft();const d=ui.draft,c=t.dataset.c;d.refOpen[c]=!d.refOpen[c];if(!d.refCrit[c])d.refCrit[c]=COMPS[c][1].map(()=>({on:false,pts:1}));rerenderKeep()},
-  equalW(){
-    readDraft(); const d=ui.draft;
-    if(d.mode==='ref') d.ref=splitEq(Object.keys(d.ref));
-    else {const vals=d.items.map(it=>it.poids??(it.crits?.length?critSum(it):1));const avg=Math.round(vals.reduce((a,b)=>a+b,0)/(vals.length||1)*100)/100;d.items.forEach(it=>it.poids=avg)}
-    rerenderKeep();
-  },
   async createEval(){
     readDraft(); const d=ui.draft;
     const titre=(d.titre||'').trim(); if(!titre){toast('Donnez un titre à l’évaluation.');$('#neTitre').focus();return}
-    let comps;
-    if(d.mode==='ref') comps=CODES.filter(c=>d.ref[c]!=null).map(c=>{const crits=COMPS[c][1].map((t,k)=>({t,on:d.refCrit[c]?.[k]?.on,pts:d.refCrit[c]?.[k]?.pts??1})).filter(x=>x.on).map(x=>({t:x.t,pts:x.pts||0}));return crits.length?{code:c,poids:d.ref[c]||0,crits}:{code:c,poids:d.ref[c]||0}});
-    else comps=d.items.filter(it=>(it.texte||'').trim()).map((it,i)=>{const crits=(it.crits||[]).filter(c=>(c.t||'').trim()).map(c=>{const o={t:c.t.trim(),pts:c.pts??1};if(c.ty&&c.ty!=='lv')o.ty=c.ty;if(c.ty==='xn')o.n=Math.max(1,c.n||1);return o});const sum=crits.reduce((a,c)=>a+(+c.pts||0),0);const o={id:'q'+(i+1),code:it.comp||null,texte:it.texte.trim(),poids:it.poids??(crits.length?sum:1)};if(it.poids==null&&crits.length)o.pa=true;if(crits.length)o.crits=crits;return o});
-    if(!comps.length){toast(d.mode==='ref'?'Cochez au moins une compétence.':'Ajoutez au moins une question.');return}
+    let comps=[];
+    if(d.mode==='comp'){
+      draftComps(d).forEach(c=>{const crits=buildCrits(c,d.comps[c]?.sel);if(crits.length)comps.push({code:c,pa:true,poids:crits.reduce((a,x)=>a+x.pts,0),crits})});
+      if(!comps.length){toast(d.acts.length?'Cochez au moins un critère officiel.':'Cochez au moins une activité, puis des critères.');return}
+    } else {
+      comps=d.items.filter(it=>(it.texte||'').trim()).map((it,i)=>{
+        const own=(it.crits||[]).filter(c=>(c.t||'').trim()).map(c=>{const o={t:c.t.trim(),pts:c.pts??1};if(c.ty&&c.ty!=='lv')o.ty=c.ty;if(c.ty==='xn')o.n=Math.max(1,c.n||1);return o});
+        const crits=own.concat(it.comp?buildCrits(it.comp,it.sel):[]);
+        const sum=crits.reduce((a,c)=>a+(+c.pts||0),0);
+        const o={id:'q'+(i+1),code:it.comp||null,texte:it.texte.trim(),poids:it.poids??(crits.length?sum:1)};
+        if(it.poids==null&&crits.length)o.pa=true; if(crits.length)o.crits=crits; return o;
+      });
+      if(!comps.length){toast('Ajoutez au moins une question.');return}
+    }
     if(!comps.some(c=>c.poids>0)) comps.forEach(c=>c.poids=1);
-    comps.push({meta:true,echelle:[2,4,5].includes(d.ech)?d.ech:4,affichage:d.aff||'note20'});
-    const ev={id:uid(),class_id:$('#evClass').value,titre,date:d.date||today(),type:d.type,activite:d.act||null,comps,created_at:new Date().toISOString()};
+    comps.push({meta:true,echelle:d.ech===5?5:4,affichage:d.aff||'note20',pts:true,acts:d.acts});
+    const ev={id:uid(),class_id:$('#evClass').value,titre,date:d.date||today(),type:d.type,activite:d.acts.join(', ')||null,comps,created_at:new Date().toISOString()};
     if(d.ech!==S.defEch||d.aff!==S.defAff){S.defEch=d.ech;S.defAff=d.aff;save('settings',[{id:'def_echelle',valeur:S.defEch},{id:'def_affichage',valeur:S.defAff}])}
     if(!await save('evaluations',ev,'Évaluation créée'))return;
     S.evaluations.push(ev); ui.evalId=ev.id; ui.classId=ev.class_id; ui.stuIdx=0; ui.newEval=false; ui.draft=null; render(); window.scrollTo(0,0);
@@ -1273,23 +1579,34 @@ const A = {
     const blob=new Blob(['﻿'+lines.join('\r\n')],{type:'text/csv;charset=utf-8'});
     downloadBlob(blob,`${safeName(S.classes.find(c=>c.id===cid)?.nom)} - ${safeName(ev.titre)} - ${ev.date}.csv`);
   },
-  async pdfAll(t){const ev=S.evaluations.find(e=>e.id===$('#resEval').value);if(ev)await makePdf(ev,stuOf(ev.class_id),t)},
-  async pdfOne(t){const {ev,st}=curCtx();await flush();await makePdf(ev,[st],t)}
+  pdfAll(t){const ev=S.evaluations.find(e=>e.id===$('#resEval').value);if(ev)pdfChoice(st=>makePdf(ev,stuOf(ev.class_id),t,st))},
+  pdfOne(t){const {ev,st}=curCtx();pdfChoice(async sty=>{await flush();await makePdf(ev,[st],t,sty)})}
 };
 app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=A[t.dataset.a];if(f){e.preventDefault();f(t)}});
 app.addEventListener('submit',async e=>{
   e.preventDefault();
-  if(e.target.id==='newClass'){const nom=$('#ncName').value.trim();if(!nom)return;const c={id:uid(),nom,exemple:false,created_at:new Date().toISOString()};if(await save('classes',c,'Classe créée')){S.classes.push(c);ui.classId=c.id;render()}}
+  if(e.target.id==='newClass'){const nom=$('#ncName').value.trim();if(!nom)return;const dip=$('#ncDip')?.value||'bacpro';const c={id:uid(),nom,exemple:false,created_at:new Date().toISOString()};if(await save('classes',c,'Classe créée')){S.classes.push(c);ui.classId=c.id;if(dip!=='bacpro')await setDip(c.id,dip);render()}}
+  if(e.target.dataset.stu){
+    const st=S.students.find(x=>x.id===e.target.dataset.stu); const nom=$('#esNom').value.trim(), prenom=$('#esPrenom').value.trim();
+    if(!st||!nom){toast('Le nom ne peut pas être vide.');return}
+    const row={...st,nom,prenom};
+    if(await save('students',row,'Élève modifié')){Object.assign(st,row);ui.editStu=null;render()}
+    return;
+  }
   if(e.target.id==='newStu'){const nom=$('#nsNom').value.trim();if(!nom)return;await addStudents([{nom,prenom:$('#nsPrenom').value.trim()}]);$('#nsNom')?.focus()}
 });
 app.addEventListener('change',e=>{
   const t=e.target;
   if(t.id==='evClass'){readDraft();ui.classId=t.value;rerenderKeep()}
-  else if(t.id==='neAct'){readDraft();const d=ui.draft;d.act=t.value;d.actAuto=false;if(d.mode==='ref')d.ref=splitEq(actOf(t.value).comps);rerenderKeep()}
-  else if(t.dataset.cc){readDraft();ui.draft.ref=splitEq(Object.keys(ui.draft.ref));rerenderKeep()}
-  else if(t.dataset.rc){readDraft();rerenderKeep()}
-  else if(t.dataset.crTy!=null){readDraft();rerenderKeep()}
-  else if(t.dataset.itComp!=null){readDraft();const it=ui.draft.items[+t.dataset.itComp];if(it)it.auto=false;rerenderKeep()}
+  else if(t.dataset.act){readDraft();const d=ui.draft;const a=t.dataset.act;d.acts=t.checked?[...new Set([...d.acts,a])]:d.acts.filter(x=>x!==a);d.acts.sort();rerenderKeep()}
+  else if(t.id==='addComp'){if(!t.value)return;readDraft();ui.draft.extra.push(t.value);rerenderKeep()}
+  else if(t.dataset.pk){readDraft();const [sc,k]=t.dataset.pk.split('|');const s=selOf(sc,+k);s.on=t.checked;s.auto=false;if(t.checked&&tyOf(scopeCode(sc),+k).length&&!Object.values(s.t).some(v=>v.on))s.open=true;rerenderKeep()}
+  else if(t.dataset.pt){readDraft();const [sc,k,i]=t.dataset.pt.split('|');const s=selOf(sc,+k);const x=tyOf(scopeCode(sc),+k)[+i];const v=s.t[i]=s.t[i]||{ty:tyTypeOf(x),n:typeof x[2]==='number'?x[2]:3,pts:x[1]};v.on=t.checked;if(t.checked){s.on=true;s.open=true}s.auto=false;rerenderKeep()}
+  else if(t.dataset.ptty){readDraft();const [sc,k,i]=t.dataset.ptty.split('|');const v=selOf(sc,+k).t[i];if(v){v.ty=t.value;if(v.ty==='xn'&&!v.n)v.n=3}rerenderKeep()}
+  else if(t.dataset.crTy!=null){readDraft();const [i,k]=t.dataset.crTy.split('.').map(Number);const c=ui.draft.items[i]?.crits?.[k];if(c){c.ty=t.value;if(c.ty==='xn'&&!c.n)c.n=3}rerenderKeep()}
+  else if(t.dataset.itComp!=null){readDraft();const it=ui.draft.items[+t.dataset.itComp];if(it){it.comp=t.value||null;it.auto=false;it.sel={};if(it.comp){const {k}=suggestOff(it.comp,it.texte+' '+(it.crits||[]).map(c=>c.t).join(' '));it.sel[k]={on:!(it.crits||[]).length,open:true,auto:true,pts:it.poids??1,t:{}}}}rerenderKeep()}
+  else if(t.id==='clsDip'){setDip(ui.classId,t.value).then(()=>render())}
+  else if(t.id==='refDip'){ui.refDip=t.value;render()}
   else if(t.id==='resClass'){ui.classId=t.value;ui.evalId=evalsOf(t.value)[0]?.id||null;render()}
   else if(t.id==='resEval'){ui.evalId=t.value;render()}
   else if(t.id==='override'){
@@ -1306,7 +1623,9 @@ app.addEventListener('input',e=>{
   const t=e.target;
   if(t.id==='com'){const {r}=curCtx();r.commentaire=t.value;putRes(r)}
   else if(t.dataset.cm!=null){const {r}=curCtx();const c={...(r.niveaux?._c||{})};const v=t.value;if(v.trim())c[t.dataset.cm]=v;else delete c[t.dataset.cm];r.niveaux={...(r.niveaux||{}),_c:c};if(!Object.keys(c).length)delete r.niveaux._c;putRes(r);t.style.height='auto';t.style.height=t.scrollHeight+'px'}
-  else if(t.dataset.poids!=null||t.dataset.itPoids!=null||t.dataset.crPts!=null) updateTotal();
+  else if(t.dataset.pkp){const [sc,k]=t.dataset.pkp.split('|');selOf(sc,+k).pts=num(t.value)??0;updateTotal()}
+  else if(t.dataset.ptp||t.dataset.ptn){const id=t.dataset.ptp||t.dataset.ptn;const [sc,k,i]=id.split('|');const v=selOf(sc,+k).t[i];if(v){if(t.dataset.ptp)v.pts=num(t.value)??0;else v.n=Math.max(1,Math.round(num(t.value)||1))}updateTotal()}
+  else if(t.dataset.itPoids!=null||t.dataset.crPts!=null){readDraft();updateTotal()}
   else if(t.dataset.itText!=null){t.style.height='auto';t.style.height=t.scrollHeight+'px'}
 });
 $('#csvIn').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;let txt=await f.text();if(txt.includes('�')){const buf=await f.arrayBuffer();txt=new TextDecoder('windows-1252').decode(buf)}await addStudents(parseList(txt))});
@@ -1338,66 +1657,185 @@ async function imgData(url){
   const k=Math.min(1,1000/Math.max(bmp.width,bmp.height)); const cv=document.createElement('canvas');cv.width=Math.round(bmp.width*k);cv.height=Math.round(bmp.height*k);
   cv.getContext('2d').drawImage(bmp,0,0,cv.width,cv.height); return {d:cv.toDataURL('image/jpeg',.8),w:cv.width,h:cv.height};
 }
-async function makePdf(ev,studs,btn){
+/* Fiche PDF élève : bandeau, résultat, bilan visuel, points forts / à travailler, détail en tableau, photos.
+   Toutes les hauteurs sont mesurées avec la police réellement utilisée : aucun texte ne se chevauche. */
+const shortLv=t=>String(t).replace('Très bien maîtrisé','Très bien');
+const PDF_STYLES={lycee:'Fiche TP du lycée',couleur:'Couleur',sobre:'Économie d’encre'};
+function pdfChoice(run){
+  const cur=S.pdfStyle||'lycee';
+  const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Style de la fiche PDF');
+  ov.innerHTML=`<div class="dlg sheet"><h2>Style de la fiche</h2>
+    <button class="btn big pdfopt ${cur==='lycee'?'primary':''}" data-p="lycee"><span class="sw"><i style="background:#ED7D31"></i><i style="background:#CCCCCC"></i><i style="background:#2F5496"></i></span>Fiche TP du lycée<small>Bandeaux orange et sous-titres gris, comme les sujets de TP</small></button>
+    <button class="btn big pdfopt ${cur==='couleur'?'primary':''}" data-p="couleur"><span class="sw"><i style="background:#1C2B39"></i><i style="background:#3B78C2"></i><i style="background:#FFCC80"></i></span>Couleur<small>Bandeau, barres et pastilles de niveau en couleur</small></button>
+    <button class="btn big pdfopt ${cur==='sobre'?'primary':''}" data-p="sobre"><span class="sw"><i style="background:#333"></i><i style="background:#999"></i><i style="background:#ddd"></i></span>Économie d’encre<small>Noir et gris, lisible en photocopie</small></button>
+    <button class="btn ghost" data-p="x">Annuler</button></div>`;
+  document.body.appendChild(ov); ov.querySelector('.pdfopt.primary')?.focus();
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b&&e.target!==ov)return;ov.remove();if(!b||b.dataset.p==='x')return;
+    if(S.pdfStyle!==b.dataset.p){S.pdfStyle=b.dataset.p;save('settings',{id:'pdf_style',valeur:S.pdfStyle})}
+    run(b.dataset.p)});
+}
+const MSG=['Ces notions sont à retravailler : appuie-toi sur les conseils ci-dessous.','Des bases sont là : il faut maintenant les consolider.','Bon travail : quelques points à affiner.','Très bon travail, continue ainsi !','C’est en bonne voie : encore un effort sur les points signalés.'];
+async function makePdf(ev,studs,btn,style){
   if(!window.jspdf){toast('Le module PDF n’a pas pu se charger.');return}
+  style=style||S.pdfStyle||'lycee'; const col=style!=='sobre', lyc=style==='lycee';
+  const ORG=[237,125,49],GRY=[204,204,204],BLU=[47,84,150],BLK=[0,0,0];
   const lbl=btn.innerHTML; btn.disabled=true; btn.textContent='Préparation du PDF…'; setCur(ev);
   try{
-    const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'mm',format:'a4'});
-    const W=210,M=14,ink=[28,43,57],mut=[90,102,114],acc=[184,65,12],blue=[47,109,181];
-    const LC=[[242,139,130],[255,204,128],[168,209,240],CUR.ech===2?[46,125,79]:[59,120,194],[255,230,138]];
-    const cls=S.classes.find(c=>c.id===ev.class_id), act=actOf(ev.activite), items=itemsOf(ev), eq=equalW(items), qev=items.some(i=>i.q);
-    const T=(s,x,y,o)=>doc.text(pdfSafe(s),x,y,o);
+    const {jsPDF}=window.jspdf; const doc=new jsPDF({unit:'mm',format:'a4'}); if(doc.setLineHeightFactor)doc.setLineHeightFactor(1.28);
+    const W=210,H=297,M=14,CW=W-2*M, FOOT=12;
+    const ink=[28,43,57],mut=[95,105,115],line=[214,219,226],soft=[242,244,247];
+    const blue=col?[47,109,181]:[40,40,40], acc=col?[184,65,12]:[60,60,60];
+    const okC=col?[46,125,79]:[50,50,50], koC=col?[176,80,0]:[50,50,50];
+    const LCc=[[242,139,130],[255,204,128],[168,209,240],CUR.ech===2?[46,125,79]:[59,120,194],[255,230,138]];
+    const LCg=[[250,250,250],[225,225,225],[190,190,190],[90,90,90],[210,210,210]];
+    const LC=col?LCc:LCg, onDark=v=>v===3;
+    const cls=S.classes.find(c=>c.id===ev.class_id), act=actOf(ev.activite), items=itemsOf(ev), qev=isPts(ev);
+    const actTxt=(evMeta(ev).acts||[]).length>1?REF.actWord+'s '+evMeta(ev).acts.join(', '):act?`${REF.actWord} ${ev.activite} - ${act.name}`:(ev.activite?`${REF.actWord}s ${ev.activite}`:'');
+    const F=(sz,st='normal',c=ink)=>{doc.setFont('helvetica',st);doc.setFontSize(sz);doc.setTextColor(...c)};
+    const LH=sz=>sz*0.3528*1.28;                       // hauteur de ligne en mm
+    const wrap=(t,w,sz,st='normal')=>{doc.setFont('helvetica',st);doc.setFontSize(sz);return doc.splitTextToSize(pdfSafe(t),w)};
+    const fit=(t,w,sz,st='normal')=>{doc.setFont('helvetica',st);doc.setFontSize(sz);let s=pdfSafe(t);if(doc.getTextWidth(s)<=w)return s;while(s.length>1&&doc.getTextWidth(s+'...')>w)s=s.slice(0,-1);return s.trimEnd()+'...'};
+    const T=(s,x,y,o)=>doc.text(typeof s==='string'?pdfSafe(s):s,x,y,o);
+    const pill=(x,y,w,h,v,txt)=>{ // pastille de niveau, texte centré verticalement
+      if(v==null){doc.setDrawColor(...line);doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,1.5,1.5,'S');F(8.5,'normal',mut);T('non évalué',x+w/2,y+h/2+1.1,{align:'center'});return}
+      doc.setFillColor(...LC[v]);doc.setDrawColor(...(col?LC[v]:[120,120,120]));doc.setLineWidth(.3);doc.roundedRect(x,y,w,h,1.5,1.5,col?'F':'FD');
+      F(8.5,'bold',onDark(v)?[255,255,255]:ink);T(fit(txt,w-2,8.5,'bold'),x+w/2,y+h/2+1.1,{align:'center'})};
     const urls=await urlsFor(studs.flatMap(s=>Object.values(resOf(ev,s).photos||{}).flat()));
     for(let si=0;si<studs.length;si++){
-      const s=studs[si]; if(si>0)doc.addPage(); let y=M+4;
-      const need=h=>{if(y+h>297-M){doc.addPage();y=M+4}};
-      const r=resOf(ev,s), n=score(ev,r);
-      doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...mut);T(`${CONFIG.ETABLISSEMENT||''} · ${cls?.nom||''}`,M,y);
-      y+=8;doc.setFont('helvetica','bold');doc.setFontSize(18);doc.setTextColor(...ink);T(fullName(s),M,y);
-      doc.setFontSize(CUR.aff==='niveau'?15:22);doc.setTextColor(...blue);T(r.statut==='absent'?'Absent':r.statut==='non_rendu'?'Non rendu':fmtRes(n.ratio),W-M,y,{align:'right'});
-      y+=7;doc.setFont('helvetica','normal');doc.setFontSize(10.5);doc.setTextColor(...ink);T(`${ev.titre} · ${frDate(ev.date)} · ${ev.type||''}`,M,y);
-      if(act){y+=5;doc.setTextColor(...mut);doc.setFontSize(9.5);T(`Activité ${ev.activite} - ${act.name} · Unité ${act.unit}`,M,y)}
-      if(r.note_manuelle!=null&&n.calc!=null){y+=5;doc.setTextColor(...mut);doc.setFontSize(9.5);T(`Résultat ajusté par l'enseignant (calculé : ${fmtRes(n.calc)})`,M,y)}
-      y+=8;doc.setDrawColor(...ink);doc.setLineWidth(.5);doc.line(M,y,W-M,y);y+=6;
-      doc.setFontSize(8.5);doc.setTextColor(...mut);doc.setFont('helvetica','bold');T(items.some(i=>i.q)?'Question / critère':'Compétence',M,y);if(qev||items.some(i=>i.crits.length))T('Points',W-M-54,y); else if(!eq)T('Poids',W-M-54,y);T('Niveau',W-M-38,y);y+=5;
-      for(const it of items){
-        const head=`${itemLabel(it)}  ${it.texte}${it.q&&it.comp?'  ('+it.comp+')':''}`;
-        const lines=doc.splitTextToSize(pdfSafe(head),W-2*M-64);
-        need(lines.length*4.6+3);
-        doc.setFont('helvetica',it.crits.length?'bold':'normal');doc.setFontSize(10);doc.setTextColor(...ink);doc.text(lines,M,y);
-        const pgp=ptsGot(it,r,qev); if(pgp)T(`${pgp.got==null?'-':nb(pgp.got)} / ${ptsTxt(pgp.base)}`,W-M-54,y); else if(!eq)T(String(pctOf(it,items)).replace('.',',')+' %',W-M-54,y);
-        const x=r.statut?null:itemRatio(it,r), v=x==null?null:lvlIdx(x);
-        const box=(vv,yy)=>{if(vv!=null){doc.setFillColor(...LC[vv]);doc.roundedRect(W-M-40,yy-3.8,40,5.6,1.2,1.2,'F');doc.setTextColor(...(vv===3?[255,255,255]:ink));doc.setFont('helvetica','bold');doc.setFontSize(9);T(lvLab(vv).n,W-M-20,yy,{align:'center'})}else{doc.setTextColor(...mut);doc.setFont('helvetica','normal');T('-',W-M-20,yy,{align:'center'})}};
-        box(v,y); y+=lines.length*4.6+2.4;
-        const cmPdf=(key,indent)=>{const tx=comOf(r,key).trim();if(!tx||r.statut)return;const cl=doc.splitTextToSize(pdfSafe('> '+tx),W-2*M-indent-44);need(cl.length*4.2+1);doc.setFont('helvetica','italic');doc.setFontSize(9);doc.setTextColor(150,70,10);doc.text(cl,M+indent,y);y+=cl.length*4.2+1.2};
-        if(!it.crits.length) cmPdf(it.id,6);
-        for(const c of it.crits){
-          const cl=doc.splitTextToSize(pdfSafe('- '+c.t),W-2*M-70); need(cl.length*4.3+2);
-          const raw=r.statut?null:r.niveaux?.[c.key], f=critVal(c,raw);
-          doc.setFont('helvetica','normal');doc.setFontSize(9);doc.setTextColor(...mut);doc.text(cl,M+6,y);T(`${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}`,W-M-54,y);
-          if(f==null){doc.setTextColor(...mut);doc.setFont('helvetica','normal');T('-',W-M-20,y,{align:'center'})}
-          else{const vv=c.ty==='on'?(raw===3?3:0):lvlIdx(f);doc.setFillColor(...LC[vv]);doc.roundedRect(W-M-40,y-3.8,40,5.6,1.2,1.2,'F');doc.setTextColor(...(vv===3?[255,255,255]:ink));doc.setFont('helvetica','bold');doc.setFontSize(9);T(critLabel(c,raw),W-M-20,y,{align:'center'})}
-          y+=cl.length*4.3+1.8; cmPdf(c.key,12);
+      const s=studs[si]; if(si>0)doc.addPage(); const p0=doc.getNumberOfPages();
+      const r=resOf(ev,s), n=score(ev,r); let y=M;
+      const runHead=()=>{doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.line(M,9,W-M,9);F(9.5,'normal',ink);T(fit(REF.name+(cls?.nom?'  -  '+cls.nom:''),CW/2-4,9.5),M,13.5);T(fit(CONFIG.ETABLISSEMENT||'',CW/2-4,9.5),W-M,13.5,{align:'right'});y=20};
+      const miniHead=()=>{if(lyc){runHead();F(8.5,'bold',mut);T(fit(`${fullName(s)} - ${ev.titre}`,CW,8.5,'bold'),M,y);y+=5;return}F(8.5,'bold',mut);T(fit(`${fullName(s)} - ${ev.titre}`,CW-30,8.5,'bold'),M,M+2);F(8.5,'normal',mut);T(frDate(ev.date),W-M,M+2,{align:'right'});doc.setDrawColor(...line);doc.setLineWidth(.3);doc.line(M,M+4.5,W-M,M+4.5);y=M+10};
+      const need=h=>{if(y+h>H-M-FOOT){doc.addPage();miniHead()}};
+      const section=(t)=>{if(lyc){need(16);y+=3;doc.setFillColor(...ORG);doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.rect(M,y,CW,6.6,'FD');const tt=pdfSafe(t.toUpperCase()+' :');F(10.5,'bolditalic',[255,255,255]);T(tt,M+2,y+4.8);const tw=doc.getTextWidth(tt);doc.setDrawColor(255,255,255);doc.setLineWidth(.3);doc.line(M+2,y+5.6,M+2+tw,y+5.6);y+=11;return}need(14);y+=3;F(11.5,'bold',ink);T(t,M,y+4);doc.setFillColor(...acc);doc.rect(M,y+6,14,0.9,'F');y+=10};
+      /* --- bandeau --- */
+      let by=36;
+      if(lyc){runHead();const tl=wrap(ev.titre,CW-10,16,'bold').slice(0,2);F(16,'bold',ink);T(tl,W/2,y+3,{align:'center'});y+=3+tl.length*LH(16);
+        F(9.5,'normal',mut);T(fit(['Fiche d’évaluation',frDate(ev.date),ev.type,actTxt].filter(Boolean).join('  ·  '),CW,9.5),W/2,y,{align:'center'});by=y+5}
+      else if(col){doc.setFillColor(...ink);doc.rect(0,0,W,30,'F');}
+      else{doc.setDrawColor(...ink);doc.setLineWidth(.6);doc.line(M,30,W-M,30)}
+      if(!lyc){const hc=col?[255,255,255]:ink, hm=col?[190,205,220]:mut;
+      F(8.5,'normal',hm);T(fit(`${CONFIG.ETABLISSEMENT||''}  ·  ${cls?.nom||''}`,CW-50,8.5),M,9);
+      const tl=wrap(ev.titre,CW-50,15,'bold').slice(0,2);F(15,'bold',hc);T(tl,M,16);
+      F(9,'normal',hm);T(fit([frDate(ev.date),ev.type,actTxt].filter(Boolean).join('  ·  '),CW-50,9),M,16+tl.length*LH(15)+0.5);}
+      /* --- élève + résultat --- */
+      const bw=52,bh=26,bx=W-M-bw; y=by+(lyc?5:4);
+      const ratio=n.ratio, v=r.statut||ratio==null?null:lvlIdx(ratio);
+      doc.setFillColor(...(v==null?soft:LC[v]));doc.setDrawColor(...(col?(v==null?line:LC[v]):[90,90,90]));doc.setLineWidth(.4);if(lyc)doc.rect(bx,by,bw,bh,'F');else doc.roundedRect(bx,by,bw,bh,3,3,col?'F':'FD');
+      const big=r.statut==='absent'?'Absent':r.statut==='non_rendu'?'Non rendu':ratio==null?'-':CUR.aff==='niveau'?lvLab(v).n:fmtRes(ratio);
+      const tc=v!=null&&onDark(v)?[255,255,255]:ink;
+      const bsz=CUR.aff==='niveau'||r.statut?13:20; F(bsz,'bold',tc);T(fit(big,bw-4,bsz,'bold'),bx+bw/2,by+12,{align:'center'});
+      if(v!=null){F(8.5,'normal',tc);T(CUR.aff==='niveau'?`${Math.round(ratio*100)} % de réussite`:lvLab(v).n,bx+bw/2,by+19.5,{align:'center'})}
+      F(7.5,'normal',v!=null&&onDark(v)?[230,238,246]:mut);T(r.note_manuelle!=null?'résultat ajusté':'résultat',bx+bw/2,by+4.6,{align:'center'});
+      const lx0=lyc?M+3:M; if(lyc){F(9,'bold',BLU);T('Élève :',lx0,y);y+=6.5}else{F(7.5,'normal',mut);T('ÉLÈVE',M,y);y+=6.5}
+      const nl=wrap(fullName(s),CW-bw-10,18,'bold');F(18,'bold',ink);T(nl,lx0,y);y+=nl.length*LH(18);
+      if(!r.statut&&v!=null){const ml=wrap(MSG[v],CW-bw-10,10,'italic');F(10,'italic',lyc?BLU:blue);T(ml,lx0,y);y+=ml.length*LH(10)}
+      if(qev&&!r.statut){F(9,'normal',mut);T(`Barème : ${nb(n.pts||0)} / ${ptsTxt(n.max)}${n.max<n.tot-1e-9?` évalués (grille sur ${nb(n.tot)})`:''}`,lx0,y+1);y+=LH(9)+1}
+      if(r.note_manuelle!=null&&n.calc!=null){F(9,'normal',mut);T(`Ajusté par l'enseignant (calculé : ${fmtRes(n.calc)})`,lx0,y+1);y+=LH(9)+1}
+      if(lyc){const ch=Math.max(y-by+1,bh);if(ch>bh){doc.setFillColor(...(v==null?soft:LC[v]));doc.rect(bx,by+bh,bw,ch-bh,'F')}doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.rect(M,by,CW,ch,'S');doc.line(bx,by,bx,by+ch);y=by+ch+3}
+      else y=Math.max(y,by+bh)+4;
+      if(!r.statut){
+        /* --- bilan visuel --- */
+        section('Ton bilan en un coup d’oeil');
+        const lw=78,bxw=CW-lw-42;
+        for(const it of items){
+          const x=itemRatio(it,r),vv=x==null?null:lvlIdx(x); need(7.5);
+          F(9,'bold',acc);T(itemLabel(it),M,y+3.6);
+          F(9,'normal',ink);T(fit(it.texte,lw-14,9),M+13,y+3.6);
+          doc.setFillColor(...soft);doc.roundedRect(M+lw,y,bxw,5,1.2,1.2,'F');
+          if(x!=null){doc.setFillColor(...LC[vv]);doc.roundedRect(M+lw,y,Math.max(2.4,bxw*x),5,1.2,1.2,'F');if(!col){doc.setDrawColor(110,110,110);doc.setLineWidth(.2);doc.roundedRect(M+lw,y,Math.max(2.4,bxw*x),5,1.2,1.2,'S')}}
+          F(8.5,x==null?'normal':'bold',x==null?mut:ink);T(x==null?'non évalué':fit(`${Math.round(x*100)} %  ${shortLv(lvLab(vv).n)}`,38,8.5,'bold'),W-M,y+3.6,{align:'right'});
+          y+=7.2;
         }
-      }
-      if(qev&&!r.statut){y+=1;need(6);doc.setFont('helvetica','bold');doc.setFontSize(9.5);doc.setTextColor(...ink);T(`Barème : ${nb(n.pts||0)} / ${ptsTxt(n.max)}${n.max<n.tot-1e-9?` évalués (grille sur ${nb(n.tot)})`:''}`,W-M,y,{align:'right'});y+=5}
-      if((r.commentaire||'').trim()){y+=3;need(14);doc.setFont('helvetica','bold');doc.setFontSize(10.5);doc.setTextColor(...ink);T('Commentaire',M,y);y+=5;doc.setFont('helvetica','normal');doc.setFontSize(10);const cl=doc.splitTextToSize(pdfSafe(r.commentaire),W-2*M);need(cl.length*4.8);doc.text(cl,M,y);y+=cl.length*4.8}
-      const withPh=items.filter(it=>(r.photos?.[it.id]||[]).length);
-      if(withPh.length){
-        y+=6;need(20);doc.setFont('helvetica','bold');doc.setFontSize(12);doc.setTextColor(...ink);T('Photos de terrain',M,y);y+=6;
-        const cw=(W-2*M-6)/2,ch=64;
-        for(const it of withPh){
-          need(8+ch);doc.setFontSize(9.5);doc.setTextColor(...acc);doc.setFont('helvetica','bold');T(itemLabel(it),M,y);doc.setTextColor(...ink);doc.setFont('helvetica','normal');T(it.texte.slice(0,90),M+11,y);y+=3;
-          const ps=r.photos[it.id];
-          for(let i=0;i<ps.length;i++){
-            if(i>0&&i%2===0){y+=ch+4;need(ch)}
-            const x=M+(i%2)*(cw+6);
-            try{const u=urls[ps[i]];if(!u)throw 0;const im=await imgData(u);const k=Math.min(cw/im.w,ch/im.h);doc.addImage(im.d,'JPEG',x,y,im.w*k,im.h*k)}
-            catch(e){doc.setDrawColor(...mut);doc.rect(x,y,cw,ch);doc.setTextColor(...mut);T('Photo indisponible',x+4,y+8)}
+        if(lyc){need(6);let lx=M;lvOrder().forEach(i=>{doc.setFillColor(...LC[i]);doc.rect(lx,y-0.4,3.2,3.2,'F');F(7.5,'normal',mut);const t=pdfSafe(lvLab(i).n);T(t,lx+4.4,y+2.4);lx+=4.4+doc.getTextWidth(t)+5});y+=5}
+        /* --- points forts / à travailler --- */
+        const all=[];items.forEach(it=>{if(it.crits.length)it.crits.forEach(c=>{const f=critVal(c,r.niveaux?.[c.key]);if(f!=null)all.push({t:c.t,f,lab:shortLv(critLabel(c,r.niveaux?.[c.key])),it})});else{const vv=r.niveaux?.[it.id];if(vv!=null)all.push({t:it.texte,f:lvF(vv),lab:shortLv(lvLab(vv).n),it})}});
+        const forts=all.filter(o=>o.f>=.75).sort((a,b)=>b.f-a.f).slice(0,4);
+        let trav=all.filter(o=>o.f<.5).sort((a,b)=>a.f-b.f).slice(0,4), consol=false; if(!trav.length){trav=all.filter(o=>o.f<.75).sort((a,b)=>a.f-b.f).slice(0,3);consol=true}
+        if(forts.length||trav.length){
+          const gw=(CW-6)/2, rowsOf=L=>L.map(o=>({o,l:wrap(`${itemLabel(o.it)}  ${o.t}`,gw-28,9).slice(0,3)}));
+          const A=rowsOf(forts),B=rowsOf(trav);const hOf=R=>R.reduce((a,x)=>a+x.l.length*LH(9)+1.6,0);
+          const bh2=11+Math.max(hOf(A),hOf(B),LH(9)+2); need(bh2+4); y+=3;
+          const box=(x,title,R,c,empty)=>{if(lyc){doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.setFillColor(...GRY);doc.rect(x,y,gw,7,'FD');doc.rect(x,y,gw,bh2,'S');F(10,'bold',BLU);T(title.replace(/^[+!]\s+/,''),x+3,y+5);let yy=y+11;
+              if(!R.length){F(9,'italic',mut);T(empty,x+4,yy+2.6)}
+              R.forEach(({o,l})=>{F(9,'normal',ink);T(l,x+4,yy+2.6);F(8.5,'bold',c);T(fit(o.lab,19,8.5,'bold'),x+gw-4,yy+2.6,{align:'right'});yy+=l.length*LH(9)+1.6});return}
+            doc.setDrawColor(...c);doc.setLineWidth(.4);doc.setFillColor(...(col?(c===okC?[237,247,240]:[253,243,232]):[255,255,255]));doc.roundedRect(x,y,gw,bh2,2,2,'FD');
+            F(9.5,'bold',c);T(title,x+4,y+6);let yy=y+11;
+            if(!R.length){F(9,'italic',mut);T(empty,x+4,yy+2.6)}
+            R.forEach(({o,l})=>{F(9,'normal',ink);T(l,x+4,yy+2.6);F(8.5,'bold',c);T(fit(o.lab,19,8.5,'bold'),x+gw-4,yy+2.6,{align:'right'});yy+=l.length*LH(9)+1.6})};
+          box(M,'+  Tes points forts',A,okC,'À construire : vois le détail.');box(M+gw+6,consol?'!  À consolider':'!  À travailler',B,koC,'Rien de bloquant.');
+          y+=bh2+2;
+        }
+        /* --- détail --- */
+        section('Détail de l’évaluation');
+        const cR=34,cP=qev||items.some(i=>i.crits.length)?24:0,cT=CW-cR-cP-4;
+        F(7.5,'bold',mut);T('CRITÈRE',M+2,y);T('RÉSULTAT',M+cT+2+cR/2,y,{align:'center'});if(cP)T('POINTS',W-M-2,y,{align:'right'});y+=2.5;
+        const cmt=(key,ind)=>{const tx=comOf(r,key).trim();if(!tx)return;const cl=wrap(tx,CW-ind-14,9,'normal');const h=cl.length*LH(9)+5;need(h+1);
+          if(lyc){doc.setFillColor(242,242,242);doc.rect(M+ind,y,CW-ind,h,'F');doc.setFillColor(...ORG);doc.rect(M+ind,y,1.2,h,'F');F(8.5,'bold',ORG.map(c=>c*.8|0))}
+          else{doc.setFillColor(...(col?[255,248,225]:[245,245,245]));doc.setDrawColor(...(col?[233,200,120]:[170,170,170]));doc.setLineWidth(.3);doc.roundedRect(M+ind,y,CW-ind,h,1.5,1.5,'FD');
+          F(8.5,'bold',acc);}T('Conseil',M+ind+3,y+4.2);F(9,'normal',ink);T(cl,M+ind+17,y+4.2);y+=h+1.5};
+        for(const it of items){
+          const x=itemRatio(it,r),vv=x==null?null:lvlIdx(x),pg=ptsGot(it,r,qev);
+          const hl=wrap(it.texte+(it.q&&it.comp?`  (${it.comp})`:''),cT-14,10,'bold');const hh=Math.max(8,hl.length*LH(10)+3.6);
+          need(hh+(it.crits.length?9:0)); y+=1.5;
+          if(lyc){doc.setFillColor(...GRY);doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.rect(M,y,CW,hh,'FD');F(10,'bold',BLU);T(itemLabel(it),M+2,y+5.2);F(10,'bold',BLU);T(hl,M+14,y+5.2)}
+          else{doc.setFillColor(...(col?[232,239,248]:soft));doc.roundedRect(M,y,CW,hh,1.5,1.5,'F');
+          F(10,'bold',acc);T(itemLabel(it),M+2,y+5.2);F(10,'bold',ink);T(hl,M+14,y+5.2);}
+          pill(M+cT+2,y+(hh-5.6)/2,cR-2,5.6,vv,vv==null?'':lvLab(vv).n);
+          if(pg){F(9.5,'bold',ink);T(`${pg.got==null?'-':nb(pg.got)} / ${nb(pg.base)}`,W-M-2,y+hh/2+1.3,{align:'right'})}
+          y+=hh+1;
+          if(!it.crits.length) cmt(it.id,4);
+          let lastO=null;
+          for(const c of it.crits){
+            if(c.o!=null&&!c.w&&it.comp&&c.o!==lastO){const st=lyc?'bold':'bolditalic';const ol=wrap(COMPS[it.comp][1][c.o]||'',CW-8,8.5,st);need(ol.length*LH(8.5)+8);y+=lyc?1.2:0;F(8.5,st,lyc?ink:blue);T(ol,M+4,y+3.6);if(lyc){doc.setDrawColor(...ink);doc.setLineWidth(.25);ol.forEach((l,i)=>{const yy=y+3.6+i*LH(8.5)+.7;doc.line(M+4,yy,M+4+doc.getTextWidth(l),yy)})}y+=ol.length*LH(8.5)+1.4}
+            lastO=c.o;
+            const raw=r.niveaux?.[c.key],f=critVal(c,raw);const cl=wrap(c.t,cT-8,9.5);const rh=Math.max(7,cl.length*LH(9.5)+2.6);
+            need(rh);
+            doc.setDrawColor(...line);doc.setLineWidth(.2);doc.line(M+4,y+rh,W-M,y+rh);
+            F(9.5,'normal',ink);T(cl,M+6,y+4.4);
+            const pv=f==null?null:c.ty==='on'?(raw===3?3:0):lvlIdx(f);
+            pill(M+cT+2,y+(rh-5.4)/2,cR-2,5.4,pv,critLabel(c,raw));
+            if(cP){F(9,'normal',f==null?mut:ink);T(`${f!=null?nb(f*c.pts):'-'} / ${nb(c.pts)}`,W-M-2,y+rh/2+1.2,{align:'right'})}
+            y+=rh; cmt(c.key,8);
           }
-          y+=ch+7;
         }
       }
+      /* --- commentaire général --- */
+      if((r.commentaire||'').trim()){
+        if(lyc){const cl=wrap(r.commentaire,CW-6,10);const h=cl.length*LH(10)+4;section('Le mot de l’enseignant');need(h+2);doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.rect(M,y-2,CW,h,'S');F(10,'normal',ink);T(cl,M+3,y+2.6);y+=h+1}
+        else{const cl=wrap(r.commentaire,CW-8,10);const h=cl.length*LH(10)+11;need(h+6);y+=5;
+        doc.setDrawColor(...blue);doc.setLineWidth(.5);doc.setFillColor(...(col?[234,241,250]:[255,255,255]));doc.roundedRect(M,y,CW,h,2,2,'FD');
+        F(10,'bold',blue);T('Le mot de l’enseignant',M+4,y+6);F(10,'normal',ink);T(cl,M+4,y+11.5);y+=h+2;}
+      }
+      /* --- photos (compétences et critères) --- */
+      const phs=[];items.forEach(it=>{(r.photos?.[it.id]||[]).forEach(p=>phs.push({p,cap:`${itemLabel(it)}  ${it.texte}`}));it.crits.forEach(c=>(r.photos?.[c.key]||[]).forEach(p=>phs.push({p,cap:`${itemLabel(it)}  ${c.t}`})))});
+      if(phs.length){
+        section('Photos de terrain');
+        const gw=(CW-6)/2,ph=62;
+        for(let i=0;i<phs.length;i+=2){
+          const pair=phs.slice(i,i+2).map(o=>({...o,l:wrap(o.cap,gw,8.5).slice(0,2)}));
+          const rowH=ph+2+Math.max(...pair.map(o=>o.l.length))*LH(8.5)+4; need(rowH);
+          for(let j=0;j<pair.length;j++){
+            const x=M+j*(gw+6),o=pair[j];
+            doc.setFillColor(...soft);doc.rect(x,y,gw,ph,'F');
+            try{const u=urls[o.p];if(!u)throw 0;const im=await imgData(u);const k=Math.min(gw/im.w,ph/im.h);const iw=im.w*k,ih=im.h*k;doc.addImage(im.d,'JPEG',x+(gw-iw)/2,y+(ph-ih)/2,iw,ih)}
+            catch(e){F(9,'normal',mut);T('Photo indisponible',x+gw/2,y+ph/2,{align:'center'})}
+            F(8.5,'normal',mut);T(o.l,x,y+ph+4);
+          }
+          y+=rowH;
+        }
+      }
+      /* --- pied de page + légende sur chaque page de l'élève --- */
+      const p1=doc.getNumberOfPages();
+      for(let pg=p0;pg<=p1;pg++){
+        doc.setPage(pg); const fy=H-M+2;
+        if(lyc){doc.setDrawColor(...BLK);doc.setLineWidth(.3);doc.line(M,fy-5,W-M,fy-5);F(9,'normal',ink);T(fit(`${ev.titre}  -  ${fullName(s)}`,CW-20,9),M,fy-1);
+          F(10,'bold',ink);T(`${pg-p0+1} / ${p1-p0+1}`,W-M,fy-1,{align:'right'});continue}
+        doc.setDrawColor(...line);doc.setLineWidth(.3);doc.line(M,fy-6,W-M,fy-6);
+        let lx=M; lvOrder().forEach(i=>{doc.setFillColor(...LC[i]);doc.setDrawColor(...(col?LC[i]:[120,120,120]));doc.roundedRect(lx,fy-3.4,3.4,3.4,.6,.6,col?'F':'FD');F(7.5,'normal',mut);const t=pdfSafe(lvLab(i).n);T(t,lx+4.6,fy-0.6);lx+=4.6+doc.getTextWidth(t)+5});
+        F(7.5,'normal',mut);T(`${fullName(s)}  ·  page ${pg-p0+1} / ${p1-p0+1}`,W-M,fy-0.6,{align:'right'});
+      }
+      doc.setPage(p1);
     }
     const name=studs.length===1?`${safeName(fullName(studs[0]))} - ${safeName(ev.titre)}.pdf`:`${safeName(cls?.nom)} - ${safeName(ev.titre)} - fiches.pdf`;
     doc.save(name);
@@ -1410,7 +1848,7 @@ start();
 
 /* Installation comme application (fonctionne sur GitHub Pages, pas en ouvrant le fichier directement) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=13').catch(e=>console.warn('SW',e)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=21').catch(e=>console.warn('SW',e)));
 }
 </script>
 </body>
