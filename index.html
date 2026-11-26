@@ -250,6 +250,21 @@ tr.click:hover td.n{color:var(--blue)}
 .tcell{min-width:52px;min-height:40px;border-radius:8px;border:1px solid var(--line);background:#fff;font:inherit;font-weight:600;cursor:pointer;width:100%}
 .tcell.c0,.pk.c0{background:var(--l0)}.tcell.c1,.pk.c1{background:var(--l1)}.tcell.c2,.pk.c2{background:var(--l2)}.tcell.c3,.pk.c3{background:var(--l3);color:#fff}.tcell.c4,.pk.c4{background:var(--l4)}
 .levels2 .tcell.c3,.levels2 .pk.c3{background:#2E7D4F}
+.allrow{display:flex;flex-direction:column;gap:6px;padding:10px 12px;margin:0 0 8px;border:2px dashed var(--blue-line,#9CC0E6);border-radius:12px;background:var(--blue-soft)}
+.allrow .ctl{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.tc th.ch{height:150px;width:46px;min-width:46px;max-width:46px;padding:0;vertical-align:bottom;position:relative;border-left:1px solid var(--line)}
+.tc thead th.ch{background:transparent;overflow:visible;border-left:0;cursor:pointer}
+.tc thead tr:first-child th.grp{background:var(--card,#fff)}
+.tc th.ch>div{position:absolute;left:24px;bottom:6px;width:160px;transform:rotate(-58deg);transform-origin:0 100%;text-align:left}
+.tc th.ch button{width:auto;max-width:170px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;text-align:left;font-size:.74rem;color:var(--ink);background:transparent;padding:0}
+.tc td{width:46px}
+.tcell{min-width:42px;position:relative;-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;touch-action:manipulation}
+.tcell.all{background:var(--blue-soft);border:1px dashed var(--blue);color:var(--blue)}
+.tc tr.allr th,.tc tr.allr td{background:var(--blue-soft)}
+.phdot{position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--blue)}
+.nmbtn{border:0;background:transparent;font:inherit;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;color:inherit;width:100%;min-height:40px}
+.ncam{display:inline-flex;align-items:center;gap:2px;margin-left:auto}.ncam svg{width:16px;height:16px}.ncam b{font-size:.7rem;color:var(--blue)}
+.docrow{display:flex;flex-direction:column;gap:4px}.docrow .btn{justify-content:flex-start}.docrow .btn svg{width:18px;height:18px}
 .tcell.abs{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:default}
 .tc .nt{font-weight:700;white-space:nowrap;padding:4px 8px}
 .pickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}
@@ -595,7 +610,7 @@ function suggestAct(items){
    2 bis. RÉFÉRENTIEL BTS BÂTIMENT (session 2025) · Bloc 4, épreuve E8
    Seule la compétence de topographie C14 est reprise.
    ====================================================================== */
-const APP_V='23';
+const APP_V='24';
 const REFS = {
   bacpro:{name:'Bac Pro Géomètre',short:'Bac Pro',src:'Arrêté du 6 avril 2024 · Annexe III, référentiel de compétences',actLbl:'Activités évaluées (une ou plusieurs)',actWord:'Activité',
     COMPS,CODES,ACTS,UNITS,TY,TP_TAGS,KWP,ACT_KW,TRANSV:['C03','C06','C14']}
@@ -1082,7 +1097,7 @@ function viewEvaluer(){
   if(CUR.aff==='note20') ov=`<label class="f" style="margin-top:8px">Ajuster la note à la main (sur 20)<input id="override" class="mono" inputmode="decimal" placeholder="vide = note calculée" value="${r.note_manuelle!=null?esc(String(r.note_manuelle).replace('.',',')):''}"></label>`;
   else if(CUR.aff==='pourcent') ov=`<label class="f" style="margin-top:8px">Ajuster à la main (en %)<input id="override" class="mono" inputmode="decimal" placeholder="vide = calculé" value="${r.note_manuelle!=null?Math.round(r.note_manuelle*5):''}"></label>`;
   else ov=`<label class="f" style="margin-top:8px">Ajuster le niveau à la main<select id="override"><option value="">Niveau calculé</option>${lvOrder().map(i=>LEVELS[i]).map((l,j,_,i=lvOrder()[j])=>`<option value="${i}" ${r.note_manuelle!=null&&lvlIdx(r.note_manuelle/20)===i?'selected':''}>${esc(lvLab(i).n)}</option>`).join('')}</select></label>`;
-  const doneItems=[...new Set(Object.keys(r.photos||{}).filter(k=>r.photos[k].length).map(k=>{const it=items.find(i=>i.id===k||i.crits.some(c=>c.key===k));return it?itemLabel(it):null}).filter(Boolean))];
+  const doneItems=[...new Set(Object.keys(r.photos||{}).filter(k=>r.photos[k].length).map(k=>{const d=DOCS.find(x=>x[0]===k);if(d)return d[1].toLowerCase();const it=items.find(i=>i.id===k||i.crits.some(c=>c.key===k));return it?itemLabel(it):null}).filter(Boolean))];
   const nCrit=items.reduce((a,it)=>a+(it.crits.length||1),0), nDone=r.statut?0:items.reduce((a,it)=>a+(it.crits.length?it.crits.filter(c=>critVal(c,r.niveaux?.[c.key])!=null).length:(r.niveaux?.[it.id]!=null?1:0)),0);
   const bilan=r.statut?'':`<div class="card bilan"><strong style="font-size:.9rem">Bilan de l’élève</strong>${items.map(it=>{const x=itemRatio(it,r);const v=x==null?null:lvlIdx(x);return `<div class="brow" title="${esc(it.texte)}"><span class="code">${esc(itemLabel(it))}</span><span class="bbar"><i class="${v!=null?'b'+v:''}" style="width:${x==null?0:Math.max(4,Math.round(x*100))}%"></i></span><span class="bval">${x==null?'–':Math.round(x*100)+' %'}</span></div>`}).join('')}</div>`;
   return `<div class="row between" style="margin-bottom:8px">
@@ -1113,6 +1128,7 @@ function viewEvaluer(){
     <div class="chips">${S.fav.map((f,i)=>`<span class="chip"><button class="chip" style="border:0;min-height:auto;padding:0" data-a="addFav" data-i="${i}">+ ${esc(f)}</button><button class="x" data-a="delFav" data-i="${i}" aria-label="Retirer ce commentaire favori">×</button></span>`).join('')}</div>
     <button class="btn small ghost" data-a="saveFav" style="align-self:flex-start">☆ Garder ce commentaire en favori</button>
     <div class="row"><button class="btn toggle" style="flex:1" data-a="statut" data-v="absent" aria-pressed="${r.statut==='absent'}">Absent</button><button class="btn toggle" style="flex:1" data-a="statut" data-v="non_rendu" aria-pressed="${r.statut==='non_rendu'}">Non rendu</button></div>
+    <div class="card stack docs" style="padding:12px 14px;gap:6px"><strong style="font-size:.9rem">Carnets</strong>${DOCS.map(([k,l])=>{const ph=(r.photos?.[k])||[];const up=uploading[r.id+'|'+k]||0;return `<div class="docrow"><button class="btn" data-a="photo" data-c="${k}" ${r.statut==='absent'?'disabled':''}>${IC.cam}${esc(l)}${ph.length?` <span class="pill">${ph.length}</span>`:''}</button>${ph.length||up?`<div class="thumbs">${ph.map((p,i)=>`<button class="thumb" data-a="viewPhoto" data-c="${k}" data-i="${i}" aria-label="Agrandir la photo ${i+1} du ${esc(l.toLowerCase())}"><img data-path="${esc(p)}" alt=""></button>`).join('')}${Array.from({length:up},()=>'<div class="thumb up"></div>').join('')}</div>`:''}</div>`}).join('')}</div>
     <div class="card stack" style="padding:12px 14px;gap:4px"><strong style="font-size:.9rem">Photos de terrain</strong><span class="muted" style="font-size:.85rem">${pc?`${pc} photo${pc>1?'s':''} sur ${doneItems.join(', ')}. Elles figurent dans la fiche PDF.`:'Touchez l’appareil photo d’une compétence ou d’un critère pour joindre une preuve prise sur le terrain.'}</span></div>
     <button class="btn" data-a="pdfOne">${IC.dl}Fiche PDF de l’élève</button>
     <span class="savestate" id="savest">Enregistré automatiquement</span>
@@ -1205,26 +1221,50 @@ function viewByCrit(ev,studs){
      <button class="btn primary" data-a="critNav" data-d="1" aria-label="Critère suivant" ${ui.critIdx>=E.length-1?'disabled':''}>${IC.next}</button>
    </div>
    ${grpBar(ev)}
+   ${(()=>{const act=shown.filter(s=>!resOf(ev,s).statut);if(act.length<2)return '';const vals=act.map(s=>JSON.stringify(resOf(ev,s).niveaux?.[e.key]??null));const same=vals.every(v=>v===vals[0])?JSON.parse(vals[0]):undefined;
+     return `<div class="allrow"><div class="sname"><b>Même note pour ${ui.grp?'le groupe':'toute la classe'}</b> <span class="muted">(${act.length} élèves)</span></div><div class="ctl">${ctlHTML(c.ty==='xn'?{...c}:c,same===undefined?null:same,'','*').replace(/<span class="xnof">[\s\S]*$/,'')}</div></div>`})()}
    <div class="critlist">${shown.map(s=>{const r=resOf(ev,s),raw=r.statut?null:r.niveaux?.[e.key],dis=r.statut?'disabled':'';const np=((r.photos?.[e.key])||[]).length;const ck=s.id+'|'+e.key;const cv=comOf(r,e.key);
      return `<div class="srow${critVal(c,raw)!=null?' done':''}"><div class="sname"><b>${esc(fullName(s))}</b>${r.statut?` <span class="pill">${r.statut==='absent'?'Absent':'Non rendu'}</span>`:''}</div>
        <div class="ctl">${ctlHTML(c,raw,dis,s.id)}<button class="cam mini" data-a="photo" data-c="${esc(e.key)}" data-st="${esc(s.id)}" aria-label="Photo de ${esc(fullName(s))} pour ce critère" ${dis}>${IC.cam}${np?`<span class="badge">${np}</span>`:''}</button></div>
        ${cv||ui.cmOpen?.[ck]?`<label class="cmt"><span class="sr">Commentaire pour ${esc(fullName(s))}</span><textarea class="inp" data-cm="${esc(e.key)}" data-st="${esc(s.id)}" rows="1" placeholder="Ce qui ne va pas, ce qu’il faut revoir…">${esc(cv)}</textarea></label>`:(r.statut?'':`<button class="linkbtn cmtadd" data-a="openCm" data-k="${esc(ck)}">+ Commentaire</button>`)}</div>`}).join('')}</div>
    <div class="row between" style="margin-top:10px"><span class="muted">${noted} / ${shown.length} élève${shown.length>1?'s':''} noté${noted>1?'s':''}</span>
-     <span class="row"><button class="btn" data-a="fillRest">${c.ty==='on'?'Oui':c.ty==='xn'?c.n+' / '+c.n:'Très bien'} pour les non notés</button>${ui.critIdx<E.length-1?`<button class="btn primary" data-a="critNav" data-d="1">Critère suivant ${IC.next}</button>`:''}</span></div>`;
+     <span class="row">${ui.critIdx<E.length-1?`<button class="btn primary" data-a="critNav" data-d="1">Critère suivant ${IC.next}</button>`:''}</span></div>`;
 }
 function viewTable(ev,studs){
   const items=itemsOf(ev), E=entries(ev), shown=grpStuds(ev,studs);
   return `${grpBar(ev)}<div class="tcwrap"><table class="tc"><thead>
     <tr><th class="tsk" rowspan="2">Élève</th>${items.map(it=>`<th class="grp" colspan="${it.crits.length||1}" title="${esc(it.texte)}">${esc(itemLabel(it))}</th>`).join('')}<th rowspan="2" class="nt">${CUR.aff==='note20'?'/20':CUR.aff==='pourcent'?'%':'Niv.'}</th></tr>
-    <tr>${E.map((e,i)=>`<th class="ch"><button data-a="critGo" data-i="${i}" title="${esc(e.c.t)} : noter ce critère pour tous">${esc(short(e.c.t,26))}</button></th>`).join('')}</tr></thead>
-    <tbody>${shown.map(s=>{const r=resOf(ev,s),n=score(ev,r);return `<tr><th class="tsk" title="${esc(fullName(s))}">${esc(shortName(s))}</th>${E.map((e,i)=>{if(r.statut)return `<td><span class="tcell abs">${r.statut==='absent'?'Abs':'NR'}</span></td>`;const raw=r.niveaux?.[e.key];const o=cellOf(e.c,raw);return `<td><button class="tcell ${o.cl}" data-a="cell" data-st="${esc(s.id)}" data-i="${i}" aria-label="${esc(fullName(s))}, ${esc(e.c.t)} : ${o.t==='–'?'non noté':o.t}">${esc(o.t)}</button></td>`}).join('')}<td class="nt mono">${resLabel(r,n)}</td></tr>`}).join('')}</tbody></table></div>
-    <p class="muted" style="font-size:.82rem;margin-top:8px">Touchez une case pour la noter (Oui / Non change à chaque toucher). Touchez un titre de colonne pour noter ce critère élève par élève.</p>`;
+    <tr>${E.map((e,i)=>`<th class="ch" data-a="critGo" data-i="${i}"><div><button data-a="critGo" data-i="${i}" title="${esc(e.c.t)} : noter ce critère élève par élève">${esc(short(e.c.t,34))}</button></div></th>`).join('')}</tr></thead>
+    <tbody>${shown.filter(s=>!resOf(ev,s).statut).length>1?`<tr class="allr"><th class="tsk">Tout le groupe</th>${E.map((e,i)=>`<td><button class="tcell all" data-a="cellAll" data-i="${i}" aria-label="Même note pour tous : ${esc(e.c.t)}">≡</button></td>`).join('')}<td></td></tr>`:''}
+    ${shown.map(s=>{const r=resOf(ev,s),n=score(ev,r);const nd=DOCS.reduce((a,[k])=>a+((r.photos?.[k])||[]).length,0);return `<tr><th class="tsk" title="${esc(fullName(s))}"><button class="nmbtn" data-a="docMenu" data-st="${esc(s.id)}" aria-label="Photos de carnets de ${esc(fullName(s))}">${esc(shortName(s))}<span class="ncam">${IC.cam}${nd?`<b>${nd}</b>`:''}</span></button></th>${E.map((e,i)=>{if(r.statut)return `<td><span class="tcell abs">${r.statut==='absent'?'Abs':'NR'}</span></td>`;const raw=r.niveaux?.[e.key];const o=cellOf(e.c,raw);const np=((r.photos?.[e.key])||[]).length;return `<td><button class="tcell ${o.cl}" data-a="cell" data-lp="1" data-st="${esc(s.id)}" data-i="${i}" aria-label="${esc(fullName(s))}, ${esc(e.c.t)} : ${o.t==='–'?'non noté':o.t}${np?', '+np+' photo'+(np>1?'s':''):''}">${esc(o.t)}${np?'<i class="phdot" aria-hidden="true"></i>':''}</button></td>`}).join('')}<td class="nt mono">${resLabel(r,n)}</td></tr>`}).join('')}</tbody></table></div>
+    <p class="muted" style="font-size:.82rem;margin-top:8px">Touchez une case pour la noter, la ligne « Tout le groupe » pour donner la même note à tous. Appui long sur une case : photo pour ce critère. Touchez le nom d’un élève : photo de ses carnets.</p>`;
+}
+const DOCS=[['doc.niv','Carnet de nivellement'],['doc.imp','Carnet d’implantation'],['doc.ctl','Carnet de contrôle']];
+function applyAll(ev,studs,e,v){const c=e.c;let k=0;studs.forEach(s=>{if(resOf(ev,s).statut)return;setVal(ev,s,e.key,v==null?null:c.ty==='xn'?{x:v}:v);k++});toast(v==null?`Critère effacé pour ${k} élève${k>1?'s':''}`:`Même note pour ${k} élève${k>1?'s':''}`);rerenderKeep()}
+function docMenu(ev,st,keyCrit){
+  const r=resOf(ev,st);const cnt=k=>((r.photos?.[k])||[]).length;
+  const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Photo pour '+fullName(st));
+  ov.innerHTML=`<div class="dlg sheet"><h2 style="font-size:1rem">Photo pour ${esc(fullName(st))}</h2>
+    ${keyCrit?`<button class="btn primary big" data-k="${esc(keyCrit.key)}">${IC.cam.replace('#2F6DB5','#FFFFFF')}Pour le critère « ${esc(short(keyCrit.c.t,40))} »${cnt(keyCrit.key)?` (${cnt(keyCrit.key)})`:''}</button>`:''}
+    ${DOCS.map(([k,l])=>`<button class="btn big" data-k="${k}">${IC.cam}${esc(l)}${cnt(k)?` <span class="pill">${cnt(k)}</span>`:''}</button>`).join('')}
+    <button class="btn ghost" data-k="x">Annuler</button></div>`;
+  document.body.appendChild(ov); ov.querySelector('[data-k]')?.focus();
+  ov.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(!b&&e.target!==ov)return;ov.remove();if(!b||b.dataset.k==='x')return;
+    A.photo({dataset:{c:b.dataset.k,st:st.id}})});
 }
 function setVal(ev,st,key,val){const r=structuredClone(resOf(ev,st));r.niveaux=r.niveaux||{};if(val==null)delete r.niveaux[key];else r.niveaux[key]=val;putRes(r)}
-function cellPicker(ev,st,e){
-  const c=e.c, raw=resOf(ev,st).niveaux?.[e.key], n=xnN(c,raw);
-  const opts=c.ty==='xn'?Array.from({length:n+1},(_,i)=>[i,`${i} / ${n}`,lvlIdx(i/n)]):lvOrder().map(i=>[i,lvLab(i).n,i]);
+function cellPicker(ev,st,e,many){
+  const c=e.c, raw=many?null:resOf(ev,st).niveaux?.[e.key], n=many?c.n:xnN(c,raw);
+  const opts=c.ty==='on'?[[3,'Oui',3],[0,'Non',0]]:c.ty==='xn'?Array.from({length:n+1},(_,i)=>[i,`${i} / ${n}`,lvlIdx(i/n)]):lvOrder().map(i=>[i,lvLab(i).n,i]);
   const cur=c.ty==='xn'?(raw&&typeof raw==='object'?raw.x:null):raw;
+  if(many){const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Même note pour le groupe');
+    ov.innerHTML=`<div class="dlg sheet"><h2 style="font-size:1rem">Même note pour ${many.length} élèves</h2><p class="muted" style="margin:0 0 6px;font-size:.88rem">${esc(e.c.t)}</p>
+      <div class="pickgrid">${opts.map(([v,l,lv])=>`<button class="btn big pk c${lv}" data-v="${v}">${esc(l)}</button>`).join('')}</div>
+      <div class="row"><button class="btn" data-v="clr" style="flex:1">Tout effacer</button><button class="btn ghost" data-v="x" style="flex:1">Annuler</button></div></div>`;
+    document.body.appendChild(ov); ov.querySelector('.pk')?.focus();
+    ov.addEventListener('click',ev2=>{const b=ev2.target.closest('[data-v]');if(!b&&ev2.target!==ov)return;ov.remove();if(!b||b.dataset.v==='x')return;
+      applyAll(ev,many,e,b.dataset.v==='clr'?null:+b.dataset.v)});
+    return}
   const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Noter le critère');
   ov.innerHTML=`<div class="dlg sheet"><h2 style="font-size:1rem">${esc(fullName(st))}</h2><p class="muted" style="margin:0 0 6px;font-size:.88rem">${esc(e.c.t)}</p>
     <div class="pickgrid">${opts.map(([v,l,lv])=>`<button class="btn big pk c${lv}${cur===v?' sel':''}" data-v="${v}">${esc(l)}</button>`).join('')}</div>
@@ -1682,6 +1722,8 @@ const A = {
   grpEdit(t){const ev=curEval();grpDialog(ev,grpsOf(ev.class_id).find(g=>g.id===t.dataset.g)||null)},
   cell(t){const ev=curEval();const st=stuOf(ev.class_id).find(s=>s.id===t.dataset.st);const e=entries(ev)[+t.dataset.i];if(!st||!e)return;
     if(e.c.ty==='on'){const raw=resOf(ev,st).niveaux?.[e.key];setVal(ev,st,e.key,raw==null?3:raw===3?0:null);rerenderKeep()}else cellPicker(ev,st,e)},
+  cellAll(t){const ev=curEval();const e=entries(ev)[+t.dataset.i];if(!e)return;cellPicker(ev,null,e,grpStuds(ev,stuOf(ev.class_id)))},
+  docMenu(t){const ev=curEval();const st=stuOf(ev.class_id).find(s=>s.id===t.dataset.st);if(st)docMenu(ev,st,null)},
   fillRest(){const ev=curEval();const e=entries(ev)[ui.critIdx||0];if(!e)return;let k=0;
     grpStuds(ev,stuOf(ev.class_id)).forEach(s=>{const r=resOf(ev,s);if(r.statut||critVal(e.c,r.niveaux?.[e.key])!=null)return;const n=xnN(e.c,null);setVal(ev,s,e.key,e.c.ty==='xn'?{x:n}:3);k++});
     toast(k?`${k} élève${k>1?'s':''} complété${k>1?'s':''}`:'Tous les élèves sont déjà notés');rerenderKeep()},
@@ -1702,6 +1744,7 @@ const A = {
   openCm(t){ui.cmOpen=ui.cmOpen||{};ui.cmOpen[t.dataset.k]=true;rerenderKeep();const ta=app.querySelector(`[data-cm="${CSS.escape(t.dataset.k)}"]`);ta?.focus()},
   toggleCrit(t){ui.open=ui.open===t.dataset.c?null:t.dataset.c;rerenderKeep()},
   xn(t){
+    if(t.dataset.st==='*'){const ev=curEval();const e=entries(ev).find(x=>x.key===t.dataset.c);if(e)applyAll(ev,grpStuds(ev,stuOf(ev.class_id)),e,+t.dataset.x);return}
     const {ev,r}=curCtx(t); const c=itemsOf(ev).flatMap(i=>i.crits).find(k=>k.key===t.dataset.c); if(!c)return;
     const cur=r.niveaux?.[c.key]; const n=xnN(c,cur), x=+t.dataset.x; r.niveaux=r.niveaux||{};
     if(cur&&typeof cur==='object'&&cur.x===x){ if(n!==c.n) r.niveaux[c.key]={n}; else delete r.niveaux[c.key]; }
@@ -1715,7 +1758,8 @@ const A = {
     if(Object.keys(o).length) r.niveaux[c.key]=o; else delete r.niveaux[c.key];
     putRes(r);rerenderKeep();
   },
-  lvl(t){const {r}=curCtx(t);const v=+t.dataset.v,c=t.dataset.c;r.niveaux=r.niveaux||{};if(r.niveaux[c]===v)delete r.niveaux[c];else r.niveaux[c]=v;putRes(r);rerenderKeep()},
+  lvl(t){if(t.dataset.st==='*'){const ev=curEval();const e=entries(ev).find(x=>x.key===t.dataset.c);if(e)applyAll(ev,grpStuds(ev,stuOf(ev.class_id)),e,+t.dataset.v);return}
+    const {r}=curCtx(t);const v=+t.dataset.v,c=t.dataset.c;r.niveaux=r.niveaux||{};if(r.niveaux[c]===v)delete r.niveaux[c];else r.niveaux[c]=v;putRes(r);rerenderKeep()},
   statut(t){const {r}=curCtx();r.statut=r.statut===t.dataset.v?null:t.dataset.v;putRes(r);rerenderKeep()},
   addFav(t){const {r}=curCtx();const f=S.fav[+t.dataset.i];r.commentaire=(r.commentaire?r.commentaire.trim()+' ':'')+f;putRes(r);const ta=$('#com');if(ta)ta.value=r.commentaire},
   async delFav(t){S.fav.splice(+t.dataset.i,1);await save('settings',{id:'favoris',valeur:S.fav});rerenderKeep()},
@@ -1732,7 +1776,7 @@ const A = {
       const fi=$(b.dataset.p==='cam'?'#photoCam':'#photoIn');fi.value='';fi.click()});
   },
   async viewPhoto(t){
-    const {r}=curCtx(); const code=t.dataset.c, path=r.photos[code][+t.dataset.i]; const u=(await urlsFor([path]))[path];
+    const {r}=curCtx(t); const code=t.dataset.c, path=r.photos[code][+t.dataset.i]; const u=(await urlsFor([path]))[path];
     const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');
     ov.innerHTML=`${u?`<img src="${esc(u)}" alt="Photo">`:'<p style="color:#fff">Photo indisponible</p>'}<div class="row" style="justify-content:center"><button class="btn danger" data-x="del">Supprimer la photo</button><button class="btn primary" data-x="close">Fermer</button></div>`;
     document.body.appendChild(ov); ov.querySelector('[data-x="close"]').focus();
@@ -1752,7 +1796,13 @@ const A = {
   pdfAll(t){const ev=S.evaluations.find(e=>e.id===$('#resEval').value);if(ev)pdfChoice(st=>makePdf(ev,stuOf(ev.class_id),t,st))},
   pdfOne(t){const {ev,st}=curCtx();pdfChoice(async sty=>{await flush();await makePdf(ev,[st],t,sty)})}
 };
-app.addEventListener('click',e=>{const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=A[t.dataset.a];if(f){e.preventDefault();f(t)}});
+let lpT=null,lpFired=false,lpAt=0,lpEl=null;
+function lpOpen(t){const ev=curEval();const st=stuOf(ev.class_id).find(s=>s.id===t.dataset.st);const e=entries(ev)[+t.dataset.i];if(st&&e){lpFired=true;lpAt=Date.now();lpEl=t;docMenu(ev,st,e)}}
+app.addEventListener('pointerdown',e=>{const t=e.target.closest('[data-lp]');if(!t)return;lpFired=false;clearTimeout(lpT);lpT=setTimeout(()=>lpOpen(t),550)});
+['pointerup','pointercancel','pointerleave','scroll'].forEach(n=>app.addEventListener(n,()=>clearTimeout(lpT),true));
+app.addEventListener('pointermove',e=>{if(lpT&&(Math.abs(e.movementX)>4||Math.abs(e.movementY)>4))clearTimeout(lpT)});
+app.addEventListener('contextmenu',e=>{const t=e.target.closest('[data-lp]');if(!t)return;e.preventDefault();clearTimeout(lpT);if(!lpFired)lpOpen(t)});
+app.addEventListener('click',e=>{if(lpFired){lpFired=false;if(lpEl&&lpEl.contains(e.target)&&Date.now()-lpAt<1500){e.preventDefault();return}}const t=e.target.closest('[data-a]');if(!t||t.disabled)return;const f=A[t.dataset.a];if(f){e.preventDefault();f(t)}});
 app.addEventListener('submit',async e=>{
   e.preventDefault();
   if(e.target.id==='newClass'){const nom=$('#ncName').value.trim();if(!nom)return;const dip=$('#ncDip')?.value||'bacpro';const c={id:uid(),nom,exemple:false,created_at:new Date().toISOString()};if(await save('classes',c,'Classe créée')){S.classes.push(c);ui.classId=c.id;if(dip!=='bacpro')await setDip(c.id,dip);render()}}
@@ -1986,7 +2036,7 @@ async function makePdf(ev,studs,btn,style){
         F(10,'bold',blue);T('Le mot de l’enseignant',M+4,y+6);F(10,'normal',ink);T(cl,M+4,y+11.5);y+=h+2;}
       }
       /* --- photos (compétences et critères) --- */
-      const phs=[];items.forEach(it=>{(r.photos?.[it.id]||[]).forEach(p=>phs.push({p,cap:`${itemLabel(it)}  ${it.texte}`}));it.crits.forEach(c=>(r.photos?.[c.key]||[]).forEach(p=>phs.push({p,cap:`${itemLabel(it)}  ${c.t}`})))});
+      const phs=[];DOCS.forEach(([k,l])=>(r.photos?.[k]||[]).forEach(p=>phs.push({p,cap:l})));items.forEach(it=>{(r.photos?.[it.id]||[]).forEach(p=>phs.push({p,cap:`${itemLabel(it)}  ${it.texte}`}));it.crits.forEach(c=>(r.photos?.[c.key]||[]).forEach(p=>phs.push({p,cap:`${itemLabel(it)}  ${c.t}`})))});
       if(phs.length){
         section('Photos de terrain');
         const gw=(CW-6)/2,ph=62;
@@ -2026,7 +2076,7 @@ start();
 
 /* Installation comme application (fonctionne sur GitHub Pages, pas en ouvrant le fichier directement) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=23').catch(e=>console.warn('SW',e)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=24').catch(e=>console.warn('SW',e)));
 }
 </script>
 </body>
