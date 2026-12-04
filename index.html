@@ -265,6 +265,18 @@ tr.click:hover td.n{color:var(--blue)}
 .nmbtn{border:0;background:transparent;font:inherit;font-weight:600;display:flex;align-items:center;gap:6px;cursor:pointer;padding:6px 0;color:inherit;width:100%;min-height:40px}
 .ncam{display:inline-flex;align-items:center;gap:2px;margin-left:auto}.ncam svg{width:16px;height:16px}.ncam b{font-size:.7rem;color:var(--blue)}
 .docrow{display:flex;flex-direction:column;gap:4px}.docrow .btn{justify-content:flex-start}.docrow .btn svg{width:18px;height:18px}
+.critblk{position:relative}
+.critblk.dragging{opacity:.85;outline:2px dashed var(--blue);outline-offset:2px;border-radius:8px;background:var(--blue-soft)}
+.mvbox{display:inline-flex;gap:2px;flex:none}
+.dragh{touch-action:none;cursor:grab;border:1px solid var(--line);background:var(--soft);border-radius:8px;width:40px;min-height:40px;font-size:1.1rem;color:var(--muted)}
+.dragh:active{cursor:grabbing}
+.mvb{border:1px solid var(--line);background:#fff;border-radius:8px;width:34px;min-height:40px;font-size:.75rem;color:var(--muted);cursor:pointer}
+.mvb:disabled{opacity:.35;cursor:default}
+.bank{max-width:640px;width:100%}
+.bklist{max-height:55vh;overflow:auto;border:1px solid var(--line);border-radius:8px;padding:4px 8px;margin:8px 0}
+.bkg summary{cursor:pointer;font-weight:600;font-size:.88rem;padding:8px 0}
+.bkrow{display:flex;gap:10px;align-items:flex-start;padding:6px 0 6px 6px;border-top:1px dashed var(--line);font-size:.9rem;cursor:pointer}
+.bkrow input{width:20px;height:20px;flex:none;margin-top:2px}.bkrow.dup{opacity:.5;cursor:default}
 .tcell.abs{display:inline-flex;align-items:center;justify-content:center;color:var(--muted);cursor:default}
 .tc .nt{font-weight:700;white-space:nowrap;padding:4px 8px}
 .pickgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:6px 0 10px}
@@ -610,7 +622,7 @@ function suggestAct(items){
    2 bis. RÉFÉRENTIEL BTS BÂTIMENT (session 2025) · Bloc 4, épreuve E8
    Seule la compétence de topographie C14 est reprise.
    ====================================================================== */
-const APP_V='24';
+const APP_V='25';
 const REFS = {
   bacpro:{name:'Bac Pro Géomètre',short:'Bac Pro',src:'Arrêté du 6 avril 2024 · Annexe III, référentiel de compétences',actLbl:'Activités évaluées (une ou plusieurs)',actWord:'Activité',
     COMPS,CODES,ACTS,UNITS,TY,TP_TAGS,KWP,ACT_KW,TRANSV:['C03','C06','C14']}
@@ -838,7 +850,7 @@ function resOf(ev,st){const id=ev.id+'_'+st.id;return S.results[id]||{id,evaluat
 /* Lignes de la grille : compétences du référentiel ou questions, avec critères notés facultatifs */
 function itemsOf(ev){
   return (ev.comps||[]).filter(c=>c&&!c.meta&&!c.del).map((c,i)=>{
-    const crits=(c.crits||[]).map((x,k)=>({key:(c.id||c.code)+'.'+k,k,t:x.t,pts:Math.max(0,+x.pts||0),ty:x.ty||'lv',n:Math.max(1,+x.n||1),o:x.o,w:!!x.w,del:x.del})).filter(x=>!x.del);
+    const crits=(c.crits||[]).map((x,k)=>({key:(c.id||c.code)+'.'+k,k,t:x.t,pts:Math.max(0,+x.pts||0),ty:x.ty||'lv',n:Math.max(1,+x.n||1),o:x.o,w:!!x.w,del:x.del,ord:x.ord??k})).filter(x=>!x.del).sort((a,b)=>a.ord-b.ord||a.k-b.k);
     const sum=crits.reduce((a,b)=>a+b.pts,0);
     return {id:c.id||c.code, comp:c.code||null, q:!!c.texte, n:i+1, crits,
       texte:c.texte||(c.code&&COMPS[c.code]?COMPS[c.code][0]:''),
@@ -1163,8 +1175,8 @@ function itemRow(r,it,items,eq,qev){
     return `<div class="comp${x!=null?' st'+lvlIdx(x):''}" id="comp-${esc(it.id)}">
      ${ed?`<div class="editbar">${delQ}</div>`:''}
      <div class="chead"><div class="ctitle">${head}</div>${gotB}${x!=null?`<span class="cell sum c${lvlIdx(x)}" title="${Math.round(x*100)} %">${CUR.ech===2?Math.round(x*100)+'%':lvLab(lvlIdx(x)).a}</span>`:''}${cam}</div>
-     ${it.crits.map((c,j)=>{const raw=r.statut?null:r.niveaux?.[c.key];const f=critVal(c,raw);return `${offHdr(it,c,j)}<div class="cline sub crit-${c.ty}"><div class="ctitle">${ed?`<input class="inp edt" data-et="${esc(it.id)}|${c.k}" value="${esc(c.t)}" aria-label="Texte du critère">`:`<span class="t2">${esc(c.t)}</span>`}${ed?'':`<span class="h2">${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>`}${ed?`<span class="edc"><select class="inp" data-ety="${esc(it.id)}|${c.k}" aria-label="Type du critère"><option value="lv" ${c.ty==='lv'?'selected':''}>Niveau</option><option value="on" ${c.ty==='on'?'selected':''}>Oui / non</option><option value="xn" ${c.ty==='xn'?'selected':''}>Réussites sur n</option></select>${c.ty==='xn'?`<span>sur</span><input class="inp mono" data-en="${esc(it.id)}|${c.k}" inputmode="numeric" value="${c.n}" aria-label="Nombre d’essais">`:''}<input class="inp mono" data-epts="${esc(it.id)}|${c.k}" inputmode="decimal" value="${v2(c.pts)}" aria-label="Points du critère"><span>pt</span></span><button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div><div class="ctl">${ctlFor(c,raw)}${camMini(c)}</div></div>${cmtBlock(r,c.key,c.t)}${thumbsOf(c.key,c.t)}`}).join('')}
-     ${ed?`<button class="btn small addc" data-a="addCritG" data-id="${esc(it.id)}">+ Ajouter un critère</button>`:''}
+     <div class="critbox" data-item="${esc(it.id)}">${it.crits.map((c,j)=>{const raw=r.statut?null:r.niveaux?.[c.key];const f=critVal(c,raw);return `<div class="critblk" data-ck="${c.k}">${offHdr(it,c,j)}<div class="cline sub crit-${c.ty}"><div class="ctitle">${ed?`<span class="mvbox"><button class="dragh" data-dh="${esc(it.id)}" aria-label="Glisser pour déplacer le critère" title="Glisser pour déplacer">⠿</button><button class="mvb" data-a="mvC" data-id="${esc(it.id)}" data-k="${c.k}" data-d="-1" aria-label="Monter le critère" ${j===0?'disabled':''}>▲</button><button class="mvb" data-a="mvC" data-id="${esc(it.id)}" data-k="${c.k}" data-d="1" aria-label="Descendre le critère" ${j===it.crits.length-1?'disabled':''}>▼</button></span><input class="inp edt" data-et="${esc(it.id)}|${c.k}" value="${esc(c.t)}" aria-label="Texte du critère">`:`<span class="t2">${esc(c.t)}</span>`}${ed?'':`<span class="h2">${f!=null?nb(f*c.pts)+' / ':''}${ptsTxt(c.pts)}</span>`}${ed?`<span class="edc"><select class="inp" data-ety="${esc(it.id)}|${c.k}" aria-label="Type du critère"><option value="lv" ${c.ty==='lv'?'selected':''}>Niveau</option><option value="on" ${c.ty==='on'?'selected':''}>Oui / non</option><option value="xn" ${c.ty==='xn'?'selected':''}>Réussites sur n</option></select>${c.ty==='xn'?`<span>sur</span><input class="inp mono" data-en="${esc(it.id)}|${c.k}" inputmode="numeric" value="${c.n}" aria-label="Nombre d’essais">`:''}<input class="inp mono" data-epts="${esc(it.id)}|${c.k}" inputmode="decimal" value="${v2(c.pts)}" aria-label="Points du critère"><span>pt</span></span><button class="btn small danger cdel" data-a="delC" data-id="${esc(it.id)}" data-k="${c.k}">Supprimer le critère</button>`:''}</div><div class="ctl">${ctlFor(c,raw)}${camMini(c)}</div></div>${cmtBlock(r,c.key,c.t)}${thumbsOf(c.key,c.t)}</div>`}).join('')}</div>
+     ${ed?`<button class="btn small addc" data-a="addCritG" data-id="${esc(it.id)}">+ Ajouter des critères</button>`:''}
      ${thumbs}
     </div>`;
   }
@@ -1178,7 +1190,7 @@ function itemRow(r,it,items,eq,qev){
     ${cam}
    </div>
    ${cmtBlock(r,it.id,itemLabel(it))}
-   ${ed?`<button class="btn small addc" data-a="addCritG" data-id="${esc(it.id)}">+ Ajouter un critère mesurable</button>`:''}
+   ${ed?`<button class="btn small addc" data-a="addCritG" data-id="${esc(it.id)}">+ Ajouter des critères mesurables</button>`:''}
    ${open?`<ul class="crit">${off.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:''}
    ${thumbs}
   </div>`;
@@ -1303,6 +1315,57 @@ async function editCrit(itId,k,patch){
       studs.forEach(s=>setVal(ev,s,key,null)); if(patch.ty==='xn'&&!cr.n)patch.n=3}
     Object.assign(cr,patch)}
   if(await save('evaluations',nev,'Grille modifiée : notes recalculées')){Object.assign(ev,nev);rerenderKeep()}
+}
+
+/* Ordre des critères : on garde l'index d'origine (clé des notes) et on range avec « ord ». */
+async function setCritOrder(itId,ks){const ev=curEval();const nev=structuredClone(ev);const c=nev.comps.find(x=>x&&!x.meta&&(x.id||x.code)===itId);if(!c||!c.crits)return;
+  ks.forEach((k,i)=>{if(c.crits[k])c.crits[k].ord=i});
+  if(await save('evaluations',nev,'Ordre des critères enregistré')){Object.assign(ev,nev);rerenderKeep()}}
+/* Glisser-déposer d'un critère avec la poignée (souris et doigt) */
+(function(){let drag=null;
+  document.addEventListener('pointerdown',e=>{const h=e.target.closest('.dragh');if(!h)return;const blk=h.closest('.critblk'),box=h.closest('.critbox');if(!blk||!box)return;
+    e.preventDefault();h.setPointerCapture?.(e.pointerId);const start=[...box.children].map(x=>x.dataset.ck).join();drag={h,blk,box,start,id:box.dataset.item};blk.classList.add('dragging')});
+  document.addEventListener('pointermove',e=>{if(!drag)return;e.preventDefault();const {blk,box}=drag;
+    const sibs=[...box.children].filter(x=>x!==blk);let before=null;for(const x of sibs){const r=x.getBoundingClientRect();if(e.clientY<r.top+r.height/2){before=x;break}}
+    if(before)box.insertBefore(blk,before);else box.appendChild(blk);
+    const r=box.getBoundingClientRect();if(e.clientY<60)window.scrollBy(0,-12);else if(e.clientY>innerHeight-60)window.scrollBy(0,12)},{passive:false});
+  const end=()=>{if(!drag)return;const {blk,box,start,id}=drag;drag=null;blk.classList.remove('dragging');const ks=[...box.children].map(x=>+x.dataset.ck);if(ks.join()!==start)setCritOrder(id,ks)};
+  document.addEventListener('pointerup',end);document.addEventListener('pointercancel',end);
+})();
+/* Banque de critères : critères types du référentiel + critères déjà utilisés dans vos évaluations */
+function critBank(itId){
+  const ev=curEval(); const it=itemsOf(ev).find(i=>i.id===itId); if(!it)return;
+  const have=new Set(it.crits.map(c=>c.t.trim().toLowerCase()));
+  let code=it.comp||(COMPS[it.code]?it.code:CODES[0]);
+  const dip=dipOf(ev.class_id);
+  const used=code=>{const m=new Map();S.evaluations.filter(e=>dipOf(e.class_id)===dip).forEach(e=>itemsOf(e).filter(i=>(i.comp||i.code)===code).forEach(i=>i.crits.forEach(c=>{const k=c.t.trim().toLowerCase();if(!m.has(k))m.set(k,{t:c.t,pts:c.pts,ty:c.ty,n:c.ty==='xn'?c.n:null,o:c.o})})));
+    const bank=new Set(Object.values(TY[code]||{}).flat().map(x=>x[0].trim().toLowerCase()));return [...m.values()].filter(x=>!bank.has(x.t.trim().toLowerCase()))};
+  const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Ajouter des critères');
+  const pick=new Map();
+  const tyLbl=x=>x.ty==='on'?'oui / non':x.ty==='xn'?'sur '+x.n:'niveau';
+  const row=(id,x,tag)=>{const dup=have.has(x.t.trim().toLowerCase());return `<label class="bkrow${dup?' dup':''}"><input type="checkbox" data-bk="${id}" ${dup?'disabled':''} ${pick.has(id)?'checked':''}><span><span>${esc(x.t)}</span><small class="muted"> · ${tyLbl(x)} · ${ptsTxt(x.pts)}${tag?' · '+esc(tag):''}${dup?' · déjà dans la grille':''}</small></span></label>`};
+  let items={};
+  const draw=()=>{const q=(ov.querySelector('#bkQ')?.value||'').trim().toLowerCase();const m=t=>!q||t.toLowerCase().includes(q);items={};
+    const off=COMPS[code]?.[1]||[];
+    const groups=off.map((txt,k)=>{const L=tyOf(code,k).map((x,i)=>{const id=`t${k}_${i}`;const c=tyCrit(x,k);items[id]=c;return m(c.t)?row(id,c,x[3]):''}).join('');return L?`<details class="bkg" ${q?'open':''}><summary>${esc(txt)} <span class="muted">(${tyOf(code,k).length})</span></summary>${L}</details>`:''}).join('');
+    const u=used(code).map((c,i)=>{const id='u'+i;items[id]=c;return m(c.t)?row(id,c,'déjà utilisé'):''}).join('');
+    ov.querySelector('#bkList').innerHTML=(groups||'')+(u?`<details class="bkg" open><summary>Utilisés dans vos autres évaluations</summary>${u}</details>`:'')||'<p class="muted">Aucun critère ne correspond.</p>';
+    ov.querySelector('#bkN').textContent=pick.size?`Ajouter ${pick.size} critère${pick.size>1?'s':''}`:'Ajouter un critère vide'};
+  ov.innerHTML=`<div class="dlg sheet bank"><h2 style="font-size:1rem">Ajouter des critères · ${esc(itemLabel(it))}</h2>
+    <div class="row" style="gap:8px"><label class="f" style="flex:1;min-width:140px">Compétence<select class="inp" id="bkC">${CODES.map(c=>`<option value="${c}" ${c===code?'selected':''}>${c} – ${esc(short(COMPS[c][0],40))}</option>`).join('')}</select></label>
+    <label class="f" style="flex:1;min-width:140px">Rechercher<input class="inp" id="bkQ" type="search" placeholder="bulle, mire, carnet…"></label></div>
+    <div id="bkList" class="bklist"></div>
+    <div class="row"><button class="btn primary" id="bkN" data-b="ok" style="flex:1">Ajouter</button><button class="btn ghost" data-b="x">Annuler</button></div></div>`;
+  document.body.appendChild(ov); draw(); ov.querySelector('#bkQ').focus();
+  ov.querySelector('#bkQ').addEventListener('input',draw);
+  ov.querySelector('#bkC').addEventListener('change',e=>{code=e.target.value;draw()});
+  ov.addEventListener('change',e=>{const id=e.target.dataset?.bk;if(!id)return;if(e.target.checked)pick.set(id,{...items[id],_c:code});else pick.delete(id);ov.querySelector('#bkN').textContent=pick.size?`Ajouter ${pick.size} critère${pick.size>1?'s':''}`:'Ajouter un critère vide'});
+  ov.addEventListener('click',async e=>{const b=e.target.closest('[data-b]');if(!b&&e.target!==ov)return;if(!b||b.dataset.b==='x'){ov.remove();return}
+    ov.remove();const nev=structuredClone(ev);const c=nev.comps.find(x=>x&&!x.meta&&(x.id||x.code)===itId);if(!c)return;c.crits=c.crits||[];
+    const maxOrd=Math.max(-1,...c.crits.map((x,k)=>x.del?-1:(x.ord??k)));let o=maxOrd+1;
+    const add=pick.size?[...pick.values()].map(x=>({t:x.t,pts:x.pts,ty:x.ty,...(x.ty==='xn'?{n:x.n||3}:{}),...(x.o!=null&&x._c===(it.comp||it.code)?{o:x.o}:{}),ord:o++})):[{t:'Nouveau critère',pts:1,ty:'lv',ord:o}];
+    c.crits.push(...add);
+    if(await save('evaluations',nev,add.length>1?`${add.length} critères ajoutés`:'Critère ajouté')){Object.assign(ev,nev);rerenderKeep();if(!pick.size){const ins=app.querySelectorAll(`[data-et^="${CSS.escape(itId)}|"]`);const last=ins[ins.length-1];last?.focus();last?.select()}}});
 }
 
 /* ---------------- NOUVELLE ÉVALUATION ---------------- */
@@ -1694,9 +1757,8 @@ const A = {
   prevStu(){flush();ui.stuIdx--;ui.open=null;ui.cmOpen={};render();window.scrollTo(0,0)},
   nextStu(){flush();ui.stuIdx++;ui.open=null;ui.cmOpen={};render();window.scrollTo(0,0)},
   toggleEdit(){ui.editGrid=!ui.editGrid;rerenderKeep()},
-  async addCritG(t){const ev=curEval();const nev=structuredClone(ev);const c=nev.comps.find(x=>x&&!x.meta&&(x.id||x.code)===t.dataset.id);if(!c)return;
-    c.crits=c.crits||[];c.crits.push({t:'Nouveau critère',pts:1,ty:'lv'});
-    if(await save('evaluations',nev,'Critère ajouté : modifiez son texte')){Object.assign(ev,nev);rerenderKeep();const ins=app.querySelectorAll(`[data-et^="${CSS.escape(t.dataset.id)}|"]`);const last=ins[ins.length-1];last?.focus();last?.select()}},
+  addCritG(t){critBank(t.dataset.id)},
+  mvC(t){const ev=curEval();const it=itemsOf(ev).find(i=>i.id===t.dataset.id);if(!it)return;const ks=it.crits.map(c=>c.k);const i=ks.indexOf(+t.dataset.k),j=i+(+t.dataset.d);if(i<0||j<0||j>=ks.length)return;[ks[i],ks[j]]=[ks[j],ks[i]];setCritOrder(it.id,ks)},
   dupEval(t){const ev=S.evaluations.find(e=>e.id===t.dataset.id);if(!ev)return;
     const dip=dipOf(ev.class_id), cls=S.classes.filter(c=>dipOf(c.id)===dip);
     const ov=document.createElement('div');ov.className='ov';ov.setAttribute('role','dialog');ov.setAttribute('aria-label','Dupliquer l’évaluation');
@@ -2076,7 +2138,7 @@ start();
 
 /* Installation comme application (fonctionne sur GitHub Pages, pas en ouvrant le fichier directement) */
 if('serviceWorker' in navigator && (location.protocol==='https:'||location.hostname==='localhost')){
-  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=24').catch(e=>console.warn('SW',e)));
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js?v=25').catch(e=>console.warn('SW',e)));
 }
 </script>
 </body>
